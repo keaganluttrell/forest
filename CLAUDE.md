@@ -5,7 +5,16 @@ Food forest learning, simulation, and planning repo for **Middle Tennessee (USDA
 - Docs are Markdown in `learn/`. TypeScript is the config language for sites (`sites/*/site.ts`) and the plant catalog (`src/catalog/`).
 - Coordinates: feet, x = east, y = south (north is smaller y). Shadows fall north.
 - The simulation is a teaching model. Document any new mechanic and its limits in `learn/08-modeling.md`.
-- `npm run sim` runs the example site; `npm run verify` is the full gate (typecheck, tests, every site).
+- `npm run sim` runs the example site; `npm run catalog -- check <pattern>` checks a pattern; `npm run verify` is the full gate (typecheck, tests, every site).
+
+## Architecture: ports and adapters
+
+- `src/domain/`: the model (Unit, Relationship, Rule, Pattern, Check). Types and pure functions only: no file reads, no printing, no randomness. **Imports only from `domain/`.**
+- `src/ports/`: interfaces the domain needs from outside. Imports only `domain/` and `ports/`.
+- `src/adapters/`: everything that touches the outside world (data, CLI, later importers). May import anything.
+- A test (`test/domain/dependencies.test.ts`) enforces these rules.
+- Catalog data lives in `src/adapters/ts-catalog/`. Rule-derived relationships are computed, never written into the data.
+- `src/sim/` and `src/types.ts` are the older simulation model. A later plan moves them onto `domain/`; until then, don't add features to them.
 
 ## Workflow: plan → build → verify
 
@@ -44,7 +53,7 @@ Match the process to the size of the change:
 ## Rules
 
 **Code**
-- Strict TypeScript. No `any`, and no `as` casts. Narrow `unknown` with a type guard instead (see `isSite` in `src/load-site.ts`).
+- Strict TypeScript. No `any`, and no `as` casts. Narrow `unknown` with a type guard instead (see `isSite` in `src/load-site.ts`, `unitId` in `src/domain/ids.ts`). `as const` is fine: it's not a cast.
 - `!` non-null assertions are allowed only on array indexes that are in bounds by construction (e.g. inside a loop over that array's length).
 - Data (plants, guilds, sites) is plain typed objects: no classes, no logic in data files.
 - Keep the sim deterministic: no randomness unless seeded and documented.

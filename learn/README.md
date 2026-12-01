@@ -10,6 +10,7 @@ A learning path, in order. Each page is short. Read one, then go try something i
 6. [Middle Tennessee](06-middle-tennessee.md): climate, soils, pests, invasives, natives
 7. [Design process](07-design-process.md): observe, map, simulate, plant, record
 8. [How the simulation works](08-modeling.md): the model and its limits
+9. [The catalog model](09-catalog-model.md): units, relationships, rules, and patterns
 
 Going deeper: [resources/](../resources/README.md) lists the books, organizations, and databases behind these pages, and how far to trust each one.
 

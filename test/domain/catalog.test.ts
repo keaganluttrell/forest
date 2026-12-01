@@ -1,0 +1,58 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { allRelationships, validateCatalog, type Catalog } from "../../src/domain/catalog.ts";
+import { patternId, sourceId, unitId } from "../../src/domain/ids.ts";
+import { defaultRules } from "../../src/domain/rules.ts";
+import { animal, plant } from "./fixtures.ts";
+
+const base = (): Catalog => ({
+  units: [plant("walnut", ["makes-juglone"]), plant("apple", ["juglone-sensitive"]), animal("deer", { group: "mammal" })],
+  relationships: [
+    { from: unitId("deer"), to: unitId("apple"), kind: "eats", effect: "harms", why: "Browses.", evidence: { level: "extension", source: sourceId("ext") } },
+  ],
+  sources: [{ id: sourceId("ext"), title: "Extension" }],
+  patterns: [{ id: patternId("p"), name: "P", kind: "mutual-support-guild", description: "", members: [unitId("walnut"), unitId("apple")] }],
+});
+
+test("a well-formed catalog has no errors", () => {
+  assert.deepEqual(validateCatalog(base()), []);
+});
+
+test("unit ids must be kebab-case", () => {
+  assert.throws(() => unitId("Black Walnut"));
+  assert.equal(unitId("black-walnut"), "black-walnut");
+});
+
+test("catches duplicate ids, dangling references, and unknown sources", () => {
+  const c = base();
+  c.units.push(plant("apple", []));
+  c.relationships.push({ from: unitId("deer"), to: unitId("ghost"), kind: "eats", effect: "harms", why: "", evidence: { level: "research", source: sourceId("nope") } });
+  c.patterns.push({ id: patternId("q"), name: "Q", kind: "windbreak", description: "", members: [unitId("ghost")] });
+  const errors = validateCatalog(c).join("\n");
+  assert.match(errors, /Duplicate unit id "apple"/);
+  assert.match(errors, /unknown unit "ghost"/);
+  assert.match(errors, /unknown source "nope"/);
+  assert.match(errors, /Pattern "q": unknown unit "ghost"/);
+});
+
+test("rule-derived edges can't be stored as recorded ones", () => {
+  const c = base();
+  c.relationships.push({ from: unitId("walnut"), to: unitId("apple"), kind: "juglone", effect: "harms", why: "", evidence: { level: "rule", rule: "juglone-harm" } });
+  assert.match(validateCatalog(c).join("\n"), /computed, not recorded/);
+});
+
+test("catches contradictory properties", () => {
+  const c = base();
+  c.units.push(plant("confused", ["juglone-sensitive", "juglone-tolerant"]));
+  c.units.push(plant("fixer", [], { nitrogenFixation: "high" }));
+  const errors = validateCatalog(c).join("\n");
+  assert.match(errors, /both juglone-sensitive and juglone-tolerant/);
+  assert.match(errors, /disagrees with the nitrogen-fixer trait/);
+});
+
+test("allRelationships = recorded + derived", () => {
+  const edges = allRelationships(base(), defaultRules);
+  assert.equal(edges.length, 2);
+  assert.ok(edges.some((e) => e.kind === "juglone" && e.evidence.level === "rule"));
+  assert.ok(edges.some((e) => e.kind === "eats" && e.evidence.level === "extension"));
+});

@@ -1,0 +1,68 @@
+/**
+ * Where our terms come from. Every trait, relationship kind, and pattern kind
+ * must have an entry. `Record<...>` makes a missing one a compile error.
+ *
+ * Outside names (USDA field names, GloBI interaction names) are taken from
+ * those projects' documentation. Confirm them against the real data before
+ * writing an importer.
+ */
+import type { RelationshipKind } from "./relationship.ts";
+import type { PatternKind } from "./pattern.ts";
+import type { Plant, Trait } from "./unit.ts";
+
+export type VocabularySource = "edible-forest-gardens" | "usda-plants" | "globi" | "usda-nac" | "local";
+
+export interface Term {
+  meaning: string;
+  source: VocabularySource;
+  /** The term as the source spells it. */
+  sourceTerm: string;
+}
+
+export const traitTerms: Record<Trait, Term> = {
+  "nitrogen-fixer": { meaning: "Hosts bacteria that fix nitrogen from the air.", source: "edible-forest-gardens", sourceTerm: "nitrogen fixer" },
+  insectary: { meaning: "Flowers that feed pollinators and predatory or parasitoid insects.", source: "edible-forest-gardens", sourceTerm: "insectary plant" },
+  groundcover: { meaning: "Low plant that covers bare soil.", source: "edible-forest-gardens", sourceTerm: "ground cover" },
+  "mulch-maker": { meaning: "Grown to be cut for mulch (chop and drop).", source: "edible-forest-gardens", sourceTerm: "mulch maker" },
+  "makes-juglone": { meaning: "Roots release juglone, which harms sensitive plants.", source: "local", sourceTerm: "juglone producer" },
+  "juglone-sensitive": { meaning: "Stunted or killed by juglone.", source: "local", sourceTerm: "juglone sensitive" },
+  "juglone-tolerant": { meaning: "Grows normally near black walnut.", source: "local", sourceTerm: "juglone tolerant" },
+  "needs-partner": { meaning: "Fruits well only with a genetically different plant (or the other sex) nearby.", source: "local", sourceTerm: "cross-pollination required" },
+  "deer-resistant": { meaning: "Deer rarely browse it.", source: "usda-plants", sourceTerm: "Palatable Browse Animal: Low" },
+  spreads: { meaning: "Spreads by roots, runners, or suckers beyond where planted.", source: "edible-forest-gardens", sourceTerm: "running / thicket-forming habit" },
+};
+
+export const relationshipTerms: Record<RelationshipKind, Term> = {
+  "host-of": { meaning: "From is food or home for To (e.g. a caterpillar's host plant).", source: "globi", sourceTerm: "hostOf" },
+  pollinates: { meaning: "From pollinates To.", source: "globi", sourceTerm: "pollinates" },
+  "visits-flowers-of": { meaning: "From feeds at To's flowers.", source: "globi", sourceTerm: "visitsFlowersOf" },
+  eats: { meaning: "From eats To (including deer browsing).", source: "globi", sourceTerm: "eats" },
+  "parasite-of": { meaning: "From lives on or in To, at its expense.", source: "globi", sourceTerm: "parasiteOf" },
+  "pathogen-of": { meaning: "From causes disease in To.", source: "globi", sourceTerm: "pathogenOf" },
+  juglone: { meaning: "From's juglone reaches To.", source: "local", sourceTerm: "allelopathy (juglone)" },
+  nitrogen: { meaning: "From supplies nitrogen to To through leaf and root turnover.", source: "local", sourceTerm: "nitrogen support" },
+  mulches: { meaning: "From is cut as mulch for To.", source: "local", sourceTerm: "chop and drop" },
+  decoys: { meaning: "From draws a pest or bird away from To.", source: "local", sourceTerm: "decoy / trap crop" },
+};
+
+export const patternTerms: Record<PatternKind, Term> = {
+  "mutual-support-guild": { meaning: "Plants placed together to help each other.", source: "edible-forest-gardens", sourceTerm: "mutual-support guild" },
+  "resource-partitioning-guild": { meaning: "Plants that share a space by using different resources (light, depth, season).", source: "edible-forest-gardens", sourceTerm: "resource-partitioning guild" },
+  "alley-row": { meaning: "Rows of trees with crops or forage in the alleys.", source: "usda-nac", sourceTerm: "alley cropping" },
+  windbreak: { meaning: "Rows of trees and shrubs that slow the wind.", source: "usda-nac", sourceTerm: "windbreak" },
+  silvopasture: { meaning: "Trees, forage, and livestock on the same land.", source: "usda-nac", sourceTerm: "silvopasture" },
+  "forest-farming": { meaning: "Crops grown under a managed forest canopy.", source: "usda-nac", sourceTerm: "forest farming" },
+  "riparian-buffer": { meaning: "Trees and shrubs along a stream.", source: "usda-nac", sourceTerm: "riparian forest buffer" },
+};
+
+type PlantField = "layer" | "heightFt" | "zones" | "shadeTolerance" | "nitrogenFixation" | "bloomMonths" | "produces";
+
+export const plantFieldTerms: Record<PlantField & keyof Plant, Term> = {
+  layer: { meaning: "Vertical layer of the forest.", source: "edible-forest-gardens", sourceTerm: "layer" },
+  heightFt: { meaning: "Typical mature height in feet.", source: "usda-plants", sourceTerm: "Height, Mature (feet)" },
+  zones: { meaning: "USDA hardiness zones it survives.", source: "usda-plants", sourceTerm: "Temperature, Minimum (°F)" },
+  shadeTolerance: { meaning: "How much shade it tolerates.", source: "usda-plants", sourceTerm: "Shade Tolerance" },
+  nitrogenFixation: { meaning: "How much nitrogen it fixes.", source: "usda-plants", sourceTerm: "Nitrogen Fixation" },
+  bloomMonths: { meaning: "Months it flowers.", source: "usda-plants", sourceTerm: "Bloom Period" },
+  produces: { meaning: "What it yields and when.", source: "usda-plants", sourceTerm: "Fruit/Seed Period Begin/End" },
+};

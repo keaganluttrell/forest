@@ -1,6 +1,6 @@
 # 001: Domain foundation (one vertical slice)
 
-**Status:** draft
+**Status:** approved
 **Size:** large
 
 ## Goal
@@ -144,10 +144,11 @@ This plan ends **before any external data is imported**. Steps 1–8 use only ha
 - [ ] `verify` agent: PASS
 
 ## Open questions for review
-1. **Name: "Unit"?** You said "elements of the farm." `Unit` fits living things. Later, site features (pond, fence, existing walnut) could join as `Element = Unit | Feature`. Or should everything be called `Element` from the start?
+1. ~~Name: "Unit"?~~ **Decided:** `Unit`. Site features can join later as `Element = Unit | Feature`. Original question: You said "elements of the farm." `Unit` fits living things. Later, site features (pond, fence, existing walnut) could join as `Element = Unit | Feature`. Or should everything be called `Element` from the start?
 2. ~~Traits as a closed list?~~ **Decided:** a closed list, with names aligned to USDA PLANTS and *Edible Forest Gardens* (see Vocabulary alignment).
-3. **Fixed vs per-site facts.** Juglone and nitrogen are true everywhere. Shade depends on placement. This slice only does facts that don't depend on the site. Shade waits for site layout. OK?
+3. ~~Fixed vs per-site facts?~~ **Decided:** skip shade in this slice. Original question: Juglone and nitrogen are true everywhere. Shade depends on placement. This slice only does facts that don't depend on the site. Shade waits for site layout. OK?
 
 ## Decisions and changes
 - Use established vocabulary (USDA PLANTS, *Edible Forest Gardens*, GloBI, USDA NAC) instead of inventing terms. Units get optional external IDs. Importers are later adapters on the same port. (User, review round 1)
 - Stop before importing external data. The user will set up a local environment with access to those sites. (User, review round 1)
+- Approved with `Unit` as the name and shade left out. (User, review round 2)

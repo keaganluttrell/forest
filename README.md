@@ -13,6 +13,7 @@ npm install
 npm run sim                                                      # example site, 20 years
 npm run sim -- sites/example-backyard/site.ts --years 30 --map 3,10,30
 npm run verify                                                   # typecheck + tests + every site
+npm run catalog -- check native-persimmon-guild                  # check a pattern against the catalog
 ```
 
 ## How we work
@@ -37,7 +38,10 @@ Sample output (year 5 of the example backyard; capitals are trunks, lowercase ar
 learn/                 Learning path. Start at learn/README.md
 resources/             Annotated sources: people, books, organizations, flora, fauna
 src/
-  types.ts             Plant, Planting, Site, Guild types
+  domain/              The catalog model: Unit, Relationship, Rule, Pattern, Check (pure, no I/O)
+  ports/               Interfaces the domain needs from outside (CatalogSource)
+  adapters/            ts-catalog (catalog data as TypeScript), cli (`npm run catalog`)
+  types.ts             Plant, Planting, Site, Guild types for the simulation (to be moved onto domain/)
   catalog/plants.ts    Plant catalog for Middle TN (20 species: mostly natives)
   catalog/guilds.ts    Starter guilds
   sim/simulate.ts      Yearly growth and shade model

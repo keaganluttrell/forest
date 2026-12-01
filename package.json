@@ -7,10 +7,11 @@
   "scripts": {
     "sim": "tsx src/cli.ts",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test test/*.test.ts",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
     "check": "npm run typecheck && npm test",
     "verify:sites": "tsx scripts/verify-sites.ts",
-    "verify": "npm run check && npm run verify:sites"
+    "verify": "npm run check && npm run verify:sites",
+    "catalog": "tsx src/adapters/cli/catalog.ts"
   },
   "engines": {
     "node": ">=20"

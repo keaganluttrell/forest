@@ -1,0 +1,51 @@
+/** Integrity of the real catalog data (step 5 of plan 001). */
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { tsCatalogSource } from "../../src/adapters/ts-catalog/index.ts";
+import { findPattern, validateCatalog } from "../../src/domain/catalog.ts";
+import { checkPattern, defaultChecks } from "../../src/domain/checks.ts";
+import { patternId } from "../../src/domain/ids.ts";
+import { defaultRules } from "../../src/domain/rules.ts";
+import { isPlant } from "../../src/domain/unit.ts";
+
+const catalog = tsCatalogSource.load();
+
+test("the catalog loads and validates", () => {
+  assert.deepEqual(validateCatalog(catalog), []);
+  assert.ok(catalog.units.length >= 9);
+});
+
+test("every plant grows in Middle Tennessee (zones 7a–7b)", () => {
+  for (const u of catalog.units.filter(isPlant)) {
+    assert.ok(u.zones.min <= 7 && u.zones.max >= 7.5, `${u.id} zones ${u.zones.min}–${u.zones.max}`);
+  }
+});
+
+test("external ids are never filled in by hand", () => {
+  for (const u of catalog.units) {
+    assert.deepEqual(u.externalIds, {}, `${u.id}: externalIds must come from an importer`);
+  }
+});
+
+test("every source has a URL and every relationship cites one", () => {
+  for (const s of catalog.sources) assert.ok(s.url?.startsWith("https://"), s.id);
+  for (const r of catalog.relationships) assert.notEqual(r.evidence.level, "rule");
+});
+
+test("under-black-walnut reports the walnut → apple juglone conflict", () => {
+  const p = findPattern(catalog, patternId("under-black-walnut"));
+  assert.ok(p);
+  const report = checkPattern(catalog, p, defaultRules, defaultChecks);
+  const conflict = report.findings.find((f) => f.severity === "conflict");
+  assert.ok(conflict?.message.includes("Black walnut") && conflict.message.includes("Apple"), conflict?.message);
+  assert.equal(report.findings.filter((f) => f.severity === "conflict").length, 1, "pawpaw and persimmon tolerate juglone");
+});
+
+test("native-persimmon-guild has no conflicts and supports wildlife", () => {
+  const p = findPattern(catalog, patternId("native-persimmon-guild"));
+  assert.ok(p);
+  const report = checkPattern(catalog, p, defaultRules, defaultChecks);
+  assert.ok(!report.findings.some((f) => f.severity === "conflict"));
+  assert.ok(report.findings.some((f) => f.check === "has-nitrogen-fixer" && f.severity === "ok"));
+  assert.deepEqual(report.supports.map((u) => u.id).sort(), ["parasitoid-wasps", "zebra-swallowtail"]);
+});
