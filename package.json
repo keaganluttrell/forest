@@ -1,0 +1,21 @@
+{
+  "name": "forest",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Learn, simulate, and build food forests in Middle Tennessee.",
+  "type": "module",
+  "scripts": {
+    "sim": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "check": "npm run typecheck && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,20 @@
+# Learn
+
+A learning path, in order. Each page is short. Read one, then go try something in the simulation.
+
+1. [Foundations](01-foundations.md): what a food forest is and isn't
+2. [Layers](02-layers.md): using vertical space, and the sun budget
+3. [Guilds](03-guilds.md): plants that help each other
+4. [Succession](04-succession.md): designing for year 1 *and* year 20
+5. [Soil and water](05-soil-and-water.md): sheet mulching, fungi, drought, and karst
+6. [Middle Tennessee](06-middle-tennessee.md): climate, soils, pests, invasives, natives
+7. [Design process](07-design-process.md): observe, map, simulate, plant, record
+8. [How the simulation works](08-modeling.md): the model and its limits
+
+## Exercises
+
+- [ ] Run `npm run sim` and figure out why the female spicebush dies but the male survives.
+- [ ] Move the elderberries so they survive to year 20. What did you give up?
+- [ ] Add a black walnut to the example site and see what the checks report.
+- [ ] Look up your address on the USDA Web Soil Survey and write down the soil series.
+- [ ] Add a plant to [`src/catalog/plants.ts`](../src/catalog/plants.ts), such as American hazelnut, groundnut, or hardy kiwi.

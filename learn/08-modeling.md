@@ -1,0 +1,44 @@
+# 8. How the simulation works
+
+The simulation in [`src/sim/`](../src/sim/) is a **toy model for building intuition**. It shows how spacing, light, and time interact. It won't predict how many pounds of pawpaws you'll get. Every simplification is listed here so you know what it ignores.
+
+## The model, year by year
+
+**1. Size.** Each plant tracks *growth progress*: effective years of growing. A sunlit plant gains 1 per year. A shaded plant gains less. Size follows a curve from 15% of mature size at planting up to 100% at `yearsToMature`, growing fast early and leveling off.
+
+**2. Light.** Seen from above, every crown is a circle. A taller plant casts a shadow that reaches north:
+
+```
+shadow length = (height difference) / tan(sun elevation)
+```
+
+With the default sun elevation of 60°, a tree 20 ft taller than its neighbor shades about 11.5 ft to the north. The shadow footprint is a circle covering the crown plus that northward sweep. The light a plant gets is:
+
+```
+light = Π over taller neighbors of (1 − canopyDensity × fraction of my crown in their shadow)
+```
+
+**3. Growth.** If `light ≥ minLight`, the plant grows at full speed. Below that, growth is proportional (`light / minLight`). Being near a nitrogen-fixer gives a 10% boost.
+
+**4. Death.** A plant with less than half its `minLight` for 5 years in a row dies.
+
+**5. Yield.** Yield starts at `yearsToFirstYield`, ramps to 1.0 at maturity, and scales with light. Plants without a pollination partner yield 30%, which allows for wild pollinators and partial self-fertility. Male plants of dioecious species never yield.
+
+## What it ignores (on purpose, for now)
+
+- Soil, water, nutrients (except the nitrogen bonus), and root competition
+- Pests, disease, deer, weather, and late frosts
+- Pruning, which in reality is how you *manage* the shade it predicts
+- Seasons and daily sun path. It uses one average sun elevation
+- Plants spreading (suckering pawpaws, running maypop)
+
+## Ideas for growing it
+
+These make good learning projects:
+
+- **Pruning and thinning events** in the site config, e.g. `{ year: 8, action: "remove", target: 3 }`.
+- **Real sun path.** Compute the sun's position hour by hour for 36°N across the growing season.
+- **Water budget.** Monthly rainfall vs. evapotranspiration, with root depth.
+- **Spreading plants** that sucker or run.
+- **Calibration.** Record real heights each fall in your journal and fit `yearsToMature` per plant.
+- **A web view** that draws the map as an SVG, with a slider for the year.
