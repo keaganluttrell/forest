@@ -13,6 +13,7 @@ When this is done, `npm run catalog -- check native-persimmon-guild` prints a re
 - The existing simulation (`src/sim/`, `src/types.ts`). It stays untouched and keeps working. A later plan moves it onto the new domain.
 - Strategy, finance, site layout, UI.
 - Site features (ponds, fences, buildings). The design leaves room for them, but they aren't built here.
+- **Importing external data** (USDA PLANTS, PFAF, GloBI). This plan only makes the types *ready* for importers. See "Stop point" below.
 
 ## Concepts (the CS behind it)
 
@@ -28,11 +29,25 @@ When this is done, `npm run catalog -- check native-persimmon-guild` prints a re
 
 **Functional core, imperative shell.** Everything in `src/domain/` is pure functions over plain data: no file reads, no printing, no randomness. Adapters do the I/O at the edges.
 
+## Vocabulary alignment (don't invent what's already defined)
+
+Our names follow established sources, so later importers map cleanly. Each mapping is recorded in `src/domain/vocabulary.ts` and explained in `learn/09-catalog-model.md`.
+
+| Our field / term | Aligned to | Notes |
+|---|---|---|
+| `layer`, functions (`nitrogen-fixer`, `insectary`, `mulch-maker`, `groundcover`) | *Edible Forest Gardens* layers and plant functions | Same words as the book |
+| `shadeTolerance`, `nitrogenFixation`, `phRange`, `bloomMonths`, `heightFt`, `droughtTolerance`, `deerPalatability` | USDA PLANTS Characteristics: *Shade Tolerance*, *Nitrogen Fixation*, *pH Minimum/Maximum*, *Bloom Period*, *Height, Mature*, *Drought Tolerance*, *Palatable Browse Animal* | The USDA field names are from its documentation. Confirm them against the real download before writing the importer |
+| `RelationshipKind`: `pollinates`, `eats`, `host-of`, `parasite-of`, `pathogen-of`, `visits-flowers-of` | GloBI interaction types (Relations Ontology) | Middle TN-specific kinds with no GloBI equivalent (`juglone`, `nitrogen`, `mulches`, `decoys`) are marked `local` |
+| `Pattern.scale` and kinds (`guild`, `alley-row`, `windbreak`, `silvopasture`, `forest-farming`, `riparian-buffer`) | *Edible Forest Gardens* guild types + USDA NAC's five practices | Guild subtypes: `mutual-support`, `resource-partitioning` |
+
+Each unit carries **external IDs** (USDA PLANTS symbol, GBIF taxon key) so it links to every database. They are **optional and left empty** in this plan. An importer fills them later. We don't type them in from memory, because a wrong ID is worse than none.
+
 ## Layout
 
 ```
 src/domain/            pure core: types and functions only, imports nothing outside domain/
   ids.ts               branded ids: UnitId, SourceId (a typo'd id is a type error)
+  vocabulary.ts        our terms → USDA PLANTS / EFG / GloBI terms (data only)
   unit.ts              Unit, Plant, Animal, Fungus, Trait, Product, Month, Layer
   relationship.ts      Relationship, RelationshipKind, Effect, Evidence
   rules.ts             Rule type + the first rules (juglone, nitrogen)
@@ -44,6 +59,8 @@ src/ports/
 src/adapters/
   ts-catalog/          data written as TypeScript (the slice's units, edges, sources)
   cli/                 `npm run catalog`: prints a pattern report
+  (later) usda-plants/ importer: USDA PLANTS Characteristics → Plant properties
+  (later) globi/       importer: GloBI interactions → Relationships
 test/domain/           unit tests for rules, checks, catalog integrity
 ```
 
@@ -66,15 +83,23 @@ type Trait =
   | "deer-resistant" | "shade-tolerant" | "needs-partner" | "spreads";
 interface Product { what: "fruit" | "nut" | "berry" | "leaf" | "flower" | "tuber" | "mulch"; months: Month[] }
 
-interface UnitBase { id: UnitId; commonName: string; scientificName: string; native: boolean; traits: Trait[]; notes: string[] }
-interface Plant  extends UnitBase { kind: "plant"; layer: Layer; produces: Product[]; heightFt: number; zones: { min: number; max: number } }
+interface ExternalIds { usdaSymbol?: string; gbifTaxonKey?: number }   // filled by importers, never guessed
+interface UnitBase { id: UnitId; commonName: string; scientificName: string; native: boolean; traits: Trait[]; notes: string[]; externalIds: ExternalIds }
+type Level = "none" | "low" | "medium" | "high";                       // USDA-style relative scale
+interface Plant extends UnitBase {
+  kind: "plant"; layer: Layer; produces: Product[]; heightFt: number; zones: { min: number; max: number }
+  shadeTolerance?: "intolerant" | "intermediate" | "tolerant"           // USDA Shade Tolerance
+  nitrogenFixation?: Level                                              // USDA Nitrogen Fixation
+  bloomMonths?: Month[]                                                 // USDA Bloom Period
+}
 interface Animal extends UnitBase { kind: "animal"; group: "insect" | "bird" | "mammal" | "other" }
 interface Fungus extends UnitBase { kind: "fungus" }
 type Unit = Plant | Animal | Fungus;
 
 // relationship.ts
-type RelationshipKind = "hosts" | "pollinates" | "feeds" | "protects" | "mulches"
-  | "eats" | "browses" | "infects" | "juglone" | "nitrogen";
+type RelationshipKind =
+  | "host-of" | "pollinates" | "visits-flowers-of" | "eats" | "parasite-of" | "pathogen-of"   // GloBI-aligned
+  | "juglone" | "nitrogen" | "mulches" | "decoys";                                           // local
 type Effect = "helps" | "harms" | "neutral";
 type Evidence =
   | { level: "research" | "extension" | "practitioner"; source: SourceId }
@@ -85,19 +110,21 @@ interface Relationship { from: UnitId; to: UnitId; kind: RelationshipKind; effec
 type Rule = { name: string; apply: (a: Unit, b: Unit) => Relationship | null };
 
 // pattern.ts
-interface Pattern { id: string; name: string; scale: "guild" | "row" | "block"; members: UnitId[] }
+type PatternKind = "mutual-support-guild" | "resource-partitioning-guild"
+  | "alley-row" | "windbreak" | "silvopasture" | "forest-farming" | "riparian-buffer";
+interface Pattern { id: string; name: string; kind: PatternKind; members: UnitId[] }
 type Severity = "ok" | "warn" | "conflict";
 interface Finding { check: string; severity: Severity; message: string; units: UnitId[] }
 type Check = { name: string; run: (members: Unit[], edges: Relationship[]) => Finding[] };
 
 // ports/catalog-source.ts
 interface Catalog { units: Unit[]; relationships: Relationship[]; sources: Source[] }
-interface Source { id: SourceId; title: string; url?: string }  // matches entries in resources/
+interface Source { id: SourceId; title: string; url?: string; license?: string }  // matches entries in resources/
 interface CatalogSource { load(): Catalog }
 ```
 
 ## Steps
-1. **Domain types.** Add `ids.ts`, `unit.ts`, `relationship.ts`, and `pattern.ts`, plus a test that the files in `domain/` import nothing outside it.
+1. **Domain types.** Add `ids.ts`, `unit.ts`, `relationship.ts`, `pattern.ts`, and `vocabulary.ts`, plus a test that the files in `domain/` import nothing outside it.
 2. **Rules.** Add `rules.ts` with `juglone` (sensitive and tolerant) and `nitrogen`, plus `derive(catalog)`, which returns recorded and derived edges. Test each rule on a positive and a negative pair.
 3. **Checks.** Add `checks.ts` with `hasNitrogenFixer`, `hasInsectary`, `hasGroundcover`, `noConflictsInside`, and `partnersNeeded`, plus `checkPattern()`. Test each one.
 4. **Port and data adapter.** Add `CatalogSource` and the `ts-catalog` adapter with the slice: persimmon, black walnut, pawpaw, apple, false indigo, and yarrow; zebra swallowtail, white-tailed deer, and parasitoid wasps. Include 3–4 sources taken from `resources/`, and two patterns: *native persimmon guild* and *under a black walnut*.
@@ -105,6 +132,9 @@ interface CatalogSource { load(): Catalog }
 6. **CLI adapter.** Add `npm run catalog -- check <pattern-id>` and `npm run catalog -- show <unit-id>`.
 7. **Docs.** Add `learn/09-catalog-model.md` covering Unit, Relationship, Rule, and Pattern in plain language, plus how to add a unit or a relationship. Update the README layout and CLAUDE.md (the dependency rule).
 8. Run `npm run verify`, then the verify agent.
+
+## Stop point
+This plan ends **before any external data is imported**. Steps 1–8 use only hand-entered data for the ~9 slice units, with `externalIds` empty. The next plans (USDA PLANTS importer, GloBI importer) need network access to those sites, which this cloud container doesn't have. Stop there and hand back to the user.
 
 ## Done when
 - [ ] `npm run verify` passes, and the existing sim still runs unchanged
@@ -115,8 +145,9 @@ interface CatalogSource { load(): Catalog }
 
 ## Open questions for review
 1. **Name: "Unit"?** You said "elements of the farm." `Unit` fits living things. Later, site features (pond, fence, existing walnut) could join as `Element = Unit | Feature`. Or should everything be called `Element` from the start?
-2. **Traits as a closed list.** A fixed `Trait` union means the compiler catches typos, but every new trait needs a code change. That's my recommendation for now. The alternative is free-form tags.
+2. ~~Traits as a closed list?~~ **Decided:** a closed list, with names aligned to USDA PLANTS and *Edible Forest Gardens* (see Vocabulary alignment).
 3. **Fixed vs per-site facts.** Juglone and nitrogen are true everywhere. Shade depends on placement. This slice only does facts that don't depend on the site. Shade waits for site layout. OK?
 
 ## Decisions and changes
-(Filled in during review.)
+- Use established vocabulary (USDA PLANTS, *Edible Forest Gardens*, GloBI, USDA NAC) instead of inventing terms. Units get optional external IDs. Importers are later adapters on the same port. (User, review round 1)
+- Stop before importing external data. The user will set up a local environment with access to those sites. (User, review round 1)

@@ -56,6 +56,13 @@ Match the process to the size of the change:
 - Never add invasive species as plantable (autumn olive, white mulberry, bush honeysuckle, privet, Callery pear...). They can be mentioned as things to remove.
 - New plants must cover zones 7a–7b (a test enforces this).
 
+**External data**
+- **Stop before importing external data.** When a step needs data from an outside source (USDA PLANTS, PFAF, GloBI, GBIF...), stop and tell the user what's needed, from where, and under what license. Don't hand-copy bulk data from memory, and never make up records or IDs.
+- Use established vocabulary instead of inventing it: *Edible Forest Gardens* for layers, functions, and guild types; USDA PLANTS Characteristics for plant properties; GloBI / Relations Ontology for interaction kinds; USDA NAC for farm-scale practices. Record each mapping in `src/domain/vocabulary.ts`.
+- External IDs (USDA symbol, GBIF key) come from an importer or a checked lookup. Never guess them.
+- Record each source's license in its `Source` entry. Confirm PFAF's terms before importing, and check GloBI's per source dataset.
+- The cloud container can't reach these sites (the proxy blocks them). Imports run where the user has set up access.
+
 **Docs**
 - Short pages, plain language, Middle TN examples.
 - If code behavior changes, update the doc that describes it in the same change.
