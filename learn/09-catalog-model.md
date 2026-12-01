@@ -10,7 +10,7 @@ npm run catalog -- check under-black-walnut
 
 ## 1. Unit: a living thing with properties
 
-A **unit** is one species: a plant, an animal (insects count), or a fungus. Every unit has a common and scientific name, whether it's native to Middle TN, a list of **traits**, and notes. Plants also have a layer, height, hardiness zones, and what they **produce** and in which months.
+A **unit** is one species: a plant, an animal (insects count), or a fungus. Every unit has a common and scientific name, whether it's native to Middle TN, a list of **traits**, **cautions** (toxicity to people, pets, or livestock; invasiveness), and notes. Plants also have a layer, height, hardiness zones, and what they **produce** and in which months.
 
 **Traits** are a fixed list (`TRAITS` in [`unit.ts`](../src/domain/unit.ts)), such as `nitrogen-fixer`, `insectary`, `juglone-sensitive`, `needs-partner`, and `deer-resistant`. A fixed list means a typo is a compile error, and every trait has a written meaning in [`vocabulary.ts`](../src/domain/vocabulary.ts).
 

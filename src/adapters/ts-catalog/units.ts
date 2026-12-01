@@ -116,11 +116,11 @@ export const units: Unit[] = [
     group: "insect",
     id: unitId("zebra-swallowtail"),
     commonName: "Zebra swallowtail",
-    scientificName: "Protographium marcellus (formerly Eurytides marcellus)",
+    scientificName: "Protographium marcellus",
     native: true,
     traits: [],
     cautions: [],
-    notes: ["Its caterpillars eat only pawpaw and its relatives (Asimina). In Middle TN, that means pawpaw."],
+    notes: ["Its caterpillars eat only pawpaw and its relatives (Asimina). In Middle TN, that means pawpaw.", "Formerly Eurytides marcellus."],
     externalIds: {},
   },
   {

@@ -36,6 +36,7 @@ function describe(u: Unit): string[] {
   if (isPlant(u)) {
     lines.push(u.produces.length ? `  produces: ${u.produces.map((p) => `${p.what} (${months(p.months)})`).join("; ")}` : "  produces: nothing to harvest");
   }
+  for (const c of u.cautions) lines.push(`  ⚠ ${c}`);
   for (const n of u.notes) lines.push(`  · ${n}`);
   return lines;
 }

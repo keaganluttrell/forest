@@ -1,6 +1,6 @@
 # 001: Domain foundation (one vertical slice)
 
-**Status:** approved
+**Status:** done
 **Size:** large
 
 ## Goal
