@@ -4,6 +4,58 @@ Food forest learning, simulation, and planning repo for **Middle Tennessee (USDA
 
 - Docs are Markdown in `learn/`. TypeScript is the config language for sites (`sites/*/site.ts`) and the plant catalog (`src/catalog/`).
 - Coordinates: feet, x = east, y = south (north is smaller y). Shadows fall north.
-- Run `npm run check` (tsc + node:test) after changes. `npm run sim` runs the example site.
-- Plant facts should be accurate for Middle TN. Flag invasives, toxicity, and juglone sensitivity in `cautions`. Never recommend planting invasives (e.g. autumn olive, white mulberry).
 - The simulation is a teaching model. Document any new mechanic and its limits in `learn/08-modeling.md`.
+- `npm run sim` runs the example site; `npm run verify` is the full gate (typecheck, tests, every site).
+
+## Workflow: plan → build → verify
+
+Match the process to the size of the change:
+
+| Size | Examples | Plan | Verify |
+|---|---|---|---|
+| **Small** | Typo, doc wording, one plant's numbers, a test fix | None. Just do it | `npm run verify` |
+| **Medium** | New plant field, new check, new CLI flag, new learn page | In chat: goal, steps, out of scope. Wait for approval. No file needed | `npm run verify` + `verify` agent |
+| **Large** | Type changes, new sim mechanic, new module, anything touching many files | `plans/NNN-title.md`. Wait for approval | `npm run verify` + `verify` agent |
+
+**When unsure, go one size up.** Any change to `src/types.ts` is large.
+
+### Plan
+- Large changes: write `plans/NNN-title.md` from `plans/TEMPLATE.md`, numbered in order (`001-`, `002-`...). Medium changes: the chat plan is enough, though a file is fine if it helps.
+- Say what is out of scope, too.
+- Stop and get the user's approval before building. Record changes they ask for in the plan.
+
+### Build
+- **Types first.** Change `src/types.ts` before code that uses it, and let `tsc` show every place that needs updating.
+- **Tests with the change.** New behavior gets a test in `test/`. Bug fixes get a test that would have caught the bug.
+- Work in small steps and run `npm run check` often, not only at the end.
+- If the plan turns out wrong mid-build, stop. Update the plan and tell the user; don't quietly drift.
+
+### Verify
+1. `npm run verify` must pass (typecheck, tests, and a sim run of every site).
+2. For medium and large changes, run the **`verify` agent** (`.claude/agents/verify.md`). Give it the plan (file path or the chat summary) and the list of changed files. It's read-only and reports PASS or FAIL with evidence.
+3. On FAIL: fix, then verify again. Don't argue a FAIL away. Either fix it, or tell the user why you think it's wrong and let them decide.
+4. Tell the user the result honestly, including anything skipped.
+
+### Commit
+- One plan → one commit (or a few clear ones). Message says what and why.
+- If there's a plan file, mark it `Status: done` in the same commit.
+- Push to the session's working branch only.
+
+## Rules
+
+**Code**
+- Strict TypeScript. No `any`, and no `as` casts. Narrow `unknown` with a type guard instead (see `isSite` in `src/load-site.ts`).
+- `!` non-null assertions are allowed only on array indexes that are in bounds by construction (e.g. inside a loop over that array's length).
+- Data (plants, guilds, sites) is plain typed objects: no classes, no logic in data files.
+- Keep the sim deterministic: no randomness unless seeded and documented.
+- No new dependencies without asking. Today: `typescript`, `tsx`, `@types/node` only.
+
+**Plant data**
+- Facts must be accurate for Middle TN. Numbers are typical values. If a number is a rough guess, say so in that plant's `notes`.
+- Always record toxicity, invasiveness, and juglone sensitivity in `cautions` / flags.
+- Never add invasive species as plantable (autumn olive, white mulberry, bush honeysuckle, privet, Callery pear...). They can be mentioned as things to remove.
+- New plants must cover zones 7a–7b (a test enforces this).
+
+**Docs**
+- Short pages, plain language, Middle TN examples.
+- If code behavior changes, update the doc that describes it in the same change.

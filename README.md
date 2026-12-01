@@ -12,8 +12,12 @@ Learn, simulate, and build **food forests in Middle Tennessee** (USDA zones 7a�
 npm install
 npm run sim                                                      # example site, 20 years
 npm run sim -- sites/example-backyard/site.ts --years 30 --map 3,10,30
-npm run check                                                    # typecheck + tests
+npm run verify                                                   # typecheck + tests + every site
 ```
+
+## How we work
+
+Changes follow **plan → build → verify**. Small changes skip the written plan. Large ones get a plan file in `plans/` that you approve first, and an independent read-only `verify` agent checks the result before commit. The rules are in [CLAUDE.md](CLAUDE.md).
 
 Sample output (year 5 of the example backyard; capitals are trunks, lowercase are crowns, north is up; `a` persimmon, `b` pawpaw, `c` apple, `d` serviceberry, `e` elderberry):
 
@@ -38,11 +42,15 @@ src/
   sim/simulate.ts      Yearly growth and shade model
   sim/checks.ts        Design checks (juglone, pollination, crowding, zones)
   sim/render.ts        ASCII map and tables
+  load-site.ts         Loads and shape-checks a site.ts
   cli.ts               `npm run sim`
 sites/
   example-backyard/    A worked 60×40 ft Nashville backyard. Copy it for your own site
 journal/               Dated notes on what you planted and what happened
 test/                  Tests (node:test)
+scripts/               verify-sites.ts: runs checks + sim on every site
+plans/                 Written plans for large changes (TEMPLATE.md)
+.claude/agents/        verify.md: the independent verifier agent
 ```
 
 ## Start your own site

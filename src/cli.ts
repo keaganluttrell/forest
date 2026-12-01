@@ -5,12 +5,10 @@
  *   npm run sim -- sites/example-backyard/site.ts    # pick a site
  *   npm run sim -- <site> --years 30 --map 5,10,20   # more years, maps at chosen years
  */
-import { resolve } from "node:path";
-import { pathToFileURL } from "node:url";
 import { checkSite } from "./sim/checks.ts";
 import { renderLegend, renderMap, renderPlantTable, renderSummary } from "./sim/render.ts";
 import { simulate } from "./sim/simulate.ts";
-import type { Site } from "./types.ts";
+import { loadSite } from "./load-site.ts";
 
 interface Args {
   sitePath: string;
@@ -36,8 +34,7 @@ function parseArgs(argv: string[]): Args {
 
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
-  const mod = (await import(pathToFileURL(resolve(args.sitePath)).href)) as { default: Site };
-  const site = mod.default;
+  const site = await loadSite(args.sitePath);
 
   console.log(`\n${site.name}\n${site.description}\n`);
 
