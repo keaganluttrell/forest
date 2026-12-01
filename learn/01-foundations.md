@@ -31,7 +31,4 @@ Left alone, most of Middle Tennessee doesn't stay lawn or field. It turns into *
 
 ## Further reading
 
-- **Dave Jacke & Eric Toensmeier, *Edible Forest Gardens* (vols. 1 & 2).** The deep reference for eastern North America. Vol. 2 has huge plant tables.
-- **Martin Crawford, *Creating a Forest Garden*.** Practical and well illustrated (UK-based, but the principles carry over).
-- **Toby Hemenway, *Gaia's Garden*.** The friendliest introduction to permaculture-style home gardens.
-- **UT Extension.** Fruit variety recommendations, soil testing, and pest guides tuned to Tennessee.
+Start with Hemenway's *Gaia's Garden*, then Jacke & Toensmeier's *Edible Forest Gardens*. For farm scale, read Mark Shepard's *Restoration Agriculture*. All of them are annotated, with notes on how well they fit Middle TN, in [resources/people-and-books](../resources/people-and-books.md).

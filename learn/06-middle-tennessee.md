@@ -58,5 +58,10 @@ Middle TN has an excellent native food palette, and natives handle the local pes
 ## Good local resources
 
 - **UT Extension**: county offices, soil testing, and fruit and pest publications for Tennessee.
-- **Tennessee Native Plant Society**: native plant sales and info.
+- **[TN-KY Plant Atlas](https://tennessee-kentucky.plantatlas.usf.edu/)**: is it native, and in which counties?
+- **[TN Invasive Plant Council](https://www.tnipc.org/)**: the state invasive list, ranked by threat. Check any non-native against it.
+- **[Tennessee Native Plant Society](https://www.tnps.org/)**: native plant sales, seminars, and field trips.
+- **Kentucky State University Pawpaw Program**: cultivars and growing research, 200 miles north.
 - **Local nurseries** that carry pawpaw and persimmon cultivars. Ask at farmers markets.
+
+The full annotated list is in [resources/](../resources/README.md).

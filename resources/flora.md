@@ -1,0 +1,83 @@
+# Flora
+
+Plant databases and lists. Use these to check the plant catalog in [`src/catalog/plants.ts`](../src/catalog/plants.ts).
+
+## Is it native here?
+
+### Tennessee-Kentucky Plant Atlas
+**Type:** database · **Fit:** high
+
+The authoritative answer to "does this plant grow wild in Tennessee, and in which counties?" A species is listed only if a herbarium specimen documents it. It covers native and non-native species, with photos and county maps. Supported by the Tennessee Native Plant Society.
+
+**Use it for:** setting `native` in the plant catalog, and checking that a plant grows in your county.
+
+[tennessee-kentucky.plantatlas.usf.edu](https://tennessee-kentucky.plantatlas.usf.edu/)
+
+### University of Tennessee Herbarium: vascular plant database
+**Type:** database · **Fit:** high
+
+Search Tennessee flora by name, county, or genus, including **state status** (rare, threatened, endangered).
+
+**Use it for:** checking whether a plant on your site is rare before you clear anything.
+
+[herbarium.utk.edu/vascular](https://herbarium.utk.edu/vascular/)
+
+### Tennessee Native Plant Society (TNPS)
+**Type:** community · **Fit:** high
+
+Monthly online seminars, field trips, native plant sales, and the standard books: *Guide to the Vascular Plants of Tennessee* and *Wildflowers of Tennessee*.
+
+**Use it for:** sourcing native plants and learning from local botanists.
+
+[tnps.org](https://www.tnps.org/)
+
+## What not to plant
+
+### Tennessee Invasive Plant Council (TN-IPC)
+**Type:** database · **Fit:** high
+
+The standard list of **invasive plants in Tennessee**. It has a *natural areas* list (ranked by threat level) and a *disturbed habitats* list. It was formerly the TN Exotic Pest Plant Council (TN-EPPC).
+
+**Use it for:** checking any non-native plant before it goes in the catalog, and finding what to remove on a new site.
+
+[tnipc.org](https://www.tnipc.org/)
+
+## Plant facts
+
+### USDA PLANTS Database
+**Type:** database · **Fit:** medium (national)
+
+Standard names, synonyms, native status by state, and distribution maps.
+
+**Use it for:** checking `scientificName` in the catalog.
+
+[plants.usda.gov](https://plants.usda.gov/)
+
+### Lady Bird Johnson Wildflower Center: Native Plant Database
+**Type:** database · **Fit:** medium (national, Texas-based)
+
+Native plant profiles with light, water, and soil needs, bloom times, and wildlife value. Search by state.
+
+**Use it for:** checking light and soil needs (`minLight`, notes) for native plants.
+
+[wildflower.org/plants](https://www.wildflower.org/plants/)
+
+## Soil
+
+### USDA Web Soil Survey
+**Type:** database · **Fit:** high
+
+Draw your property on a map and get the **soil series**, drainage class, depth to bedrock, typical pH, and limits for building or farming.
+
+**Use it for:** the first step on any new site, before you buy a single plant.
+
+[websoilsurvey.nrcs.usda.gov](https://websoilsurvey.nrcs.usda.gov/)
+
+### UT Soil, Plant and Pest Center
+**Type:** extension · **Fit:** high
+
+The lab for your actual soil test. It's cheap and comes with recommendations. See [organizations](organizations.md#ut-extension-university-of-tennessee).
+
+**Use it for:** real pH and nutrient numbers for `sites/<name>/observations.md`.
+
+[soillab.tennessee.edu](https://soillab.tennessee.edu/)

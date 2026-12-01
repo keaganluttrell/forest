@@ -11,6 +11,8 @@ A learning path, in order. Each page is short. Read one, then go try something i
 7. [Design process](07-design-process.md): observe, map, simulate, plant, record
 8. [How the simulation works](08-modeling.md): the model and its limits
 
+Going deeper: [resources/](../resources/README.md) lists the books, organizations, and databases behind these pages, and how far to trust each one.
+
 ## Exercises
 
 - [ ] Run `npm run sim` and figure out why the female spicebush dies but the male survives.

@@ -21,7 +21,7 @@ Fall is ideal: the cardboard breaks down over winter and you plant in late winte
 
 ### Test before you amend
 
-Get a soil test before adding lime, sulfur, or fertilizer. **UT Extension** runs soil testing through your county Extension office for a small fee. The result tells you pH, phosphorus, potassium, and what (if anything) to add.
+Get a soil test before adding lime, sulfur, or fertilizer. The **[UT Soil, Plant and Pest Center](https://soillab.tennessee.edu/)** in Nashville does it for a small fee. Pick up a sample box at your county Extension office. Look up your soil series on the [USDA Web Soil Survey](https://websoilsurvey.nrcs.usda.gov/) first. The result tells you pH, phosphorus, potassium, and what (if anything) to add.
 
 - Most fruit trees want **pH 6.0–7.0**. Persimmon, pawpaw, and plum are flexible.
 - Blueberries and chestnuts want **acidic soil (4.5–5.5 for blueberries)**. That's hard on limestone-derived Central Basin soils. Grow them on the Highland Rim or in amended beds, or pick other plants.

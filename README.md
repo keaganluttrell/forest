@@ -2,7 +2,7 @@
 
 Learn, simulate, and build **food forests in Middle Tennessee** (USDA zones 7a–7b).
 
-- **Learn:** short guides on layers, guilds, succession, soil, and the regional specifics of Middle TN.
+- **Learn:** short guides on layers, guilds, succession, soil, and the regional specifics of Middle TN, backed by [annotated resources](resources/README.md).
 - **Simulate:** describe a site in TypeScript, then watch it grow for 20+ years. The sim tracks shade, deaths, canopy cover, and yield, and design checks catch juglone conflicts, missing pollinators, and crowding.
 - **Build:** site plans, observations, and a planting journal for real places.
 
@@ -35,6 +35,7 @@ Sample output (year 5 of the example backyard; capitals are trunks, lowercase ar
 
 ```
 learn/                 Learning path. Start at learn/README.md
+resources/             Annotated sources: people, books, organizations, flora, fauna
 src/
   types.ts             Plant, Planting, Site, Guild types
   catalog/plants.ts    Plant catalog for Middle TN (20 species: mostly natives)
