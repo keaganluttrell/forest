@@ -166,4 +166,4 @@ This plan ends **before any external data is imported**. Steps 1–8 use only ha
 10. Evidence levels on the NWF and Xerces edges are `research`: the level describes the evidence behind the claim, and those guides summarize published host-plant and insectary research.
 11. Data fixes from review: 'GoldRush' apple isn't rust-resistant (fixed here and in the old catalog); zebra swallowtail uses its current name *Protographium marcellus*; yarrow notes its mixed native and Eurasian strains; black walnut no longer `needs-partner` (it's monoecious; a lone tree sets some nuts); deer cages are 5–6 ft (also fixed in `learn/03`).
 12. `package.json` engines is now `node >=22`, because the test script uses glob patterns that need Node 21+.
-13. **Pending user approval:** two CLAUDE.md rule changes made during the build: "`as const` is fine: it's not a cast," and "don't add features to `src/sim` until it moves onto `domain/`."
+13. **Approved by the user:** two CLAUDE.md rule changes made during the build: "`as const` is fine: it's not a cast," and "don't add features to `src/sim` until it moves onto `domain/`."
