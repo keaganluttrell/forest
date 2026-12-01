@@ -58,6 +58,8 @@ interface UnitBase {
   /** Native to Middle Tennessee. */
   native: boolean;
   traits: Trait[];
+  /** Hazards: toxicity to people, pets, or livestock; invasiveness; anything that can hurt. */
+  cautions: string[];
   notes: string[];
   externalIds: ExternalIds;
 }

@@ -175,7 +175,7 @@ export const plants: Plant[] = [
       "In humid Middle TN, susceptible cultivars struggle with cedar-apple rust, fire blight, and scab.",
     ],
     notes: [
-      "Eastern red cedar is everywhere in Middle TN and hosts cedar-apple rust. Pick resistant cultivars such as 'Liberty', 'Enterprise', 'GoldRush', or 'William's Pride'.",
+      "Eastern red cedar is everywhere in Middle TN and hosts cedar-apple rust. Pick rust-resistant cultivars such as 'Liberty' or 'Enterprise', and check each cultivar's rust rating (scab-immune 'GoldRush' is still susceptible to rust).",
       "Crabapples count as pollinators.",
     ],
     jugloneSensitive: true,

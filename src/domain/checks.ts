@@ -13,7 +13,7 @@ import { hasTrait, isPlant, type Trait, type Unit } from "./unit.ts";
 function hasFunction(name: string, trait: Trait, label: string, suggestion: string): Check {
   return {
     name,
-    description: `Does the pattern have a ${label.toLowerCase()}?`,
+    description: `Does any member have the ${trait} trait?`,
     run: ({ members }) => {
       const found = members.filter((u) => hasTrait(u, trait));
       return [

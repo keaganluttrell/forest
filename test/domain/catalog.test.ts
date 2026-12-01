@@ -50,6 +50,14 @@ test("catches contradictory properties", () => {
   assert.match(errors, /disagrees with the nitrogen-fixer trait/);
 });
 
+test("a recorded edge replaces the same rule-derived edge", () => {
+  const c = base();
+  c.relationships.push({ from: unitId("walnut"), to: unitId("apple"), kind: "juglone", effect: "harms", why: "Recorded.", evidence: { level: "extension", source: sourceId("ext") } });
+  const juglone = allRelationships(c, defaultRules).filter((e) => e.kind === "juglone");
+  assert.equal(juglone.length, 1);
+  assert.equal(juglone[0]?.evidence.level, "extension");
+});
+
 test("allRelationships = recorded + derived", () => {
   const edges = allRelationships(base(), defaultRules);
   assert.equal(edges.length, 2);

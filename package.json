@@ -14,7 +14,7 @@
     "catalog": "tsx src/adapters/cli/catalog.ts"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

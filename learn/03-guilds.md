@@ -36,5 +36,5 @@ This guild and two more are defined in [`src/catalog/guilds.ts`](../src/catalog/
 
 - **Black walnut.** Juglone from walnut roots poisons apples, blueberries, tomatoes, blackberries, and others. Pawpaw, persimmon, elderberry, and mulberry tolerate it. `npm run sim` flags conflicts.
 - **Cedar-apple rust.** Eastern red cedar hosts a fungus that also infects apples. You can't remove every cedar in Middle TN, so choose resistant apple cultivars.
-- **Deer.** A guild is pointless if deer eat it to the ground. Cage young trees (4–5 ft wire, staked) until their lower branches are out of reach.
+- **Deer.** A guild is pointless if deer eat it to the ground. Cage young trees (5–6 ft wire, staked: deer browse up to about 6 ft) until their lower branches are out of reach.
 - **Grass is the enemy of young trees.** Fescue and Bermuda compete hard for water and nitrogen. Sheet mulch at least out to the future drip line.

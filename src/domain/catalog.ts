@@ -33,9 +33,16 @@ export function findPattern(catalog: Catalog, id: PatternId): Pattern | undefine
   return catalog.patterns.find((p) => p.id === id);
 }
 
-/** Recorded relationships plus everything the rules derive. */
+/**
+ * Recorded relationships plus everything the rules derive. If a rule derives
+ * an edge that's also recorded (same from, to, and kind), the recorded one
+ * wins: it has a real source.
+ */
 export function allRelationships(catalog: Catalog, rules: readonly Rule[]): Relationship[] {
-  return [...catalog.relationships, ...deriveRelationships(catalog.units, rules)];
+  const key = (r: Relationship): string => `${r.from}|${r.kind}|${r.to}`;
+  const recorded = new Set(catalog.relationships.map(key));
+  const derived = deriveRelationships(catalog.units, rules).filter((r) => !recorded.has(key(r)));
+  return [...catalog.relationships, ...derived];
 }
 
 /**

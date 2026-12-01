@@ -19,6 +19,7 @@ export const units: Unit[] = [
     zones: { min: 4, max: 9 },
     produces: [{ what: "fruit", months: [9, 10, 11, 12], note: "Eat fully soft" }],
     traits: ["needs-partner", "juglone-tolerant"],
+    cautions: ["Unripe fruit is extremely astringent."],
     notes: [
       "Separate male and female trees. Some cultivars ('Meader', 'Prok') fruit without a male.",
       "Deep taproot: plant small, and plant once.",
@@ -35,8 +36,12 @@ export const units: Unit[] = [
     heightFt: 70,
     zones: { min: 4, max: 9 },
     produces: [{ what: "nut", months: [10] }],
-    traits: ["makes-juglone", "needs-partner"],
-    notes: ["Often already growing on Middle TN sites. Usually you design around it rather than plant it."],
+    traits: ["makes-juglone"],
+    cautions: ["Juglone harms many garden plants (see the juglone rule).", "Walnut wood shavings are toxic to horses. Never use them as bedding."],
+    notes: [
+      "Often already growing on Middle TN sites. Usually you design around it rather than plant it.",
+      "Male and female flowers on one tree. A lone tree sets some nuts; a second tree nearby improves the crop.",
+    ],
     externalIds: {},
   },
   {
@@ -50,6 +55,7 @@ export const units: Unit[] = [
     zones: { min: 5, max: 9 },
     produces: [{ what: "fruit", months: [8, 9] }],
     traits: ["needs-partner", "juglone-tolerant", "deer-resistant", "spreads"],
+    cautions: ["Seeds and skin are not edible.", "Some people react to the fruit. Try a little first."],
     notes: ["Seedlings need shade for 1–2 years. Mature trees fruit best in more sun.", "Suckers into a patch over time."],
     externalIds: {},
   },
@@ -64,7 +70,10 @@ export const units: Unit[] = [
     zones: { min: 4, max: 8 },
     produces: [{ what: "fruit", months: [8, 9, 10] }],
     traits: ["needs-partner", "juglone-sensitive"],
-    notes: ["Choose cultivars resistant to cedar-apple rust, e.g. 'Liberty', 'Enterprise', or 'GoldRush'."],
+    cautions: ["Seeds contain cyanogenic compounds. Harmless in normal eating; don't eat them by the handful."],
+    notes: [
+      "Eastern red cedar is everywhere in Middle TN and hosts cedar-apple rust. Choose rust-resistant cultivars such as 'Liberty' or 'Enterprise', and check each cultivar's rust rating (scab-immune 'GoldRush' is still susceptible to rust).",
+    ],
     externalIds: {},
   },
   {
@@ -78,6 +87,7 @@ export const units: Unit[] = [
     zones: { min: 4, max: 9 },
     produces: [{ what: "mulch", months: [6, 7], note: "Cut back hard every year or two" }],
     traits: ["nitrogen-fixer", "mulch-maker"],
+    cautions: ["Self-seeds. Native here, but considered invasive in some other regions."],
     notes: ["Native nitrogen-fixer."],
     externalIds: {},
   },
@@ -92,7 +102,11 @@ export const units: Unit[] = [
     zones: { min: 3, max: 9 },
     produces: [],
     traits: ["insectary", "groundcover", "deer-resistant"],
-    notes: ["Tolerates poor, dry soil."],
+    cautions: ["Toxic to dogs, cats, and horses if eaten in quantity (ASPCA)."],
+    notes: [
+      "Tolerates poor, dry soil.",
+      "Tennessee populations mix native and introduced Eurasian strains, and most nursery stock is Eurasian. Seek local native seed if that matters to you.",
+    ],
     externalIds: {},
   },
 
@@ -102,10 +116,11 @@ export const units: Unit[] = [
     group: "insect",
     id: unitId("zebra-swallowtail"),
     commonName: "Zebra swallowtail",
-    scientificName: "Eurytides marcellus",
+    scientificName: "Protographium marcellus (formerly Eurytides marcellus)",
     native: true,
     traits: [],
-    notes: ["Its caterpillars eat only pawpaw."],
+    cautions: [],
+    notes: ["Its caterpillars eat only pawpaw and its relatives (Asimina). In Middle TN, that means pawpaw."],
     externalIds: {},
   },
   {
@@ -116,7 +131,8 @@ export const units: Unit[] = [
     scientificName: "Odocoileus virginianus",
     native: true,
     traits: [],
-    notes: ["Heavy browsing pressure across Middle TN. Cage young trees 4–5 ft high."],
+    cautions: ["Carries ticks. Check yourself after working near deer trails."],
+    notes: ["Heavy browsing pressure across Middle TN. Deer browse up to about 6 ft, so cage young trees 5–6 ft high."],
     externalIds: {},
   },
   {
@@ -127,7 +143,8 @@ export const units: Unit[] = [
     scientificName: "Braconidae, Ichneumonidae, and others",
     native: true,
     traits: [],
-    notes: ["Tiny wasps that lay eggs in pest caterpillars. They need small flowers for nectar."],
+    cautions: [],
+    notes: ["Tiny wasps that lay eggs in pest caterpillars. They need small flowers for nectar. They don't sting people."],
     externalIds: {},
   },
 ];

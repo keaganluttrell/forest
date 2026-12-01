@@ -18,10 +18,18 @@ function tsFiles(dir: string): string[] {
   });
 }
 
+/** Every module specifier in a file: `import ... from`, `export ... from`, `import "x"`, and `import("x")`. */
+export function importsIn(text: string): string[] {
+  const patterns = [
+    /(?:import|export)\s[^'"]*?from\s+["']([^"']+)["']/g,
+    /import\s+["']([^"']+)["']/g,
+    /import\(\s*["']([^"']+)["']\s*\)/g,
+  ];
+  return patterns.flatMap((re) => [...text.matchAll(re)].map((m) => m[1] ?? ""));
+}
+
 function importsOf(file: string): string[] {
-  const text = readFileSync(file, "utf8");
-  const specs = [...text.matchAll(/(?:import|export)[^'"]*?from\s+["']([^"']+)["']/g)].map((m) => m[1] ?? "");
-  return specs;
+  return importsIn(readFileSync(file, "utf8"));
 }
 
 function checkLayer(layer: string, allowed: string[]): void {
@@ -36,6 +44,17 @@ function checkLayer(layer: string, allowed: string[]): void {
     }
   }
 }
+
+test("the import parser finds every import form", () => {
+  const text = [
+    'import { a } from "./a.ts";',
+    'import type { B } from "../ports/b.ts";',
+    'export { c } from "./c.ts";',
+    'import "../adapters/side-effect.ts";',
+    'const m = await import("../adapters/dynamic.ts");',
+  ].join("\n");
+  assert.deepEqual(importsIn(text).sort(), ["../adapters/dynamic.ts", "../adapters/side-effect.ts", "../ports/b.ts", "./a.ts", "./c.ts"]);
+});
 
 test("domain imports nothing outside domain/", () => checkLayer("domain", ["domain"]));
 test("ports import only domain/ and ports/", () => checkLayer("ports", ["domain", "ports"]));

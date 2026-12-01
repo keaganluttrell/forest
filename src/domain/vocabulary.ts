@@ -8,7 +8,7 @@
  */
 import type { RelationshipKind } from "./relationship.ts";
 import type { PatternKind } from "./pattern.ts";
-import type { Plant, Trait } from "./unit.ts";
+import type { Layer, Plant, Trait } from "./unit.ts";
 
 export type VocabularySource = "edible-forest-gardens" | "usda-plants" | "globi" | "usda-nac" | "local";
 
@@ -28,8 +28,20 @@ export const traitTerms: Record<Trait, Term> = {
   "juglone-sensitive": { meaning: "Stunted or killed by juglone.", source: "local", sourceTerm: "juglone sensitive" },
   "juglone-tolerant": { meaning: "Grows normally near black walnut.", source: "local", sourceTerm: "juglone tolerant" },
   "needs-partner": { meaning: "Fruits well only with a genetically different plant (or the other sex) nearby.", source: "local", sourceTerm: "cross-pollination required" },
+  // Lossy: USDA rates Low/Medium/High; we keep only "Low" as this trait. An importer may want a full field.
   "deer-resistant": { meaning: "Deer rarely browse it.", source: "usda-plants", sourceTerm: "Palatable Browse Animal: Low" },
   spreads: { meaning: "Spreads by roots, runners, or suckers beyond where planted.", source: "edible-forest-gardens", sourceTerm: "running / thicket-forming habit" },
+};
+
+/** Our layer names are shorter; EFG's are recorded here. */
+export const layerTerms: Record<Layer, Term> = {
+  canopy: { meaning: "Tall trees, 30 ft and up.", source: "edible-forest-gardens", sourceTerm: "tall-tree layer (canopy)" },
+  "sub-canopy": { meaning: "Small trees, 10–30 ft.", source: "edible-forest-gardens", sourceTerm: "low-tree layer" },
+  shrub: { meaning: "Woody plants, 3–10 ft.", source: "edible-forest-gardens", sourceTerm: "shrub layer" },
+  herbaceous: { meaning: "Non-woody plants, 1–4 ft.", source: "edible-forest-gardens", sourceTerm: "herbaceous layer" },
+  groundcover: { meaning: "Low plants that cover the soil.", source: "edible-forest-gardens", sourceTerm: "ground-cover layer" },
+  root: { meaning: "Plants grown for underground parts.", source: "edible-forest-gardens", sourceTerm: "underground layer" },
+  vine: { meaning: "Climbers.", source: "edible-forest-gardens", sourceTerm: "vine layer" },
 };
 
 export const relationshipTerms: Record<RelationshipKind, Term> = {

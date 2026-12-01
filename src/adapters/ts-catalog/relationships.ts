@@ -30,7 +30,7 @@ export const relationships: Relationship[] = [
     to: unitId("zebra-swallowtail"),
     kind: "host-of",
     effect: "helps",
-    why: "Pawpaw is the zebra swallowtail's only caterpillar food plant.",
+    why: "Zebra swallowtail caterpillars eat only pawpaw and its relatives. In Middle TN, pawpaw is their host.",
     evidence: { level: "research", source: sourceId("nwf-keystone-plants") },
   },
   {
@@ -46,7 +46,7 @@ export const relationships: Relationship[] = [
     to: unitId("apple"),
     kind: "eats",
     effect: "harms",
-    why: "Deer browse young apple trees. Cage them until the lower branches are out of reach.",
+    why: "Deer browse young apple trees. Cage them 5–6 ft high until the lower branches are out of reach.",
     evidence: { level: "extension", source: sourceId("ut-extension") },
   },
 ];

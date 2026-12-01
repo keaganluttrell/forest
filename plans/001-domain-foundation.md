@@ -46,7 +46,7 @@ Each unit carries **external IDs** (USDA PLANTS symbol, GBIF taxon key) so it li
 
 ```
 src/domain/            pure core: types and functions only, imports nothing outside domain/
-  ids.ts               branded ids: UnitId, SourceId (a typo'd id is a type error)
+  ids.ts               branded ids: UnitId, SourceId (a plain string can't stand in; a well-formed typo is caught at load)
   vocabulary.ts        our terms → USDA PLANTS / EFG / GloBI terms (data only)
   unit.ts              Unit, Plant, Animal, Fungus, Trait, Product, Month, Layer
   relationship.ts      Relationship, RelationshipKind, Effect, Evidence
@@ -152,3 +152,18 @@ This plan ends **before any external data is imported**. Steps 1–8 use only ha
 - Use established vocabulary (USDA PLANTS, *Edible Forest Gardens*, GloBI, USDA NAC) instead of inventing terms. Units get optional external IDs. Importers are later adapters on the same port. (User, review round 1)
 - Stop before importing external data. The user will set up a local environment with access to those sites. (User, review round 1)
 - Approved with `Unit` as the name and shade left out. (User, review round 2)
+
+**Changes made during the build** (the type sketch above is the original; the code is authoritative):
+1. `Catalog` and `Source` live in `domain/catalog.ts`, not `ports/`. Domain functions need them, and domain may not import ports. `Catalog` also holds `patterns`.
+2. Branded ids stop a plain string from being passed where an id is expected. A typo that's still well-formed (`unitId("pawpaww")`) is caught by `validateCatalog()` at load, not by the compiler.
+3. The `shade-tolerant` trait was dropped in favor of the optional USDA-aligned `shadeTolerance` property, so there's one source of truth. `deerPalatability` wasn't added. The `deer-resistant` trait maps to USDA "Palatable Browse Animal: Low". That's lossy (USDA rates Low/Medium/High), and an importer may want the full field. `phRange` and `droughtTolerance` from the vocabulary table aren't implemented yet. `Pattern.scale` became `Pattern.kind`.
+4. Added an `outside-threats` check (it surfaces the deer threat). `Check.run` takes a `PatternContext { members, inside, outside }`.
+5. `Pattern` gained `description`. `PatternReport.supports` = animals and fungi linked to members by a helping edge, in either direction.
+6. `effect` means good or bad for the planting, from the grower's view. GloBI has no effect field, so a GloBI importer will need a mapping from interaction kind to effect.
+7. **Added `cautions: string[]` to every unit** (verify review). CLAUDE.md requires recording toxicity and invasiveness, and the original sketch had nowhere to put them.
+8. `allRelationships()` drops a rule-derived edge when the same edge (from, kind, to) is recorded with a source.
+9. `vocabulary.ts` also maps each layer to its *Edible Forest Gardens* name (e.g. our `sub-canopy` = EFG's "low-tree layer").
+10. Evidence levels on the NWF and Xerces edges are `research`: the level describes the evidence behind the claim, and those guides summarize published host-plant and insectary research.
+11. Data fixes from review: 'GoldRush' apple isn't rust-resistant (fixed here and in the old catalog); zebra swallowtail uses its current name *Protographium marcellus*; yarrow notes its mixed native and Eurasian strains; black walnut no longer `needs-partner` (it's monoecious; a lone tree sets some nuts); deer cages are 5–6 ft (also fixed in `learn/03`).
+12. `package.json` engines is now `node >=22`, because the test script uses glob patterns that need Node 21+.
+13. **Pending user approval:** two CLAUDE.md rule changes made during the build: "`as const` is fine: it's not a cast," and "don't add features to `src/sim` until it moves onto `domain/`."
