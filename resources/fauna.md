@@ -1,6 +1,6 @@
 # Fauna
 
-Wildlife, pollinators, beneficial insects, and pests. These sources will back the fauna catalog (the next plan).
+Wildlife, pollinators, beneficial insects, and pests. These sources will back the planned fauna catalog.
 
 ## Pollinators and beneficial insects
 

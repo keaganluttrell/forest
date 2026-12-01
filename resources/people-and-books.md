@@ -23,7 +23,7 @@ The book behind Shepard and much of permaculture. Smith argued for tree crops (n
 
 **Use it for:** the original case for staple tree crops, and early ideas on which native trees are worth breeding.
 
-[Free full text (Journey to Forever)](https://www.journeytoforever.org/farm_library/smith/treecropsToC.html)
+The online text may be the 1950 revised edition. [Free full text (Journey to Forever)](https://www.journeytoforever.org/farm_library/smith/treecropsToC.html)
 
 ## Dave Jacke & Eric Toensmeier: *Edible Forest Gardens* (2 vols, 2005)
 **Type:** practitioner + research · **Fit:** medium (eastern North America generally)

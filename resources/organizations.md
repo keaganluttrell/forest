@@ -15,7 +15,7 @@ A nonprofit working to make **agroforestry** practical and profitable in the Mid
 [savannainstitute.org](https://www.savannainstitute.org/) · [Online courses](https://www.savannainstitute.org/online-courses/)
 
 ## University of Missouri Center for Agroforestry
-**Type:** research + extension · **Fit:** medium (Missouri borders Tennessee's west; similar climate band)
+**Type:** research + extension · **Fit:** medium (Missouri touches Tennessee's northwest corner; similar climate band)
 
 One of the leading agroforestry research centers in the U.S. It works on chestnut, pecan, elderberry, and black walnut, and on the economics of agroforestry practices.
 
@@ -67,7 +67,7 @@ It publishes free "Working Trees" info sheets, and it covers the NRCS practice s
 ## Southern SARE (Sustainable Agriculture Research & Education)
 **Type:** research · **Fit:** high (Tennessee is in the Southern region)
 
-USDA-funded grants and reports on sustainable farming. In Tennessee it's run jointly by UT and Tennessee State University Extension. It also offers **farmer grants** for trying new practices.
+USDA-funded grants and reports on sustainable farming. It has state coordinators at UT and Tennessee State University Extension. It also offers **farmer grants** for trying new practices.
 
 **Use it for:** real-world costs, yields, and lessons from project reports (useful data for the finance system), and grant money.
 
