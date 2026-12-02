@@ -1,15 +1,15 @@
 /** Text output: a top-down ASCII map and a yearly summary table. */
-import { getPlant } from "../catalog/plants.ts";
-import type { Site } from "../types.ts";
+import type { Placement, Site } from "../domain/site.ts";
+import type { Plant } from "../domain/unit.ts";
 import type { PlantState, YearSnapshot } from "./simulate.ts";
 
 const SYMBOLS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 /** One letter per species, assigned in order of first appearance. */
-export function legend(site: Site): Map<string, string> {
-  const map = new Map<string, string>();
-  for (const p of site.plantings) {
-    if (!map.has(p.plantId)) map.set(p.plantId, SYMBOLS[map.size % SYMBOLS.length]!);
+export function legend(placements: readonly Placement[]): Map<string, { symbol: string; plant: Plant }> {
+  const map = new Map<string, { symbol: string; plant: Plant }>();
+  for (const p of placements) {
+    if (!map.has(p.plant.id)) map.set(p.plant.id, { symbol: SYMBOLS[map.size % SYMBOLS.length]!, plant: p.plant });
   }
   return map;
 }
@@ -18,15 +18,15 @@ export function legend(site: Site): Map<string, string> {
  * Draw crowns from shortest to tallest so the tallest is on top. A capital
  * letter marks the trunk and a lowercase letter marks the crown. North is up.
  */
-export function renderMap(site: Site, snapshot: YearSnapshot, cellFt = 2): string {
+export function renderMap(site: Site, placements: readonly Placement[], snapshot: YearSnapshot, cellFt = 2): string {
   const cols = Math.ceil(site.widthFt / cellFt);
   const rows = Math.ceil(site.lengthFt / cellFt);
   const grid: string[][] = Array.from({ length: rows }, () => Array.from({ length: cols }, () => "·"));
-  const symbols = legend(site);
+  const symbols = legend(placements);
 
   const visible = snapshot.plants.filter((p) => p.present).sort((a, b) => a.heightFt - b.heightFt);
   for (const p of visible) {
-    const sym = symbols.get(p.plantId) ?? "?";
+    const sym = symbols.get(p.plantId)?.symbol ?? "?";
     const r = p.spreadFt / 2;
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < cols; col++) {
@@ -39,7 +39,7 @@ export function renderMap(site: Site, snapshot: YearSnapshot, cellFt = 2): strin
   for (const p of visible) {
     const col = Math.min(cols - 1, Math.floor(p.x / cellFt));
     const row = Math.min(rows - 1, Math.floor(p.y / cellFt));
-    grid[row]![col] = symbols.get(p.plantId) ?? "?";
+    grid[row]![col] = symbols.get(p.plantId)?.symbol ?? "?";
   }
 
   const border = "+" + "-".repeat(cols * 2) + "+";
@@ -47,13 +47,8 @@ export function renderMap(site: Site, snapshot: YearSnapshot, cellFt = 2): strin
   return [`N ↑   year ${snapshot.year}, 1 cell = ${cellFt} ft`, border, ...body, border].join("\n");
 }
 
-export function renderLegend(site: Site): string {
-  return [...legend(site)]
-    .map(([id, sym]) => {
-      const plant = getPlant(id);
-      return `  ${sym}  ${plant.commonName} (${plant.layer})`;
-    })
-    .join("\n");
+export function renderLegend(placements: readonly Placement[]): string {
+  return [...legend(placements).values()].map(({ symbol, plant }) => `  ${symbol}  ${plant.commonName} (${plant.layer})`).join("\n");
 }
 
 /** Fraction of the site covered by at least one crown. */

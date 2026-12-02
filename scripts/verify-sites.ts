@@ -1,15 +1,19 @@
 /**
  * Load every sites/<name>/site.ts, run the design checks, and simulate it.
- * Fails if a site doesn't load, has an error-level finding, or the sim throws.
+ * Fails if a site doesn't load, has a conflict-level finding, or the sim throws.
  * A site folder without a site.ts also fails, since it's probably a misnamed file.
  */
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { loadSite } from "../src/load-site.ts";
-import { checkSite } from "../src/sim/checks.ts";
+import { loadSite } from "../src/adapters/sites/load-site.ts";
+import { tsCatalogSource } from "../src/adapters/ts-catalog/index.ts";
+import { usdaPlantsSource } from "../src/adapters/usda-plants/index.ts";
+import { checkSite } from "../src/domain/site-checks.ts";
+import { placePlantings } from "../src/domain/site.ts";
 import { simulate } from "../src/sim/simulate.ts";
 
 const YEARS = 30;
+const catalog = usdaPlantsSource(tsCatalogSource).load();
 const sitesDir = "sites";
 const folders = readdirSync(sitesDir, { withFileTypes: true })
   .filter((d) => d.isDirectory())
@@ -29,14 +33,15 @@ for (const folder of folders) {
   }
   try {
     const site = await loadSite(file);
-    const errors = checkSite(site).filter((f) => f.severity === "error");
+    const placed = placePlantings(site, catalog);
+    const errors = [...placed.errors, ...checkSite(site, placed.placements)].filter((f) => f.severity === "conflict");
     if (errors.length) {
       // Report every error. Skip the sim, which can't run with bad data.
       fail(`FAIL ${folder}/site.ts`);
       for (const e of errors) console.log(`     ${e.message}`);
       continue;
     }
-    simulate(site, { years: YEARS });
+    simulate(site, placed.placements, { years: YEARS });
     console.log(`ok   ${folder}/site.ts (${site.plantings.length} plantings, ${YEARS} years)`);
   } catch (err) {
     fail(`FAIL ${folder}/site.ts: ${err instanceof Error ? err.message : String(err)}`);

@@ -1,13 +1,38 @@
 import { patternId, unitId } from "../../domain/ids.ts";
 import type { Pattern } from "../../domain/pattern.ts";
 
+/** Starter patterns for Middle Tennessee. See learn/03-guilds.md for the reasoning. */
 export const patterns: Pattern[] = [
   {
     id: patternId("native-persimmon-guild"),
     name: "Native persimmon guild",
     kind: "mutual-support-guild",
-    description: "An all-native guild around a persimmon: nitrogen, insectary, and groundcover support, plus a pawpaw understory.",
-    members: [unitId("american-persimmon"), unitId("false-indigo"), unitId("yarrow"), unitId("pawpaw")],
+    description:
+      "An almost all-native guild around a persimmon. Low input, drought-tolerant, and good for wildlife. Works on heavy clay. False indigo fixes nitrogen and gives chop-and-drop mulch on the sunny south side; elderberry is a fast-yielding shrub while the persimmon grows; wild bergamot draws pollinators and predatory insects; yarrow is an insectary groundcover at the drip line; wild strawberry is an edible living mulch.",
+    members: [
+      unitId("american-persimmon"),
+      unitId("false-indigo"),
+      unitId("elderberry"),
+      unitId("wild-bergamot"),
+      unitId("yarrow"),
+      unitId("wild-strawberry"),
+    ],
+  },
+  {
+    id: patternId("pawpaw-understory"),
+    name: "Pawpaw understory patch",
+    kind: "mutual-support-guild",
+    description:
+      "For partial shade at a woodland edge or near an existing walnut. Pawpaw, spicebush, and elderberry tolerate juglone; comfrey's tolerance is unknown. Plant a second, genetically different pawpaw for pollination; spicebush is a shade-tolerant shrub with spice berries and butterflies; elderberry fills the brighter edge of the patch; comfrey is a mulch source.",
+    members: [unitId("pawpaw"), unitId("spicebush"), unitId("elderberry"), unitId("comfrey")],
+  },
+  {
+    id: patternId("disease-resistant-apple-guild"),
+    name: "Disease-resistant apple guild",
+    kind: "mutual-support-guild",
+    description:
+      "The classic apple guild, adjusted for Middle TN humidity and cedar-apple rust. Keep it well away from any black walnut. Plant a second cultivar for cross-pollination; ring the drip line with comfrey for mulch; white clover is a nitrogen-fixing groundcover in place of grass; yarrow is an insectary that hosts the wasps that hunt codling moth; wild bergamot brings pollinators at bloom time.",
+    members: [unitId("apple"), unitId("comfrey"), unitId("white-clover"), unitId("yarrow"), unitId("wild-bergamot")],
   },
   {
     id: patternId("under-black-walnut"),

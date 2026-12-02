@@ -38,6 +38,7 @@ export const units: Unit[] = [
       "Separate male and female trees. Some cultivars ('Meader', 'Prok') fruit without a male.",
       "Deep taproot: plant small, and plant once.",
       "Tough, drought-tolerant, and happy in Middle TN clay and limestone soils.",
+      "Leaves can be used for tea.",
     ],
     externalIds: {},
   },
@@ -82,11 +83,13 @@ export const units: Unit[] = [
     cautions: [
       "Roots release juglone, which stunts or kills apples, tomatoes, blueberries, and many others within roughly the drip line and beyond.",
       "Walnut wood shavings are toxic to horses. Never use them as bedding.",
+      "The ASPCA lists black walnut as toxic to dogs and horses (not cats). Moldy nuts and hulls can cause tremors and seizures in dogs; horses can get laminitis and colic.",
     ],
     notes: [
       "Often already growing on Middle TN sites. Usually you design around it rather than plant it.",
       "Male and female flowers on one tree. A lone tree sets some nuts; a second tree nearby improves the crop.",
       "Juglone-tolerant companions include pawpaw, persimmon, elderberry, and black raspberry.",
+      "Valuable timber.",
     ],
     externalIds: {},
   },
@@ -181,6 +184,7 @@ export const units: Unit[] = [
       "Seeds contain cyanogenic compounds. Harmless in normal eating; don't eat them by the handful.",
       "Juglone-sensitive.",
       "In humid Middle TN, susceptible cultivars struggle with cedar-apple rust, fire blight, and scab.",
+      "Stems, leaves, and seeds contain cyanogenic glycosides, worst while the leaves are wilting. The ASPCA lists apple (including crabapples) as toxic to dogs, cats, and horses.",
     ],
     notes: [
       "Eastern red cedar is everywhere in Middle TN and hosts cedar-apple rust. Choose rust-resistant cultivars such as 'Liberty' or 'Enterprise', and check each cultivar's rust rating (scab-immune 'GoldRush' is still susceptible to rust).",

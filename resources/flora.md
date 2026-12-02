@@ -1,6 +1,6 @@
 # Flora
 
-Plant databases and lists. Use these to check the plant catalog in [`src/adapters/ts-catalog/units.ts`](../src/adapters/ts-catalog/units.ts). Growth numbers still live in [`src/catalog/plants.ts`](../src/catalog/plants.ts).
+Plant databases and lists. Use these to check the plant catalog in [`src/adapters/ts-catalog/units.ts`](../src/adapters/ts-catalog/units.ts). Growth numbers are each plant's `growth` field in the same file.
 
 ## Is it native here?
 

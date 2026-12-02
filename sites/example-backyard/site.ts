@@ -1,4 +1,4 @@
-import type { Site } from "../../src/types.ts";
+import type { SiteInput } from "../../src/adapters/sites/load-site.ts";
 
 /**
  * An example suburban backyard in the Nashville area: 60 ft wide (east–west)
@@ -15,7 +15,7 @@ import type { Site } from "../../src/types.ts";
  *
  * Run it and look at the year-15 deaths. Can you rearrange it so the shrubs survive?
  */
-const site: Site = {
+const site: SiteInput = {
   name: "Example backyard (Nashville, 7b)",
   description: "A 60×40 ft backyard converted from lawn. House to the south.",
   zone: 7.5,
@@ -35,8 +35,8 @@ const site: Site = {
     // Sub-canopy
     { plantId: "pawpaw", x: 54, y: 16, label: "Pawpaw 'Shenandoah'" },
     { plantId: "pawpaw", x: 55, y: 26, label: "Pawpaw 'Susquehanna'" },
-    { plantId: "apple-disease-resistant", x: 8, y: 24, label: "Apple 'Liberty'" },
-    { plantId: "apple-disease-resistant", x: 24, y: 26, label: "Apple 'Enterprise'" },
+    { plantId: "apple", x: 8, y: 24, label: "Apple 'Liberty'" },
+    { plantId: "apple", x: 24, y: 26, label: "Apple 'Enterprise'" },
     { plantId: "serviceberry", x: 38, y: 22 },
 
     // Shrubs. The elderberries are fast "nurse" plants: they yield in year 2

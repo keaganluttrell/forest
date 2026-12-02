@@ -38,17 +38,12 @@ Sample output (year 5 of the example backyard; capitals are trunks, lowercase ar
 learn/                 Learning path. Start at learn/README.md
 resources/             Annotated sources: people, books, organizations, flora, fauna
 src/
-  domain/              The catalog model: Unit, Relationship, Rule, Pattern, Check (pure, no I/O)
+  domain/              The model: Unit, Relationship, Rule, Pattern, Check, and Site with its design checks (pure, no I/O)
   ports/               Interfaces the domain needs from outside (CatalogSource)
-  adapters/            ts-catalog (catalog data as TypeScript), usda-plants (`npm run usda:fetch`), cli (`npm run catalog`)
-  types.ts             Plant, Planting, Site, Guild types for the simulation (to be moved onto domain/)
-  catalog/plants.ts    The sim's plant catalog for Middle TN (20 species: mostly natives)
-  catalog/guilds.ts    Starter guilds
-  sim/simulate.ts      Yearly growth and shade model
-  sim/checks.ts        Design checks (juglone, pollination, crowding, zones)
+  adapters/            ts-catalog (20 plants for Middle TN, mostly natives, plus guilds as patterns), usda-plants (`npm run usda:fetch`),
+                       sites (loads and shape-checks a site.ts), cli (`npm run catalog`, `npm run sim`)
+  sim/simulate.ts      Yearly growth and shade model (pure; imports only domain/)
   sim/render.ts        ASCII map and tables
-  load-site.ts         Loads and shape-checks a site.ts
-  cli.ts               `npm run sim`
 data/usda-plants/snapshot.json  USDA PLANTS data the usda-plants adapter reads
 sites/
   example-backyard/    A worked 60×40 ft Nashville backyard. Copy it for your own site

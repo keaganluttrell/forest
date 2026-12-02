@@ -49,6 +49,12 @@ A **pattern** is a named set of units meant to work together. Its kinds come fro
 
 A **check** asks a question of a pattern ([`checks.ts`](../src/domain/checks.ts)). Is there a nitrogen-fixer? An insectary plant? A groundcover? Does any member harm another? Who needs a pollination partner (any `pollination` other than `self`)? What outside the pattern threatens it? Each check returns findings marked `ok`, `warn`, or `conflict`.
 
+## Sites: units placed on real ground
+
+Rules and pattern checks hold wherever things are planted. A **site** ([`site.ts`](../src/domain/site.ts)) adds placement: a piece of land with **plantings**, each a plant id at x, y in feet (x east, y south). `placePlantings` resolves each planting's plant from the catalog once, into a **placement**; an unknown id, or an id that names an animal, is a `conflict`. The **site checks** ([`site-checks.ts`](../src/domain/site-checks.ts)) then ask placement questions that patterns can't: is it in the site, in its zone, near a pollination partner, inside a walnut's reach (the `juglone-harm` rule plus distance), or crowding a woody neighbor? They return the same `ok` / `warn` / `conflict` findings. The growth simulation runs on placements ([08](08-modeling.md)).
+
+Site files (`sites/*/site.ts`) write plant ids as plain strings. The `sites` adapter checks the file's shape and turns them into ids.
+
 ## Borrowed vocabulary
 
 We don't invent terms that already exist. Layers, functions, and guild types come from *Edible Forest Gardens*. Plant properties are named after USDA PLANTS Characteristics fields. Relationship kinds use GloBI's interaction names. Farm-scale patterns use USDA NAC's practices. Every mapping is written down in [`vocabulary.ts`](../src/domain/vocabulary.ts), so importers can connect our catalog to those databases later.
@@ -58,10 +64,12 @@ We don't invent terms that already exist. Layers, functions, and guild types com
 ```
 src/domain/     the model: types and pure functions, no file reads, no printing
 src/ports/      what the model needs from outside: a CatalogSource that load()s a catalog
-src/adapters/   the outside: ts-catalog (data as TypeScript), usda-plants (USDA data), cli (npm run catalog)
+src/sim/        the growth simulation: pure and deterministic, built on domain
+src/adapters/   the outside: ts-catalog (data as TypeScript), usda-plants (USDA data),
+                sites (loads sites/*/site.ts), cli (npm run catalog, npm run sim)
 ```
 
-`domain` imports nothing from the other two, and a test enforces it. To get data from somewhere new, write a new adapter, as `usda-plants` does. The model doesn't change.
+`domain` imports nothing outside itself, `sim` imports only `domain` and `sim`, and a test enforces both. To get data from somewhere new, write a new adapter, as `usda-plants` does. The model doesn't change.
 
 ## Imported data: USDA PLANTS
 

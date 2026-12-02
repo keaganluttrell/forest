@@ -47,7 +47,29 @@ test("native-persimmon-guild has no conflicts and supports wildlife", () => {
   const report = checkPattern(catalog, p, defaultRules, defaultChecks);
   assert.ok(!report.findings.some((f) => f.severity === "conflict"));
   assert.ok(report.findings.some((f) => f.check === "has-nitrogen-fixer" && f.severity === "ok"));
-  assert.deepEqual(report.supports.map((u) => u.id).sort(), ["parasitoid-wasps", "zebra-swallowtail"]);
+  assert.deepEqual(report.supports.map((u) => u.id), ["parasitoid-wasps"], "no pawpaw, so no zebra swallowtail");
+});
+
+test("pawpaw-understory supports the zebra swallowtail and has no conflicts", () => {
+  const p = findPattern(catalog, patternId("pawpaw-understory"));
+  assert.ok(p);
+  const report = checkPattern(catalog, p, defaultRules, defaultChecks);
+  assert.ok(!report.findings.some((f) => f.severity === "conflict"));
+  assert.ok(report.supports.some((u) => u.id === "zebra-swallowtail"));
+});
+
+test("disease-resistant-apple-guild has a fixer, an insectary, and a groundcover, and no conflicts", () => {
+  const p = findPattern(catalog, patternId("disease-resistant-apple-guild"));
+  assert.ok(p);
+  const report = checkPattern(catalog, p, defaultRules, defaultChecks);
+  assert.ok(!report.findings.some((f) => f.severity === "conflict"));
+  for (const check of ["has-nitrogen-fixer", "has-insectary", "has-groundcover"]) {
+    assert.ok(report.findings.some((f) => f.check === check && f.severity === "ok"), check);
+  }
+});
+
+test("the catalog has four patterns", () => {
+  assert.deepEqual(catalog.patterns.map((p) => p.id), ["native-persimmon-guild", "pawpaw-understory", "disease-resistant-apple-guild", "under-black-walnut"]);
 });
 
 test("every plant records its juglone status, or says it is unknown", () => {
@@ -59,9 +81,9 @@ test("every plant records its juglone status, or says it is unknown", () => {
   }
 });
 
-test("every plant has a spread and growth numbers in range", () => {
+test("every plant has a height, a spread, and growth numbers in range", () => {
   for (const u of catalog.units.filter(isPlant)) {
-    assert.ok(u.spreadFt > 0, `${u.id}: spreadFt`);
+    assert.ok(u.heightFt > 0 && u.spreadFt > 0, `${u.id}: heightFt and spreadFt`);
     assert.ok(u.growth.minLight >= 0 && u.growth.minLight <= 1, `${u.id}: minLight`);
     assert.ok(u.growth.canopyDensity >= 0 && u.growth.canopyDensity <= 1, `${u.id}: canopyDensity`);
   }

@@ -1,6 +1,6 @@
 # 004: Merge the sim model into domain/
 
-**Status:** approved
+**Status:** done
 **Size:** large
 
 ## Goal
@@ -124,6 +124,11 @@ To regenerate: `node --import tsx --test --test-update-snapshots test/golden.tes
 
 **Part B (commit 004b): the sim reads the domain, and the old model is deleted.**
 
+**B0. Data fixes from the 004a verify run.** File: `src/adapters/ts-catalog/units.ts`.
+- Apple: add the ASPCA pet-toxicity caution (cyanogenic glycosides in stems, leaves and seeds; toxic to dogs, cats and horses).
+- Black walnut: move "Valuable timber" into notes, and add the ASPCA caution (toxic to dogs and horses), keeping the horse-bedding line.
+- Persimmon: add "Leaves for tea" to notes.
+
 **B1. Domain site model (added, not yet wired in).** Files:
 - move `src/sim/geometry.ts` → `src/domain/geometry.ts`;
 - new `src/domain/site.ts` and `src/domain/site-checks.ts`, with tests in `test/domain/site.test.ts`.
@@ -186,7 +191,7 @@ What they do:
 
 ## Done when
 - [ ] `npm run verify` passes after every step.
-- [ ] `test/golden.test.ts.snapshot` is unchanged between A1 and B5 (`git diff <A1 commit> -- test/golden.test.ts.snapshot` is empty).
+- [ ] B5 snapshot = A1 snapshot with apple-disease-resistant → apple, nothing else.
 - [ ] `ls src/catalog src/types.ts src/cli.ts src/load-site.ts test/catalog-drift.test.ts` finds nothing.
 - [ ] `grep -rn "needs-partner\|getPlant\|types.ts" src test scripts sites` finds nothing, apart from the `needs-partner` pollination kind.
 - [ ] `npm run catalog -- list` shows 20 plants and 4 patterns. `npm run catalog -- check pawpaw-understory` runs.
@@ -260,3 +265,8 @@ One plan, two commits: **004a** (A1–A4: golden, types and 14 plants, reviewabl
   7. The sim's `functions` without a trait are dropped.
   8. No USDA fetch in 004. The fetch change is a small follow-up plan.
 - 2026-12-02: the CLAUDE.md edits in B4 (including dropping the "older model, don't add features" note) are approved.
+- 2026-12-02: 004a passed verify and was committed (acc4dc1). The verifier found three data gaps in `units.ts`; the user's "go" added them to part B as step B0:
+  1. Apple had no pet-toxicity caution. The [ASPCA apple entry](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/apple) lists it as toxic to dogs, cats and horses (cyanogenic glycosides in stems, leaves and seeds, worst when wilting).
+  2. Black walnut's "Valuable timber" use was dropped in A3; it goes in notes, as A3 does for timber. The [ASPCA black walnut entry](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/black-walnut) confirms it is toxic to dogs (moldy nuts and hulls: tremors, seizures) and horses (laminitis, colic), and non-toxic to cats. The caution is added beside the horse-bedding line.
+  3. Persimmon's "Leaves for tea" use goes in notes, matching spicebush, mulberry and maypop.
+- 2026-12-02: B1 found that the golden can't stay byte-identical through B2. `PlantState.plantId` is in the golden JSON, so renaming the example's `apple-disease-resistant` to `apple` (decision 3) changes 102 lines. The user approved the recommendation: rename as decided, and regenerate the golden once in B2, but only after a check shows the new snapshot equals the A1 snapshot with `apple-disease-resistant` → `apple` substituted and nothing else. From then through B5 the golden stays byte-identical. The "Done when" line is updated.

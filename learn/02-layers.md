@@ -1,6 +1,6 @@
 # 2. The layers
 
-A natural forest edge has plants at every height. A food forest uses each one. The `Layer` type in [`src/types.ts`](../src/types.ts) uses the same names.
+A natural forest edge has plants at every height. A food forest uses each one. The `Layer` type in [`src/domain/unit.ts`](../src/domain/unit.ts) uses the same names.
 
 ```
   canopy        ████████████          30 ft +    persimmon, chestnut, walnut, mulberry

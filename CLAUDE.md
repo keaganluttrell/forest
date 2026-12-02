@@ -2,7 +2,7 @@
 
 Food forest learning, simulation, and planning repo for **Middle Tennessee (USDA 7a–7b)**.
 
-- Docs are Markdown in `learn/`. TypeScript is the config language for sites (`sites/*/site.ts`) and the two plant catalogs: `src/catalog/plants.ts` feeds the sim, and `src/adapters/ts-catalog/` is the domain catalog.
+- Docs are Markdown in `learn/`. TypeScript is the config language for sites (`sites/*/site.ts`) and the plant catalog (`src/adapters/ts-catalog/`).
 - Coordinates: feet, x = east, y = south (north is smaller y). Shadows fall north.
 - The simulation is a teaching model. Document any new mechanic and its limits in `learn/08-modeling.md`.
 - `npm run sim` runs the example site; `npm run catalog -- check <pattern>` checks a pattern; `npm run verify` is the full gate (typecheck, tests, every site).
@@ -13,9 +13,9 @@ Food forest learning, simulation, and planning repo for **Middle Tennessee (USDA
 - `src/domain/`: the model (Unit, Relationship, Rule, Pattern, Check). Types and pure functions only: no file reads, no printing, no randomness. **Imports only from `domain/`.**
 - `src/ports/`: interfaces the domain needs from outside. Imports only `domain/` and `ports/`.
 - `src/adapters/`: everything that touches the outside world (data, CLI, later importers). May import anything.
+- `src/sim/`: the growth simulation. Pure and deterministic, like `domain/`. **Imports only `domain/` and `sim/`.**
 - A test (`test/domain/dependencies.test.ts`) enforces these rules.
-- Domain catalog data lives in `src/adapters/ts-catalog/`; the sim's catalog is `src/catalog/plants.ts` until a later plan merges them. Rule-derived relationships are computed, never written into the data.
-- `src/sim/` and `src/types.ts` are the older simulation model. A later plan moves them onto `domain/`; until then, don't add features to them.
+- Catalog data lives in `src/adapters/ts-catalog/`. Rule-derived relationships are computed, never written into the data.
 
 ## Workflow: plan → build → verify
 
@@ -27,7 +27,7 @@ Match the process to the size of the change:
 | **Medium** | New plant field, new check, new CLI flag, new learn page | In chat: goal, steps, out of scope. Wait for approval. No file needed | `npm run verify` + `verify` agent |
 | **Large** | Type changes, new sim mechanic, new module, anything touching many files | `plans/NNN-title.md`. Wait for approval | `npm run verify` + `verify` agent |
 
-**When unsure, go one size up.** Any change to the types in `src/domain/*.ts` (or `src/types.ts` for the old sim) is large.
+**When unsure, go one size up.** Any change to the types in `src/domain/*.ts` is large.
 
 ### Plan
 - Large changes: write `plans/NNN-title.md` from `plans/TEMPLATE.md`, numbered in order (`001-`, `002-`...). Medium changes: the chat plan is enough, though a file is fine if it helps.
@@ -35,7 +35,7 @@ Match the process to the size of the change:
 - Stop and get the user's approval before building. Record changes they ask for in the plan.
 
 ### Build
-- **Types first.** Change the types in `src/domain/*.ts` (or `src/types.ts` for the old sim) before code that uses them, and let `tsc` show every place that needs updating.
+- **Types first.** Change the types in `src/domain/*.ts` before code that uses them, and let `tsc` show every place that needs updating.
 - **Tests with the change.** New behavior gets a test in `test/`. Bug fixes get a test that would have caught the bug.
 - Work in small steps and run `npm run check` often, not only at the end.
 - If the plan turns out wrong mid-build, stop. Update the plan and tell the user; don't quietly drift.
@@ -54,7 +54,7 @@ Match the process to the size of the change:
 ## Rules
 
 **Code**
-- Strict TypeScript. No `any`, and no `as` casts. Narrow `unknown` with a type guard instead (see `isSite` in `src/load-site.ts`, `unitId` in `src/domain/ids.ts`). `as const` is fine: it's not a cast.
+- Strict TypeScript. No `any`, and no `as` casts. Narrow `unknown` with a type guard instead (see `isSiteInput` in `src/adapters/sites/load-site.ts`, `unitId` in `src/domain/ids.ts`). `as const` is fine: it's not a cast.
 - `!` non-null assertions are allowed only on array indexes that are in bounds by construction (e.g. inside a loop over that array's length).
 - Data (plants, guilds, sites) is plain typed objects: no classes, no logic in data files.
 - Keep the sim deterministic: no randomness unless seeded and documented.

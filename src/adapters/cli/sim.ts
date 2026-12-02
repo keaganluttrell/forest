@@ -5,11 +5,17 @@
  *   npm run sim -- sites/example-backyard/site.ts    # pick a site
  *   npm run sim -- <site> --years 30 --map 5,10,20   # more years, maps at chosen years
  */
-import { findPlant } from "./catalog/plants.ts";
-import { checkSite } from "./sim/checks.ts";
-import { renderLegend, renderMap, renderPlantTable, renderSummary } from "./sim/render.ts";
-import { simulate } from "./sim/simulate.ts";
-import { loadSite } from "./load-site.ts";
+import type { Finding, Severity } from "../../domain/pattern.ts";
+import { checkSite } from "../../domain/site-checks.ts";
+import { placePlantings } from "../../domain/site.ts";
+import { renderLegend, renderMap, renderPlantTable, renderSummary } from "../../sim/render.ts";
+import { simulate } from "../../sim/simulate.ts";
+import { loadSite } from "../sites/load-site.ts";
+import { tsCatalogSource } from "../ts-catalog/index.ts";
+import { usdaPlantsSource } from "../usda-plants/index.ts";
+
+/** How each severity prints. */
+const LABEL: Record<Severity, string> = { ok: "ok", warn: "warning", conflict: "error" };
 
 interface Args {
   sitePath: string;
@@ -36,21 +42,24 @@ function parseArgs(argv: string[]): Args {
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   const site = await loadSite(args.sitePath);
+  const catalog = usdaPlantsSource(tsCatalogSource).load();
 
   console.log(`\n${site.name}\n${site.description}\n`);
 
-  const findings = checkSite(site);
+  // Unknown plants stop the run, so the layout checks only run on a fully placed site.
+  const { placements, errors } = placePlantings(site, catalog);
+  const findings: Finding[] = errors.length ? errors : checkSite(site, placements);
   console.log(`Design checks (${findings.length} findings)`);
-  for (const f of findings) console.log(`  [${f.severity}] ${f.message}`);
-  if (site.plantings.some((p) => !findPlant(p.plantId))) process.exit(1);
+  for (const f of findings) console.log(`  [${LABEL[f.severity]}] ${f.message}`);
+  if (errors.length) process.exit(1);
   if (!findings.length) console.log("  none");
 
-  const snapshots = simulate(site, { years: args.years });
+  const snapshots = simulate(site, placements, { years: args.years });
 
-  console.log("\nLegend\n" + renderLegend(site));
+  console.log("\nLegend\n" + renderLegend(placements));
   for (const y of args.mapYears) {
     const snap = snapshots[y];
-    if (snap) console.log("\n" + renderMap(site, snap));
+    if (snap) console.log("\n" + renderMap(site, placements, snap));
   }
 
   const summaryYears = [...new Set([0, 1, 2, 3, 5, 7, 10, 15, 20, 25, 30, 40, 50, args.years])]

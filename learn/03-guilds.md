@@ -30,11 +30,11 @@ A **guild** is a small group of plants placed together so each one does a job fo
 - **Bergamot and yarrow** bring in pollinators and predators.
 - **Wild strawberry** covers the ground under the drip line.
 
-This guild and two more are defined in [`src/catalog/guilds.ts`](../src/catalog/guilds.ts). The runnable version, `npm run catalog -- check native-persimmon-guild`, has different members: persimmon, false indigo, yarrow, and a pawpaw understory, because elderberry, bergamot, and strawberry aren't in the domain catalog yet.
+This guild and two more (`pawpaw-understory`, `disease-resistant-apple-guild`) are patterns in [`patterns.ts`](../src/adapters/ts-catalog/patterns.ts). Run `npm run catalog -- check native-persimmon-guild` to see its checks.
 
 ## Guild gotchas in Middle Tennessee
 
-- **Black walnut.** Juglone from walnut roots poisons apples, blueberries, tomatoes, blackberries, and others. Pawpaw, persimmon, elderberry, and mulberry tolerate it. `npm run sim` flags conflicts.
+- **Black walnut.** Juglone from walnut roots poisons apples, blueberries, tomatoes, blackberries, and others. Pawpaw, persimmon, and elderberry tolerate it. `npm run sim` flags conflicts.
 - **Cedar-apple rust.** Eastern red cedar hosts a fungus that also infects apples. You can't remove every cedar in Middle TN, so choose resistant apple cultivars.
 - **Deer.** A guild is pointless if deer eat it to the ground. Cage young trees (5–6 ft wire, staked: deer browse up to about 6 ft) until their lower branches are out of reach.
 - **Grass is the enemy of young trees.** Fescue and Bermuda compete hard for water and nitrogen. Sheet mulch at least out to the future drip line.

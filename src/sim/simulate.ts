@@ -15,9 +15,9 @@
  * This model is for building intuition about spacing, light, and time. It is
  * not for predicting harvests. See learn/08-modeling.md.
  */
-import { getPlant } from "../catalog/plants.ts";
-import type { Plant, Planting, Site } from "../types.ts";
-import { coveredFraction, distance, type Circle } from "./geometry.ts";
+import { coveredFraction, distance, type Circle } from "../domain/geometry.ts";
+import { hasPollinationPartner, type Placement, type Site } from "../domain/site.ts";
+import { hasTrait, type Plant } from "../domain/unit.ts";
 
 /** Size of a freshly planted nursery plant, as a fraction of its mature size. */
 const START_FRACTION = 0.15;
@@ -95,34 +95,7 @@ function shadeFootprint(caster: PlantState, receiverHeight: number, sunElevation
   return { x: caster.x, y: caster.y - len / 2, r: caster.spreadFt / 2 + len / 2 };
 }
 
-export function partnerGroup(plant: Plant): string | null {
-  return plant.pollination.kind === "self" ? null : plant.pollination.partnerGroup;
-}
-
-/**
- * True if another planting in the same pollination group is within range.
- * For dioecious plants, two plantings of the same known sex don't count as partners.
- * `counts`, if given, limits partners to the plantings it accepts (the sim
- * passes "present this year"). Without it, every planting in the plan counts.
- */
-export function hasPollinationPartner(site: Site, index: number, counts?: (j: number) => boolean): boolean {
-  const me = site.plantings[index];
-  if (!me) return false;
-  const plant = getPlant(me.plantId);
-  if (plant.pollination.kind === "self") return true;
-  const { kind, partnerGroup: group, maxDistanceFt } = plant.pollination;
-  return site.plantings.some((other, j) => {
-    if (j === index) return false;
-    if (counts && !counts(j)) return false;
-    const otherPlant = getPlant(other.plantId);
-    if (partnerGroup(otherPlant) !== group) return false;
-    if (kind === "dioecious" && me.sex && other.sex && me.sex === other.sex) return false;
-    return distance(me.x, me.y, other.x, other.y) <= maxDistanceFt;
-  });
-}
-
-function initialState(planting: Planting, index: number): PlantState {
-  const plant = getPlant(planting.plantId);
+function initialState({ index, planting, plant }: Placement): PlantState {
   return {
     index,
     plantId: plant.id,
@@ -144,18 +117,21 @@ function initialState(planting: Planting, index: number): PlantState {
   };
 }
 
-export function simulate(site: Site, options: SimulationOptions): YearSnapshot[] {
+/**
+ * `placements` come from placePlantings(site, catalog). PlantState `k` belongs
+ * to `placements[k]`.
+ */
+export function simulate(site: Site, placements: readonly Placement[], options: SimulationOptions): YearSnapshot[] {
   const sunElevation = site.sunElevationDeg ?? 60;
-  const states = site.plantings.map((p, i) => initialState(p, i));
+  const states = placements.map(initialState);
   const snapshots: YearSnapshot[] = [];
 
   for (let year = 0; year <= options.years; year++) {
     const events: string[] = [];
 
     // 1. Size from progress.
-    for (const s of states) {
-      const planting = site.plantings[s.index]!;
-      const plant = getPlant(s.plantId);
+    states.forEach((s, k) => {
+      const { planting, plant: p } = placements[k]!;
       const plantedYear = planting.plantedYear ?? 0;
       const wasPresent = s.present;
       s.present = s.alive && year >= plantedYear;
@@ -163,26 +139,27 @@ export function simulate(site: Site, options: SimulationOptions): YearSnapshot[]
       if (!s.present) {
         s.heightFt = 0;
         s.spreadFt = 0;
-        continue;
+        return;
       }
-      const f = sizeFraction(s.progress, plant.yearsToMature);
-      s.heightFt = plant.matureHeightFt * f;
-      s.spreadFt = plant.matureSpreadFt * f;
-    }
+      const f = sizeFraction(s.progress, p.growth.yearsToMature);
+      s.heightFt = p.heightFt * f;
+      s.spreadFt = p.spreadFt * f;
+    });
 
     // Partners are re-checked every year against plants that are present.
-    for (const s of states) {
-      s.hasPartner = hasPollinationPartner(site, s.index, (j) => states[j]!.present);
-    }
+    states.forEach((s, k) => {
+      s.hasPartner = hasPollinationPartner(placements, k, (j) => states[j]!.present);
+    });
 
-    const present = states.filter((s) => s.present);
+    /** Present plants, each with its plant. */
+    const present = states.flatMap((s, k) => (s.present ? [{ s, plant: placements[k]!.plant }] : []));
 
     // 2. Light.
-    for (const s of present) {
+    for (const { s } of present) {
       let light = 1;
-      for (const other of present) {
+      for (const { s: other, plant } of present) {
         if (other === s || other.heightFt <= s.heightFt) continue;
-        const density = getPlant(other.plantId).canopyDensity;
+        const density = plant.growth.canopyDensity;
         const covered = coveredFraction(crown(s), shadeFootprint(other, s.heightFt, sunElevation));
         light *= 1 - density * covered;
       }
@@ -190,19 +167,20 @@ export function simulate(site: Site, options: SimulationOptions): YearSnapshot[]
     }
 
     // 3–5. Growth, survival, yield.
-    for (const s of present) {
-      const plant = getPlant(s.plantId);
-      let growth = s.light >= plant.minLight ? 1 : s.light / plant.minLight;
+    for (const { s, plant } of present) {
+      const { minLight } = plant.growth;
+      let growth = s.light >= minLight ? 1 : s.light / minLight;
 
-      const nearFixer = present.some((other) => {
+      // Any plant near a nitrogen-fixer gets the bonus (plan 005 moves this to the nitrogen-support rule).
+      const nearFixer = present.some(({ s: other, plant: otherPlant }) => {
         if (other === s) return false;
-        if (!getPlant(other.plantId).functions.includes("nitrogen-fixer")) return false;
+        if (!hasTrait(otherPlant, "nitrogen-fixer")) return false;
         return distance(s.x, s.y, other.x, other.y) <= other.spreadFt / 2 + NITROGEN_REACH_FT;
       });
       if (nearFixer) growth *= NITROGEN_BONUS;
       s.growth = growth;
 
-      if (s.light < plant.minLight * 0.5) {
+      if (s.light < minLight * 0.5) {
         s.deepShadeYears++;
         if (s.deepShadeYears === 2) {
           events.push(`${s.label} is struggling in deep shade (${pct(s.light)} light).`);
@@ -215,7 +193,7 @@ export function simulate(site: Site, options: SimulationOptions): YearSnapshot[]
         events.push(`${s.label} died after ${DEEP_SHADE_YEARS_TO_DIE} years of deep shade.`);
       }
 
-      s.yieldIndex = yieldIndex(plant, s);
+      s.yieldIndex = yieldIndex(plant.growth, s);
       if (s.yieldIndex > 0 && !s.hasYielded) {
         s.hasYielded = true;
         events.push(`First harvest from ${s.label}.`);
@@ -230,12 +208,12 @@ export function simulate(site: Site, options: SimulationOptions): YearSnapshot[]
   return snapshots;
 }
 
-function yieldIndex(plant: Plant, s: PlantState): number {
-  if (!s.alive || s.isMale || plant.yearsToFirstYield === null) return 0;
-  if (s.progress < plant.yearsToFirstYield) return 0;
-  const span = Math.max(1, plant.yearsToMature - plant.yearsToFirstYield);
-  const maturity = Math.min(1, 0.1 + (0.9 * (s.progress - plant.yearsToFirstYield)) / span);
-  const lightFactor = Math.min(1, s.light / plant.minLight);
+function yieldIndex(growth: Plant["growth"], s: PlantState): number {
+  if (!s.alive || s.isMale || growth.yearsToFirstYield === null) return 0;
+  if (s.progress < growth.yearsToFirstYield) return 0;
+  const span = Math.max(1, growth.yearsToMature - growth.yearsToFirstYield);
+  const maturity = Math.min(1, 0.1 + (0.9 * (s.progress - growth.yearsToFirstYield)) / span);
+  const lightFactor = Math.min(1, s.light / growth.minLight);
   const pollination = s.hasPartner ? 1 : NO_PARTNER_YIELD;
   return maturity * lightFactor * pollination;
 }

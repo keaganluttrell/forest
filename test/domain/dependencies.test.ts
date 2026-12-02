@@ -2,7 +2,9 @@
  * The dependency rule for ports and adapters:
  *   domain   imports only from domain
  *   ports    import from domain or ports
+ *   sim      imports only from domain or sim (pure and deterministic, like domain)
  *   adapters may import anything in src
+ * and src/ holds nothing but those four directories.
  */
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
@@ -58,3 +60,10 @@ test("the import parser finds every import form", () => {
 
 test("domain imports nothing outside domain/", () => checkLayer("domain", ["domain"]));
 test("ports import only domain/ and ports/", () => checkLayer("ports", ["domain", "ports"]));
+test("sim imports only domain/ and sim/", () => checkLayer("sim", ["domain", "sim"]));
+
+test("src/ holds only the domain, ports, adapters, and sim directories, and no files", () => {
+  const entries = readdirSync(SRC, { withFileTypes: true });
+  assert.deepEqual(entries.filter((d) => !d.isDirectory()).map((d) => d.name), [], "no files at the src/ root");
+  assert.deepEqual(entries.filter((d) => d.isDirectory()).map((d) => d.name).sort(), ["adapters", "domain", "ports", "sim"]);
+});
