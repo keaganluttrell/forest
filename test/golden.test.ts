@@ -1,7 +1,8 @@
 /**
  * Golden snapshot: the sim's full output for the example site. Plan 004
- * recorded it; plan 005 regenerated it once, for the yield → shaded / first
- * harvest change. Compared against golden.test.ts.snapshot.
+ * recorded it; plan 005 regenerated it for the yield → shaded / first harvest
+ * change, and plan 006 for maypop's height (15 → 8 ft). Compared against
+ * golden.test.ts.snapshot.
  *
  * To regenerate (only when a change to the sim's output is intended):
  *   node --import tsx --test --test-update-snapshots test/golden.test.ts

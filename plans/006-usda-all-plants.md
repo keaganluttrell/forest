@@ -1,6 +1,6 @@
 # 006: USDA PLANTS for all 20 plants, plus three data fixes
 
-**Status:** approved
+**Status:** done
 **Size:** large (importer, snapshot, catalog data, maybe the golden). Built in three parts, one commit each: 006a, 006b, 006c.
 **Stops:** 1 plan approval; 2 import approval (before 006b); 3 review of the mapped values; 4 golden regeneration (only if a height changes).
 
@@ -133,16 +133,16 @@ So the fetch adds 13 symbols, 9 with Characteristics. Comfrey, wild strawberry, 
 17. `npm run verify`, then the `verify` agent. Mark this plan `Status: done` in the 006c commit.
 
 ## Done when
-- [ ] `npm run verify` passes after each part, offline (`git grep -n "fetch(" src/adapters/usda-plants` shows only `fetch.ts`).
-- [ ] Tests added for: the hybrid × (spaced, joined, and `x`), hybrid formula, cultivar group and genus, cultivar epithet, infraspecific and `L. f.`, homonym accepted-wins, two accepted rows still ambiguous, `resolvePlants` skip-on-ambiguity, and the real-snapshot checks in step 9.
-- [ ] `git grep -n usdaSymbol src/adapters/ts-catalog` finds only the existing comment at `units.ts:8` (no data sets it).
-- [ ] `npm run catalog -- show wild-bergamot` prints `USDA PLANTS MOFI`.
-- [ ] 006a: `git diff -- data test/golden.test.ts.snapshot` is empty.
-- [ ] Golden is unchanged, or regenerated once after STOP 4 approval.
-- [ ] Each 006c fix cites its source. Where no source supports one, that's stated rather than invented.
-- [ ] Docs updated: `learn/09-catalog-model.md`, `resources/flora.md`, `vocabulary.ts` (meaning text), and `learn/08` only if the golden changes.
-- [ ] STOP 2 and STOP 3 approvals recorded below.
-- [ ] `verify` agent: PASS.
+- [x] `npm run verify` passes after each part, offline (`git grep -n "fetch(" src/adapters/usda-plants` shows only `fetch.ts`).
+- [x] Tests added for: the hybrid × (spaced, joined, and `x`), hybrid formula, cultivar group and genus, cultivar epithet, infraspecific and `L. f.`, homonym accepted-wins, two accepted rows still ambiguous, `resolvePlants` skip-on-ambiguity, and the real-snapshot checks in step 9.
+- [x] `git grep -n usdaSymbol src/adapters/ts-catalog` finds only the existing comment at `units.ts:8` (no data sets it).
+- [x] `npm run catalog -- show wild-bergamot` prints `USDA PLANTS MOFI`.
+- [x] 006a: `git diff -- data test/golden.test.ts.snapshot` is empty.
+- [x] Golden is unchanged, or regenerated once after STOP 4 approval.
+- [x] Each 006c fix cites its source. Where no source supports one, that's stated rather than invented.
+- [x] Docs updated: `learn/09-catalog-model.md`, `resources/flora.md`, `vocabulary.ts` (meaning text), and `learn/08` only if the golden changes.
+- [x] STOP 2 and STOP 3 approvals recorded below.
+- [x] `verify` agent: PASS (minor wording findings fixed before commit).
 
 Checks: `npm run check` while building; `npm run verify` at the end of each part. There is no linter.
 
@@ -192,3 +192,7 @@ Learned while building 006a:
 - `f.` followed by `ex` or `non` is an author (`Hook. f. ex Hemsl.`, 32 rows in the checklist), not a forma.
 - The `learn/09` text for matching and the skip report moved into 006a, since the behavior changed there. The symbol-only list and `resources/flora.md` stay in 006b.
 - Stop 3 review: on 2026-12-02 the user reviewed the mapped values and replied "go" to commit 006b as fetched. The flags from the review became step 12b in 006c. package-lock.json (engines.node >=22, matching package.json) goes in the 006b commit.
+- Stop 4: on 2026-12-02 the user reviewed the maypop golden diff (heightFt 15 → 8, UT Extension 6–8 ft and UF/IFAS 5–10 ft) and replied "go". The golden was regenerated once and checked line by line against the reviewed output.
+- Not sourced, left unchanged: comfrey height (3 ft; the only figure found is RHS, UK, 1.5–2.5 m), thornless blackberry height (5 ft; Arkansas FSA6105 gives only a pruning height). Missouri Botanical Garden pages failed with a TLS error, so NC State and UT Extension were used. Both heights are marked as rough guesses in their notes.
+- Bloom checks for white clover (USDA May vs NC State "Spring, Summer") and Jerusalem artichoke (USDA Aug vs NC State "August to September") agree, so no note was added.
+- The UF/IFAS 5–10 ft maypop figure was dropped: neither the verify agent nor the coordinator could load the page. UT Extension's 6–8 ft supports 8 ft alone.

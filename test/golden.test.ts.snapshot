@@ -81,7 +81,7 @@ N ↑   year 20, 1 cell = 2 ft
 |m · · · a a a a a a a a a a a a · a a a a a a a a a a a b b |
 |m · · · · a a a a a a a a a a · · · a a a a a a a a a b b b |
 |m m · c c · a a a a a a a a · · d d d d a a a a a b b B b b |
-|M m c c c c c a a a a a a · · · d d d d d d · · b b b b b b |
+|M c c c c c c a a a a a a · · · d d d d d d · · b b b b b b |
 |m c c c c c c · · c c c c c c d d d d d d d d · b b b b b b |
 |c c c c c c c c · c c c c c c d d d d D d d d · b b b b b b |
 |c c c c C c c c c c c c c c c c d d d d d d · · b b b b b b |
@@ -102,10 +102,10 @@ year  alive  cover  shaded  notes
    2     21    26%       0  
    3     21    36%       2  
    5     21    51%       2  
-   7     21    58%       5  
-  10     21    64%       6  
-  15     18    68%       3  3 died
-  20     17    67%       2  1 died
+   7     21    58%       6  
+  10     21    64%       7  
+  15     18    68%       4  3 died
+  20     17    67%       3  1 died
 
 Plants at year 20
 plant                               height  spread  light  first harvest
@@ -128,8 +128,8 @@ Comfrey 'Bocking 14'                 3.0ft   3.0ft    30%  -
 Wild bergamot                        3.0ft   2.0ft   100%  year 1
 Common yarrow                        2.0ft   2.0ft   100%  -
 Wild strawberry                      0.5ft   1.0ft   100%  year 1
-Maypop (purple passionflower)       15.0ft   6.0ft    86%  year 2
-Maypop (purple passionflower)       15.0ft   6.0ft   100%  year 2
+Maypop (purple passionflower)        8.0ft   6.0ft    71%  year 2
+Maypop (purple passionflower)        8.0ft   6.0ft    46%  year 2
 Jerusalem artichoke (sunchoke)       8.0ft   2.0ft   100%  year 3
 
 Events
@@ -180,8 +180,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":1,"heightFt":0.44999999999999996,"spreadFt":0.3,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":1,"heightFt":0.3,"spreadFt":0.3,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":1,"heightFt":0.075,"spreadFt":0.15,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":1,"heightFt":2.25,"spreadFt":0.8999999999999999,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":1,"heightFt":2.25,"spreadFt":0.8999999999999999,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":1,"heightFt":1.2,"spreadFt":0.8999999999999999,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":1,"heightFt":1.2,"spreadFt":0.8999999999999999,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":false,"alive":true,"progress":0,"heightFt":0,"spreadFt":0,"light":1,"growth":0,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"year":1,"events":["First harvest from Wild bergamot.","First harvest from Wild strawberry."]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":2,"heightFt":10.984071089638142,"spreadFt":6.86504443102384,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
@@ -202,8 +202,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":2,"heightFt":2.5348149142937917,"spreadFt":1.6898766095291944,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":2,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":2,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":2,"heightFt":12.674074571468958,"spreadFt":5.069629828587583,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":2,"heightFt":12.674074571468958,"spreadFt":5.069629828587583,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":2,"heightFt":6.7595064381167775,"spreadFt":5.069629828587583,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":2,"heightFt":6.7595064381167775,"spreadFt":5.069629828587583,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":false,"alive":true,"progress":0,"heightFt":0,"spreadFt":0,"light":1,"growth":0,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"year":2,"events":["Planted Jerusalem artichoke (sunchoke).","First harvest from Elderberry 'Adams'.","First harvest from Elderberry 'York'.","First harvest from Blackberry 'Ouachita'.","First harvest from Maypop (purple passionflower).","First harvest from Maypop (purple passionflower)."]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":3,"heightFt":15.273900831559226,"spreadFt":9.546188019724516,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
@@ -224,8 +224,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":3,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":3,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":3,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":3,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":3,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":3,"heightFt":8,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":3,"heightFt":8,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":1,"heightFt":1.2,"spreadFt":0.3,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"year":3,"events":["First harvest from Apple 'Liberty'.","First harvest from Apple 'Enterprise'.","First harvest from Downy serviceberry.","First harvest from Jerusalem artichoke (sunchoke)."]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":4,"heightFt":18.966191507936138,"spreadFt":11.853869692460087,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
@@ -246,15 +246,15 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":4,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":4,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":4,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":4,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":4,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":4,"heightFt":8,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":4,"heightFt":8,"spreadFt":6,"light":0.9362865479599671,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":2,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":4,"events":["First harvest from Spicebush (female)."]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":5,"heightFt":22.144175544373628,"spreadFt":13.840109715233517,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":1,"plantId":"american-persimmon","label":"Persimmon (male)","x":45,"y":6,"present":true,"alive":true,"progress":5,"heightFt":22.144175544373628,"spreadFt":13.840109715233517,"light":1,"growth":1,"isMale":true,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":2,"plantId":"pawpaw","label":"Pawpaw 'Shenandoah'","x":54,"y":16,"present":true,"alive":true,"progress":5,"heightFt":14.309096248171972,"spreadFt":10.73182218612898,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":3,"plantId":"pawpaw","label":"Pawpaw 'Susquehanna'","x":55,"y":26,"present":true,"alive":true,"progress":5,"heightFt":14.309096248171972,"spreadFt":10.73182218612898,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
-{"index":4,"plantId":"apple","label":"Apple 'Liberty'","x":8,"y":24,"present":true,"alive":true,"progress":5,"heightFt":12.674074571468958,"spreadFt":12.674074571468958,"light":0.9982166976871284,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
+{"index":4,"plantId":"apple","label":"Apple 'Liberty'","x":8,"y":24,"present":true,"alive":true,"progress":5,"heightFt":12.674074571468958,"spreadFt":12.674074571468958,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"index":5,"plantId":"apple","label":"Apple 'Enterprise'","x":24,"y":26,"present":true,"alive":true,"progress":5,"heightFt":12.674074571468958,"spreadFt":12.674074571468958,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"index":6,"plantId":"serviceberry","label":"Downy serviceberry","x":38,"y":22,"present":true,"alive":true,"progress":5,"heightFt":14.309096248171972,"spreadFt":10.73182218612898,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"index":7,"plantId":"elderberry","label":"Elderberry 'Adams'","x":32,"y":12,"present":true,"alive":true,"progress":5,"heightFt":10,"spreadFt":8,"light":0.9937103308907841,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
@@ -268,15 +268,15 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":5,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":5,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":5,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":5,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":5,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":5,"heightFt":8,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":5,"heightFt":8,"spreadFt":6,"light":0.7804891699501826,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":3,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":5,"events":["First harvest from Persimmon 'Prok'.","First harvest from Pawpaw 'Shenandoah'.","First harvest from Pawpaw 'Susquehanna'."]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":6,"heightFt":24.879491753486874,"spreadFt":15.549682345929297,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
 {"index":1,"plantId":"american-persimmon","label":"Persimmon (male)","x":45,"y":6,"present":true,"alive":true,"progress":6,"heightFt":24.879491753486874,"spreadFt":15.549682345929297,"light":1,"growth":1,"isMale":true,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":2,"plantId":"pawpaw","label":"Pawpaw 'Shenandoah'","x":54,"y":16,"present":true,"alive":true,"progress":6,"heightFt":15.764947781275335,"spreadFt":11.823710835956502,"light":0.9832076040605261,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
 {"index":3,"plantId":"pawpaw","label":"Pawpaw 'Susquehanna'","x":55,"y":26,"present":true,"alive":true,"progress":6,"heightFt":15.764947781275335,"spreadFt":11.823710835956502,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
-{"index":4,"plantId":"apple","label":"Apple 'Liberty'","x":8,"y":24,"present":true,"alive":true,"progress":6,"heightFt":13.6103212641882,"spreadFt":13.6103212641882,"light":0.9953003612608828,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
+{"index":4,"plantId":"apple","label":"Apple 'Liberty'","x":8,"y":24,"present":true,"alive":true,"progress":6,"heightFt":13.6103212641882,"spreadFt":13.6103212641882,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"index":5,"plantId":"apple","label":"Apple 'Enterprise'","x":24,"y":26,"present":true,"alive":true,"progress":6,"heightFt":13.6103212641882,"spreadFt":13.6103212641882,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"index":6,"plantId":"serviceberry","label":"Downy serviceberry","x":38,"y":22,"present":true,"alive":true,"progress":6,"heightFt":15.764947781275335,"spreadFt":11.823710835956502,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"index":7,"plantId":"elderberry","label":"Elderberry 'Adams'","x":32,"y":12,"present":true,"alive":true,"progress":6,"heightFt":10,"spreadFt":8,"light":0.8719586074950696,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
@@ -290,15 +290,15 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":6,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":6,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":6,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":6,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":6,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":6,"heightFt":8,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":6,"heightFt":8,"spreadFt":6,"light":0.6520010701941015,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":4,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":6,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":7,"heightFt":27.23380023271539,"spreadFt":17.02112514544712,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
 {"index":1,"plantId":"american-persimmon","label":"Persimmon (male)","x":45,"y":6,"present":true,"alive":true,"progress":7,"heightFt":27.23380023271539,"spreadFt":17.02112514544712,"light":1,"growth":1,"isMale":true,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":2,"plantId":"pawpaw","label":"Pawpaw 'Shenandoah'","x":54,"y":16,"present":true,"alive":true,"progress":7,"heightFt":16.898766095291943,"spreadFt":12.674074571468958,"light":0.9401809263064886,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
 {"index":3,"plantId":"pawpaw","label":"Pawpaw 'Susquehanna'","x":55,"y":26,"present":true,"alive":true,"progress":7,"heightFt":16.898766095291943,"spreadFt":12.674074571468958,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
-{"index":4,"plantId":"apple","label":"Apple 'Liberty'","x":8,"y":24,"present":true,"alive":true,"progress":7,"heightFt":14.253793578397639,"spreadFt":14.253793578397639,"light":0.9933317291565716,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
+{"index":4,"plantId":"apple","label":"Apple 'Liberty'","x":8,"y":24,"present":true,"alive":true,"progress":7,"heightFt":14.253793578397639,"spreadFt":14.253793578397639,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"index":5,"plantId":"apple","label":"Apple 'Enterprise'","x":24,"y":26,"present":true,"alive":true,"progress":7,"heightFt":14.253793578397639,"spreadFt":14.253793578397639,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"index":6,"plantId":"serviceberry","label":"Downy serviceberry","x":38,"y":22,"present":true,"alive":true,"progress":7,"heightFt":16.898766095291943,"spreadFt":12.674074571468958,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"index":7,"plantId":"elderberry","label":"Elderberry 'Adams'","x":32,"y":12,"present":true,"alive":true,"progress":7,"heightFt":10,"spreadFt":8,"light":0.7152249664719906,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
@@ -312,15 +312,15 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":7,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":7,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":7,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":7,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":7,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":7,"heightFt":8,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":6.934686854619851,"heightFt":8,"spreadFt":6,"light":0.5608121127719103,"growth":0.9346868546198506,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":5,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":7,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":8,"heightFt":29.260172319752535,"spreadFt":18.287607699845335,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
 {"index":1,"plantId":"american-persimmon","label":"Persimmon (male)","x":45,"y":6,"present":true,"alive":true,"progress":8,"heightFt":29.260172319752535,"spreadFt":18.287607699845335,"light":1,"growth":1,"isMale":true,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":2,"plantId":"pawpaw","label":"Pawpaw 'Shenandoah'","x":54,"y":16,"present":true,"alive":true,"progress":8,"heightFt":17.78178468610878,"spreadFt":13.336338514581582,"light":0.8985860930695279,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
 {"index":3,"plantId":"pawpaw","label":"Pawpaw 'Susquehanna'","x":55,"y":26,"present":true,"alive":true,"progress":8,"heightFt":17.78178468610878,"spreadFt":13.336338514581582,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
-{"index":4,"plantId":"apple","label":"Apple 'Liberty'","x":8,"y":24,"present":true,"alive":true,"progress":8,"heightFt":14.696045201152604,"spreadFt":14.696045201152604,"light":0.9920804494383136,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
+{"index":4,"plantId":"apple","label":"Apple 'Liberty'","x":8,"y":24,"present":true,"alive":true,"progress":8,"heightFt":14.696045201152604,"spreadFt":14.696045201152604,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"index":5,"plantId":"apple","label":"Apple 'Enterprise'","x":24,"y":26,"present":true,"alive":true,"progress":8,"heightFt":14.696045201152604,"spreadFt":14.696045201152604,"light":0.9997236333794517,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"index":6,"plantId":"serviceberry","label":"Downy serviceberry","x":38,"y":22,"present":true,"alive":true,"progress":8,"heightFt":17.78178468610878,"spreadFt":13.336338514581582,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"index":7,"plantId":"elderberry","label":"Elderberry 'Adams'","x":32,"y":12,"present":true,"alive":true,"progress":8,"heightFt":10,"spreadFt":8,"light":0.5581196692770369,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
@@ -334,8 +334,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":8,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":8,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":8,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":8,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":8,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":8,"heightFt":8,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":7.766833590347257,"heightFt":8,"spreadFt":6,"light":0.49928804143644423,"growth":0.832146735727407,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":6,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":8,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":9,"heightFt":31.004286938270496,"spreadFt":19.37767933641906,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -356,8 +356,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":9,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":9,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":9,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":9,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":9,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":9,"heightFt":8,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":8.531008871372075,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":7,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":9,"events":["Spicebush (female) is struggling in deep shade (7% light)."]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":10,"heightFt":32.50546030222844,"spreadFt":20.315912688892777,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -378,8 +378,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":10,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":10,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":10,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":10,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":10,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":10,"heightFt":8,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":9.295184152396892,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":8,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":10,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":11,"heightFt":33.79753219058389,"spreadFt":21.12345761911493,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -400,8 +400,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":11,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":11,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":11,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":11,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":11,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":11,"heightFt":8,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":10.05935943342171,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":9,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":11,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":12,"heightFt":34.909628771006005,"spreadFt":21.818517981878752,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -422,8 +422,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":12,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":12,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":12,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":12,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":12,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":12,"heightFt":8,"spreadFt":6,"light":0.9869824827308225,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":10.823534714446527,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":10,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":12,"events":["Elderberry 'Adams' is struggling in deep shade (18% light).","Elderberry 'York' is struggling in deep shade (21% light).","Spicebush (female) died after 5 years of deep shade."]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":13,"heightFt":35.86681916833035,"spreadFt":22.416761980206466,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -444,8 +444,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":13,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":13,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":13,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":13,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":13,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":13,"heightFt":8,"spreadFt":6,"light":0.9515372194737988,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":11.587709995471345,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":11,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":13,"events":["False indigo bush is struggling in deep shade (28% light)."]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":14,"heightFt":36.69068057826488,"spreadFt":22.93167536141555,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -466,8 +466,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":14,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":14,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":14,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":14,"heightFt":15,"spreadFt":6,"light":0.9999365258361927,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":14,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":14,"heightFt":8,"spreadFt":6,"light":0.9120132777887889,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":12.351885276496162,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":12,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":14,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":15,"heightFt":37.399784665264335,"spreadFt":23.374865415790207,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -488,8 +488,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":15,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":15,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":15,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":15,"heightFt":15,"spreadFt":6,"light":0.9845126452428308,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":15,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":15,"heightFt":8,"spreadFt":6,"light":0.8733538228270061,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":13.11606055752098,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":13,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":15,"events":["Elderberry 'Adams' died after 5 years of deep shade.","Elderberry 'York' died after 5 years of deep shade."]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":16,"heightFt":38.01011620906037,"spreadFt":23.756322630662734,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -510,8 +510,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":16,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":16,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":16,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":16,"heightFt":15,"spreadFt":6,"light":0.9619010365570534,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":16,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":16,"heightFt":8,"spreadFt":6,"light":0.8374791347883359,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":13.880235838545797,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":14,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":16,"events":["False indigo bush died after 5 years of deep shade."]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":17,"heightFt":38.53543343706944,"spreadFt":24.0846458981684,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -532,8 +532,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":17,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":17,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":17,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":17,"heightFt":15,"spreadFt":6,"light":0.9381436150468222,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":17,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":17,"heightFt":8,"spreadFt":6,"light":0.8050973315427115,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":14.644411119570615,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":15,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":17,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":18,"heightFt":38.987578165370344,"spreadFt":24.367236353356464,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -554,8 +554,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":18,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":18,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":18,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":18,"heightFt":15,"spreadFt":6,"light":0.9152387859094764,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":18,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":18,"heightFt":8,"spreadFt":6,"light":0.7763450244886864,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":15.408586400595432,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":16,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":18,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":19,"heightFt":39.376742739517475,"spreadFt":24.610464212198423,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -576,8 +576,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":19,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":19,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":19,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":19,"heightFt":15,"spreadFt":6,"light":0.8940227644364115,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":19,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":19,"heightFt":8,"spreadFt":6,"light":0.7510807868042266,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":16.17276168162025,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":17,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":19,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":20,"heightFt":39.71169979262796,"spreadFt":24.819812370392476,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -598,8 +598,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":20,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":20,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":20,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":20,"heightFt":15,"spreadFt":6,"light":0.8748109984576276,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":20,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":20,"heightFt":8,"spreadFt":6,"light":0.7290343108669033,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":16.93693696264507,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":18,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":20,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":21,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -620,8 +620,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":21,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":21,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":21,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":21,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":21,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":21,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":17.70111224366989,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":19,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":21,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":22,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -642,8 +642,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":22,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":22,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":22,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":22,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":22,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":22,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":18.46528752469471,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":20,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":22,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":23,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -664,8 +664,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":23,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":23,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":23,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":23,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":23,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":23,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":19.22946280571953,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":21,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":23,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":24,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -686,8 +686,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":24,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":24,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":24,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":24,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":24,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":24,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":19.993638086744348,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":22,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":24,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":25,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -708,8 +708,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":25,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":25,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":25,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":25,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":25,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":25,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":20.757813367769167,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":23,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":25,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":26,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -730,8 +730,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":26,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":26,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":26,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":26,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":26,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":26,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":21.521988648793986,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":24,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":26,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":27,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -752,8 +752,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":27,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":27,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":27,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":27,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":27,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":27,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":22.286163929818805,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":25,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":27,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":28,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -774,8 +774,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":28,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":28,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":28,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":28,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":28,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":28,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":23.050339210843624,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":26,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":28,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":29,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -796,8 +796,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":29,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":29,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":29,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":29,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":29,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":29,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":23.814514491868444,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":27,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":29,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":30,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -818,8 +818,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":30,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":30,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":30,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":30,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":30,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":30,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":24.578689772893263,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":28,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":30,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":31,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -840,8 +840,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":31,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":31,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":31,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":31,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":31,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":31,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":25.342865053918082,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":29,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":31,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":32,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -862,8 +862,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":32,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":32,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":32,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":32,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":32,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":32,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":26.1070403349429,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":30,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":32,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":33,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -884,8 +884,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":33,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":33,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":33,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":33,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":33,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":33,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":26.87121561596772,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":31,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":33,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":34,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -906,8 +906,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":34,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":34,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":34,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":34,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":34,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":34,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":27.63539089699254,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":32,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":34,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":35,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -928,8 +928,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":35,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":35,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":35,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":35,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":35,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":35,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":28.39956617801736,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":33,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":35,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":36,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -950,8 +950,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":36,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":36,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":36,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":36,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":36,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":36,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":29.16374145904218,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":34,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":36,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":37,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -972,8 +972,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":37,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":37,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":37,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":37,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":37,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":37,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":29.927916740066998,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":35,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":37,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":38,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -994,8 +994,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":38,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":38,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":38,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":38,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":38,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":38,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":30.692092021091817,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":36,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":38,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":39,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -1016,8 +1016,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":39,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":39,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":39,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":39,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":39,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":39,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":31.456267302116636,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":37,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":39,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":40,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -1038,8 +1038,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":40,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":40,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":40,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":40,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":40,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":40,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":32.220442583141455,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":38,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":40,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":41,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -1060,8 +1060,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":41,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":41,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":41,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":41,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":41,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":41,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":32.984617864166275,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":39,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":41,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":42,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -1082,8 +1082,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":42,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":42,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":42,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":42,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":42,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":42,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":33.748793145191094,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":40,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":42,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":43,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -1104,8 +1104,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":43,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":43,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":43,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":43,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":43,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":43,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":34.51296842621591,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":41,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":43,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":44,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -1126,8 +1126,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":44,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":44,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":44,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":44,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":44,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":44,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":35.27714370724073,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":42,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":44,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":45,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -1148,8 +1148,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":45,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":45,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":45,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":45,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":45,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":45,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":36.04131898826555,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":43,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":45,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":46,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -1170,8 +1170,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":46,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":46,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":46,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":46,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":46,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":46,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":36.80549426929037,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":44,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":46,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":47,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -1192,8 +1192,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":47,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":47,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":47,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":47,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":47,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":47,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":37.56966955031519,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":45,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":47,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":48,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -1214,8 +1214,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":48,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":48,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":48,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":48,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":48,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":48,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":38.33384483134001,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":46,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":48,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":49,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -1236,8 +1236,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":49,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":49,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":49,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":49,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":49,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":49,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":39.09802011236483,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":47,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":49,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":50,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -1258,8 +1258,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":50,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":50,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":50,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":50,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":50,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":50,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":39.86219539338965,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":48,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 {"year":50,"events":[]}
 {"index":0,"plantId":"american-persimmon","label":"Persimmon 'Prok'","x":20,"y":8,"present":true,"alive":true,"progress":51,"heightFt":40,"spreadFt":25,"light":1,"growth":1,"isMale":false,"firstHarvestYear":5,"deepShadeYears":0}
@@ -1280,8 +1280,8 @@ exports[`simulate(example, 50 years) produces the same state every year 1`] = `
 {"index":15,"plantId":"wild-bergamot","label":"Wild bergamot","x":30,"y":34,"present":true,"alive":true,"progress":51,"heightFt":3,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
 {"index":16,"plantId":"yarrow","label":"Common yarrow","x":16,"y":36,"present":true,"alive":true,"progress":51,"heightFt":2,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":null,"deepShadeYears":0}
 {"index":17,"plantId":"wild-strawberry","label":"Wild strawberry","x":40,"y":34,"present":true,"alive":true,"progress":51,"heightFt":0.5,"spreadFt":1,"light":1,"growth":1,"isMale":false,"firstHarvestYear":1,"deepShadeYears":0}
-{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":51,"heightFt":15,"spreadFt":6,"light":0.8576591116699702,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
-{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":51,"heightFt":15,"spreadFt":6,"light":1,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":18,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":10,"present":true,"alive":true,"progress":51,"heightFt":8,"spreadFt":6,"light":0.7098855215228024,"growth":1,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
+{"index":19,"plantId":"maypop","label":"Maypop (purple passionflower)","x":1,"y":18,"present":true,"alive":true,"progress":40.62637067441447,"heightFt":8,"spreadFt":6,"light":0.45850516861489066,"growth":0.7641752810248178,"isMale":false,"firstHarvestYear":2,"deepShadeYears":0}
 {"index":20,"plantId":"jerusalem-artichoke","label":"Jerusalem artichoke (sunchoke)","x":58,"y":38,"present":true,"alive":true,"progress":49,"heightFt":8,"spreadFt":2,"light":1,"growth":1,"isMale":false,"firstHarvestYear":3,"deepShadeYears":0}
 `;
 
@@ -1368,7 +1368,7 @@ N ↑   year 10, 1 cell = 2 ft
 |m · · · · a a a a a a a a a a e E e e a a a a a a a b b b b |
 |m · · · · f a a a a a a a a · e e e E d a a a a a b b b b b |
 |m m · c c f f F a a a a a · · · d d d d d d · b b b b B b b |
-|M m c c c c c f · · · c c · · · d d d d d d · g b b b b b b |
+|M c c c c c c f · · · c c · · · d d d d d d · g b b b b b b |
 |m c c c c c c · · c c c c c c d d d d d d d d g b G b b b b |
 |c c c c c c c c · c c c c c c d d d d D d d d · b b b b b b |
 |c c c c C c c c c c c c c c c c d d d d d d · · b b b b b b |
@@ -1392,7 +1392,7 @@ N ↑   year 20, 1 cell = 2 ft
 |m · · · a a a a a a a a a a a a · a a a a a a a a a a a b b |
 |m · · · · a a a a a a a a a a · · · a a a a a a a a a b b b |
 |m m · c c · a a a a a a a a · · d d d d a a a a a b b B b b |
-|M m c c c c c a a a a a a · · · d d d d d d · · b b b b b b |
+|M c c c c c c a a a a a a · · · d d d d d d · · b b b b b b |
 |m c c c c c c · · c c c c c c d d d d d d d d · b b b b b b |
 |c c c c c c c c · c c c c c c d d d d D d d d · b b b b b b |
 |c c c c C c c c c c c c c c c c d d d d d d · · b b b b b b |
@@ -1416,7 +1416,7 @@ N ↑   year 30, 1 cell = 2 ft
 |m · · · a a a a a a a a a a a a · a a a a a a a a a a a b b |
 |m · · · · a a a a a a a a a a · · · a a a a a a a a a b b b |
 |m m · c c · a a a a a a a a · · d d d d a a a a a b b B b b |
-|M m c c c c c a a a a a a · · · d d d d d d · · b b b b b b |
+|M c c c c c c a a a a a a · · · d d d d d d · · b b b b b b |
 |m c c c c c c · · c c c c c c d d d d d d d d · b b b b b b |
 |c c c c c c c c · c c c c c c d d d d D d d d · b b b b b b |
 |c c c c C c c c c c c c c c c c d d d d d d · · b b b b b b |
@@ -1440,7 +1440,7 @@ N ↑   year 50, 1 cell = 2 ft
 |m · · · a a a a a a a a a a a a · a a a a a a a a a a a b b |
 |m · · · · a a a a a a a a a a · · · a a a a a a a a a b b b |
 |m m · c c · a a a a a a a a · · d d d d a a a a a b b B b b |
-|M m c c c c c a a a a a a · · · d d d d d d · · b b b b b b |
+|M c c c c c c a a a a a a · · · d d d d d d · · b b b b b b |
 |m c c c c c c · · c c c c c c d d d d d d d d · b b b b b b |
 |c c c c c c c c · c c c c c c d d d d D d d d · b b b b b b |
 |c c c c C c c c c c c c c c c c d d d d d d · · b b b b b b |
@@ -1461,14 +1461,14 @@ year  alive  cover  shaded  notes
    2     21    26%       0  
    3     21    36%       2  
    5     21    51%       2  
-   7     21    58%       5  
-  10     21    64%       6  
-  15     18    68%       3  3 died
-  20     17    67%       2  1 died
-  25     17    67%       2  
-  30     17    67%       2  
-  40     17    67%       2  
-  50     17    67%       2  
+   7     21    58%       6  
+  10     21    64%       7  
+  15     18    68%       4  3 died
+  20     17    67%       3  1 died
+  25     17    67%       3  
+  30     17    67%       3  
+  40     17    67%       3  
+  50     17    67%       3  
 
 Plants at year 50
 plant                               height  spread  light  first harvest
@@ -1491,8 +1491,8 @@ Comfrey 'Bocking 14'                 3.0ft   3.0ft    30%  -
 Wild bergamot                        3.0ft   2.0ft   100%  year 1
 Common yarrow                        2.0ft   2.0ft   100%  -
 Wild strawberry                      0.5ft   1.0ft   100%  year 1
-Maypop (purple passionflower)       15.0ft   6.0ft    86%  year 2
-Maypop (purple passionflower)       15.0ft   6.0ft   100%  year 2
+Maypop (purple passionflower)        8.0ft   6.0ft    71%  year 2
+Maypop (purple passionflower)        8.0ft   6.0ft    46%  year 2
 Jerusalem artichoke (sunchoke)       8.0ft   2.0ft   100%  year 3
 
 Events

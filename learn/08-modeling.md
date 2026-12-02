@@ -72,6 +72,8 @@ node --import tsx --test --test-update-snapshots test/golden.test.ts
 
 Plan 005 regenerated it once, when the sim stopped printing yield. Before regenerating, a check proved that only the intended parts changed: the summary's `yield` column became `shaded`, `alive` stopped counting plants in their death year, the plant table's `yield` became `first harvest`, and each plant's state traded `yieldIndex`, `hasYielded` and `hasPartner` for `firstHarvestYear`. Everything else was byte-identical.
 
+Plan 006 regenerated it once more, when maypop's `heightFt` went from 15 to 8 ft to match the regional range (UT Extension 6–8 ft). The shorter vines changed the maypops' and Apple 'Liberty's light, one row in each shade map, and the `shaded` count (+1 from year 7). No deaths or events changed.
+
 ## Ideas for growing it
 
 These make good learning projects:

@@ -32,7 +32,11 @@ export const traitTerms: Record<Trait, Term> = {
   "juglone-sensitive": { meaning: "Stunted or killed by juglone.", source: "local", sourceTerm: "juglone sensitive" },
   "juglone-tolerant": { meaning: "Grows normally near black walnut.", source: "local", sourceTerm: "juglone tolerant" },
   // Lossy: USDA rates Low/Medium/High; we keep only "Low" as this trait. An importer may want a full field.
-  "deer-resistant": { meaning: "Deer rarely browse it.", source: "usda-plants", sourceTerm: "Palatable Browse Animal: Low" },
+  "deer-resistant": {
+    meaning: "Deer rarely browse it: USDA PLANTS rates its Palatable Browse Animal Low. Extension deer-damage ratings (such as Rutgers E271) are a different measure and go in the plant's notes, not this trait.",
+    source: "usda-plants",
+    sourceTerm: "Palatable Browse Animal: Low",
+  },
   spreads: { meaning: "Spreads by roots, runners, or suckers beyond where planted.", source: "edible-forest-gardens", sourceTerm: "running / thicket-forming habit" },
 };
 
@@ -84,7 +88,11 @@ type PlantField =
 
 export const plantFieldTerms: Record<PlantField & keyof Plant, Term> = {
   layer: { meaning: "Vertical layer of the forest.", source: "edible-forest-gardens", sourceTerm: "layer" },
-  heightFt: { meaning: "Typical mature height in feet.", source: "usda-plants", sourceTerm: "Height, Mature (feet)" },
+  heightFt: {
+    meaning: "Typical mature height in feet for Middle Tennessee, entered by hand and checked against a regional range (NC State Extension or UT Extension) where one exists; a plant's notes say when it isn't. Not imported: USDA's figure is national and often taller.",
+    source: "usda-plants",
+    sourceTerm: "Height, Mature (feet)",
+  },
   spreadFt: { meaning: "Typical mature crown width in feet. USDA PLANTS has no crown-width field.", source: "local", sourceTerm: "mature spread" },
   zones: { meaning: "USDA hardiness zones it survives. USDA gives the lowest temperature in the plant's historical range, not a zone; a zone would be derived from it. Not imported.", source: "usda-plants", sourceTerm: "Temperature, Minimum (°F)" },
   shadeTolerance: { meaning: "How much shade it tolerates.", source: "usda-plants", sourceTerm: "Shade Tolerance" },

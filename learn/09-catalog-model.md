@@ -87,6 +87,8 @@ The fetch skips a plant that doesn't match (see Refreshing), so it has no snapsh
 
 **Symbol-only plants.** USDA has no Characteristics for some species, so those plants get a USDA symbol and nothing else: shade tolerance, nitrogen fixation, and bloom months stay unset rather than being entered by hand. Today they are apple (MAPU), comfrey (SYUP), wild strawberry (FRVI), and maypop (PAIN6).
 
+**Heights are not imported.** `heightFt` is a typical Middle TN value entered by hand. USDA's Height, Mature is national and often taller (red mulberry: USDA 70 ft, ours 35 ft). A height changes only when it falls outside a regional range from NC State Extension or UT Extension, and the plant's notes say where USDA differs a lot.
+
 **Bloom: seasons, not months.** USDA's Bloom Period is a season: when most of the plant's bloom happens, nationwide. It becomes months by meteorological season (spring = Mar–May):
 
 | USDA | Months |
