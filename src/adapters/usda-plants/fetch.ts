@@ -23,9 +23,9 @@ import { SNAPSHOT_FILE } from "./index.ts";
 import { enrich } from "./map.ts";
 import { isUsdaCharacteristics, isUsdaProfile, isUsdaSnapshot, type UsdaCharacteristic, type UsdaProfile, type UsdaSnapshot, type UsdaSnapshotPlant } from "./snapshot.ts";
 
-export const CHECKLIST_URL = "https://plants.usda.gov/DocumentLibrary/Txt/plantlst.txt";
+const CHECKLIST_URL = "https://plants.usda.gov/DocumentLibrary/Txt/plantlst.txt";
 /** From https://plants.usda.gov/assets/config.json. */
-export const API_BASE = "https://plantsservices.sc.egov.usda.gov/api/";
+const API_BASE = "https://plantsservices.sc.egov.usda.gov/api/";
 
 const DATA_DIR = dirname(SNAPSHOT_FILE);
 const CACHE_FILE = join(DATA_DIR, "cache/plantlst.txt");

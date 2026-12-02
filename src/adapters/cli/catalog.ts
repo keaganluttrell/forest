@@ -13,7 +13,7 @@ import { patternId, unitId, type UnitId } from "../../domain/ids.ts";
 import type { Severity } from "../../domain/pattern.ts";
 import { relationshipsOf, type Relationship } from "../../domain/relationship.ts";
 import { defaultRules } from "../../domain/rules.ts";
-import { isPlant, type Month, type Plant, type Unit } from "../../domain/unit.ts";
+import { isFood, isPlant, type Month, type Plant, type Unit } from "../../domain/unit.ts";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MARK: Record<Severity, string> = { ok: "✓", warn: "!", conflict: "✕" };
@@ -92,7 +92,7 @@ function check(catalog: Catalog, id: string): void {
     for (const r of helps) console.log(`  ${name(catalog, r.from)} ${r.kind} ${name(catalog, r.to)}  [${evidence(r)}]`);
   }
   console.log(`\nWildlife supported: ${report.supports.map((u) => u.commonName).join(", ") || "none recorded"}`);
-  const food = report.members.filter(isPlant).flatMap((u) => u.produces.filter((x) => x.what !== "mulch").flatMap((x) => x.months));
+  const food = report.members.filter(isPlant).flatMap((u) => u.produces.filter(isFood).flatMap((x) => x.months));
   const covered = MONTHS.filter((_, i) => food.some((m) => m === i + 1));
   console.log(`Food months: ${covered.join(" ") || "none"} (${covered.length} of 12)`);
 }

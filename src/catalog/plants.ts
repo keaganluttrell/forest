@@ -25,7 +25,7 @@ export const plants: Plant[] = [
     pollination: { kind: "dioecious", partnerGroup: "diospyros-virginiana", maxDistanceFt: 300 },
     functions: ["food", "wildlife", "pollinator"],
     uses: ["Fruit, eaten fully soft (Sept–Dec)", "Pulp for baking", "Leaves for tea"],
-    cautions: ["Unripe fruit is extremely astringent"],
+    cautions: ["Unripe fruit is extremely astringent."],
     notes: [
       "Tough, drought-tolerant, and happy in Middle TN clay and limestone soils.",
       "Deep taproot: plant small and plant once. Transplanting older trees usually fails.",
@@ -68,15 +68,17 @@ export const plants: Plant[] = [
     yearsToFirstYield: 10,
     minLight: 0.7,
     canopyDensity: 0.5,
-    pollination: { kind: "needs-partner", partnerGroup: "juglans", maxDistanceFt: 300 },
+    pollination: { kind: "self" },
     functions: ["food", "wildlife"],
     uses: ["Nuts (Oct), rich and strong", "Valuable timber"],
     cautions: [
       "Roots release juglone, which stunts or kills apples, tomatoes, blueberries, and many others within roughly the drip line and beyond.",
+      "Walnut wood shavings are toxic to horses. Never use them as bedding.",
     ],
     notes: [
       "Very common in Middle TN fencerows. It is more often an existing tree you design around than one you plant.",
       "Juglone-tolerant companions include pawpaw, persimmon, elderberry, mulberry, and black raspberry.",
+      "A lone tree sets some nuts; a second tree nearby improves the crop. The sim models it as self-fertile.",
     ],
     producesJuglone: true,
   },
@@ -102,7 +104,7 @@ export const plants: Plant[] = [
     ],
     notes: [
       "A 'bird decoy' tree: ripens in June and pulls birds away from other fruit.",
-      "Many red mulberries are dioecious. Buy a fruiting cultivar or a known female. 'Illinois Everbearing' is a popular hybrid.",
+      "Many red mulberries are dioecious. Buy a known female or a fruiting M. rubra. 'Illinois Everbearing' is an M. alba × M. rubra hybrid, so it carries white mulberry genes.",
     ],
   },
 
@@ -123,7 +125,7 @@ export const plants: Plant[] = [
     pollination: { kind: "needs-partner", partnerGroup: "asimina", maxDistanceFt: 30 },
     functions: ["food", "wildlife"],
     uses: ["Custardy tropical-tasting fruit (Aug–Sept)"],
-    cautions: ["Seeds and skin are not edible", "Some people react to the fruit; try a little first"],
+    cautions: ["Seeds and skin are not edible.", "Some people react to the fruit. Try a little first."],
     notes: [
       "Grows wild along Middle TN creek bottoms. It is the native star of a southeastern food forest.",
       "Seedlings need shade for their first 1–2 years. Mature trees fruit best with more sun.",
@@ -173,6 +175,7 @@ export const plants: Plant[] = [
     cautions: [
       "Juglone-sensitive.",
       "In humid Middle TN, susceptible cultivars struggle with cedar-apple rust, fire blight, and scab.",
+      "Seeds contain cyanogenic compounds. Harmless in normal eating; don't eat them by the handful.",
     ],
     notes: [
       "Eastern red cedar is everywhere in Middle TN and hosts cedar-apple rust. Pick rust-resistant cultivars such as 'Liberty' or 'Enterprise', and check each cultivar's rust rating (scab-immune 'GoldRush' is still susceptible to rust).",
@@ -268,7 +271,7 @@ export const plants: Plant[] = [
     pollination: { kind: "self" },
     functions: ["nitrogen-fixer", "pollinator", "mulch"],
     uses: ["Chop-and-drop mulch", "Nitrogen for neighboring fruit trees"],
-    cautions: ["Can self-seed. Considered weedy in some western states, but native here"],
+    cautions: ["Self-seeds. Native here, but considered invasive in some other regions."],
     notes: [
       "A native nitrogen-fixer. Cut it back hard every year or two to release nitrogen and mulch.",
     ],
@@ -355,7 +358,7 @@ export const plants: Plant[] = [
     pollination: { kind: "self" },
     functions: ["pollinator", "dynamic-accumulator", "medicinal", "groundcover"],
     uses: ["Attracts predatory insects (insectary)", "Medicinal herb"],
-    cautions: [],
+    cautions: ["Toxic to dogs, cats, and horses if eaten in quantity (ASPCA)."],
     notes: ["Tolerates poor, dry soil and the edges of paths."],
   },
   {
@@ -456,13 +459,13 @@ export const plants: Plant[] = [
     yearsToFirstYield: 3,
     minLight: 0.7,
     canopyDensity: 0.8,
-    pollination: { kind: "needs-partner", partnerGroup: "muscadine", maxDistanceFt: 50 },
+    pollination: { kind: "self" },
     functions: ["food", "wildlife"],
     uses: ["Thick-skinned grapes (Sept)", "Juice, jelly, wine"],
     cautions: ["Needs a sturdy trellis. Left alone, it smothers small trees"],
     notes: [
       "Middle TN is near the cold edge of its range. Choose hardier cultivars and expect damage in a hard 7a winter.",
-      "Many cultivars are female-only and need a self-fertile cultivar nearby ('Carlos', 'Noble', 'Triumph').",
+      "Female-only cultivars need a self-fertile one ('Carlos', 'Noble', 'Triumph') within about 50 ft. The sim treats every vine as self-fertile.",
       "Far more disease-resistant than bunch grapes in our humidity.",
     ],
   },

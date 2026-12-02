@@ -26,7 +26,7 @@ export function renderMap(site: Site, snapshot: YearSnapshot, cellFt = 2): strin
 
   const visible = snapshot.plants.filter((p) => p.present).sort((a, b) => a.heightFt - b.heightFt);
   for (const p of visible) {
-    const sym = symbols.get(p.plantId)!;
+    const sym = symbols.get(p.plantId) ?? "?";
     const r = p.spreadFt / 2;
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < cols; col++) {
@@ -39,7 +39,7 @@ export function renderMap(site: Site, snapshot: YearSnapshot, cellFt = 2): strin
   for (const p of visible) {
     const col = Math.min(cols - 1, Math.floor(p.x / cellFt));
     const row = Math.min(rows - 1, Math.floor(p.y / cellFt));
-    grid[row]![col] = symbols.get(p.plantId)!;
+    grid[row]![col] = symbols.get(p.plantId) ?? "?";
   }
 
   const border = "+" + "-".repeat(cols * 2) + "+";
@@ -72,13 +72,16 @@ export function coverFraction(site: Site, plants: PlantState[], cellFt = 1): num
 export function renderSummary(site: Site, snapshots: YearSnapshot[], years: number[]): string {
   const header = "year  alive  cover  yield  notes";
   const lines = [header, "-".repeat(header.length + 20)];
+  let prev: YearSnapshot | undefined;
   for (const y of years) {
     const snap = snapshots[y];
     if (!snap) continue;
     const alive = snap.plants.filter((p) => p.present).length;
     const cover = coverFraction(site, snap.plants);
     const totalYield = snap.plants.reduce((sum, p) => sum + p.yieldIndex, 0);
-    const deaths = snap.events.filter((e) => e.includes("died")).length;
+    // Deaths since the previous row, so a death between sampled years still shows.
+    const deaths = snap.plants.filter((p, i) => !p.alive && (prev?.plants[i]?.alive ?? true)).length;
+    prev = snap;
     lines.push(
       `${String(y).padStart(4)}  ${String(alive).padStart(5)}  ${pctStr(cover).padStart(5)}  ${totalYield.toFixed(1).padStart(5)}  ${deaths ? `${deaths} died` : ""}`,
     );

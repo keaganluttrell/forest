@@ -18,11 +18,26 @@ With the default sun elevation of 60°, a tree 20 ft taller than its neighbor sh
 light = Π over taller neighbors of (1 − canopyDensity × fraction of my crown in their shadow)
 ```
 
-**3. Growth.** If `light ≥ minLight`, the plant grows at full speed. Below that, growth is proportional (`light / minLight`). Being near a nitrogen-fixer gives a 10% boost.
+**3. Growth.** If `light ≥ minLight`, the plant grows at full speed. Below that, growth is proportional (`light / minLight`). Being near a nitrogen-fixer gives a 10% boost. "Near" means within the fixer's current crown radius plus 5 ft, measured trunk to trunk.
 
 **4. Death.** A plant with less than half its `minLight` for 5 years in a row dies.
 
-**5. Yield.** Yield starts at `yearsToFirstYield`, ramps to 1.0 at maturity, and scales with light. Plants without a pollination partner yield 30%, which allows for wild pollinators and partial self-fertility. Male plants of dioecious species never yield.
+**5. Yield.** Yield starts at `yearsToFirstYield` at 10% and ramps to 1.0 at maturity, and it scales with light. Plants without a pollination partner yield 30%, which allows for wild pollinators and partial self-fertility. Male plants of dioecious species never yield.
+
+**Pollination partners.** A partner is another planting in the same `partnerGroup`, within the plant's `maxDistanceFt`. For dioecious plants it must also be the other sex (an unsexed planting counts). The sim re-checks partners every year against the plants that are present, so a partner planted later starts counting in its planting year. A partner that dies counts through the year it dies, then stops.
+
+**Planting year.** A planting with `plantedYear` isn't there until that year. It then starts at nursery size, like every planting does in year 0.
+
+## Design checks
+
+`npm run sim` runs these before the simulation. They use mature sizes and the full plan, so they flag problems years ahead.
+
+- **Unknown plant id:** an error, and `npm run sim` stops.
+- **Zone:** a warning when the site's zone is outside the plant's range.
+- **Out of bounds:** an error for a planting outside the site.
+- **Pollination:** a warning when a plant has no partner, judged on the full plan (every planting, whatever its `plantedYear`).
+- **Juglone:** an error for a juglone-sensitive plant within a walnut's mature spread.
+- **Crowding:** a warning when two plants on the same woody layer (canopy, sub-canopy, or shrub; vines excluded) overlap more than 30% at maturity.
 
 ## What it ignores (on purpose, for now)
 
@@ -31,6 +46,7 @@ light = Π over taller neighbors of (1 − canopyDensity × fraction of my crown
 - Pruning, which in reality is how you *manage* the shade it predicts
 - Seasons and daily sun path. It uses one average sun elevation
 - Plants spreading (suckering pawpaws, running maypop)
+- Timing in the design checks. They use mature sizes and the full plan, not any given year, so a partner planted in year 25 satisfies the pollination check even though the sim gives no partner until then
 
 ## Ideas for growing it
 

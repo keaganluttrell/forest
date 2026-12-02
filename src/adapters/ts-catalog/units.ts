@@ -1,7 +1,7 @@
 /**
  * The first slice of the catalog, entered by hand. Values are typical for
- * Middle Tennessee. External ids are left empty on purpose: an importer
- * will fill them from USDA PLANTS and GBIF.
+ * Middle Tennessee. External ids are left empty on purpose: the `usda-plants`
+ * adapter fills usdaSymbol, and GBIF keys come later.
  */
 import { unitId } from "../../domain/ids.ts";
 import type { Unit } from "../../domain/unit.ts";
@@ -37,7 +37,10 @@ export const units: Unit[] = [
     zones: { min: 4, max: 9 },
     produces: [{ what: "nut", months: [10] }],
     traits: ["makes-juglone"],
-    cautions: ["Juglone harms many garden plants (see the juglone rule).", "Walnut wood shavings are toxic to horses. Never use them as bedding."],
+    cautions: [
+      "Roots release juglone, which stunts or kills apples, tomatoes, blueberries, and many others within roughly the drip line and beyond.",
+      "Walnut wood shavings are toxic to horses. Never use them as bedding.",
+    ],
     notes: [
       "Often already growing on Middle TN sites. Usually you design around it rather than plant it.",
       "Male and female flowers on one tree. A lone tree sets some nuts; a second tree nearby improves the crop.",
@@ -89,7 +92,7 @@ export const units: Unit[] = [
     produces: [{ what: "mulch", months: [6, 7], note: "Cut back hard every year or two" }],
     traits: ["nitrogen-fixer", "mulch-maker"],
     cautions: ["Self-seeds. Native here, but considered invasive in some other regions."],
-    notes: ["Native nitrogen-fixer."],
+    notes: ["Native nitrogen-fixer.", "Juglone tolerance unknown: not on the Penn State, Morton Arboretum, or UW–Madison lists."],
     externalIds: {},
   },
   {
@@ -102,10 +105,11 @@ export const units: Unit[] = [
     heightFt: 2,
     zones: { min: 3, max: 9 },
     produces: [],
-    traits: ["insectary", "groundcover", "deer-resistant"],
+    traits: ["insectary", "groundcover", "deer-resistant", "juglone-tolerant"],
     cautions: ["Toxic to dogs, cats, and horses if eaten in quantity (ASPCA)."],
     notes: [
       "Tolerates poor, dry soil.",
+      "Juglone-tolerant per Penn State Extension and the Morton Arboretum. Both list Achillea at genus level, and both lists are observational.",
       "Tennessee populations mix native and introduced Eurasian strains, and most nursery stock is Eurasian. Seek local native seed if that matters to you.",
     ],
     externalIds: {},

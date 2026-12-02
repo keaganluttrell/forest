@@ -20,4 +20,4 @@ Going deeper: [resources/](../resources/README.md) lists the books, organization
 - [ ] Move the elderberries so they survive to year 20. What did you give up?
 - [ ] Add a black walnut to the example site and see what the checks report.
 - [ ] Look up your address on the USDA Web Soil Survey and write down the soil series.
-- [ ] Add a plant to [`src/catalog/plants.ts`](../src/catalog/plants.ts), such as American hazelnut, groundnut, or hardy kiwi.
+- [ ] Add a plant to the catalog in [`src/adapters/ts-catalog/units.ts`](../src/adapters/ts-catalog/units.ts), such as American hazelnut, groundnut, or hardy kiwi. Follow [9. Adding to the catalog](09-catalog-model.md#adding-to-the-catalog). To simulate it, also add it to [`src/catalog/plants.ts`](../src/catalog/plants.ts) (until plan 004 merges the two catalogs).

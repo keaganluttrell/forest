@@ -49,3 +49,12 @@ test("native-persimmon-guild has no conflicts and supports wildlife", () => {
   assert.ok(report.findings.some((f) => f.check === "has-nitrogen-fixer" && f.severity === "ok"));
   assert.deepEqual(report.supports.map((u) => u.id).sort(), ["parasitoid-wasps", "zebra-swallowtail"]);
 });
+
+test("every plant records its juglone status, or says it is unknown", () => {
+  const known = ["makes-juglone", "juglone-sensitive", "juglone-tolerant"] as const;
+  for (const u of catalog.units.filter(isPlant)) {
+    const hasTrait = u.traits.some((t) => known.some((k) => k === t));
+    const saysUnknown = u.notes.some((n) => /juglone tolerance unknown/i.test(n));
+    assert.ok(hasTrait || saysUnknown, `${u.id}: add a juglone trait or a "Juglone tolerance unknown" note`);
+  }
+});

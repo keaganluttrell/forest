@@ -10,7 +10,7 @@ One or two sentences. What changes for the user, and why.
 What this plan deliberately does *not* do.
 
 ## Type changes
-The changes to `src/types.ts`, written as TypeScript, or "none".
+The changes to `src/domain/` types (or `src/types.ts` for the old sim), as TypeScript, or none.
 
 ## Steps
 1. ...

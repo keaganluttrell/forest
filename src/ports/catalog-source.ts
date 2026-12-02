@@ -1,7 +1,8 @@
 /**
  * Port: how the rest of the app gets a catalog, without knowing where it
- * comes from. Adapters implement it: hand-written TypeScript data today, and
- * later USDA PLANTS and GloBI importers.
+ * comes from. Adapters implement it: ts-catalog (hand-written TypeScript
+ * data) today, and `usda-plants` wraps another source to enrich it with USDA
+ * PLANTS data. A GloBI importer comes later.
  *
  * `load()` returns a catalog that has already passed `validateCatalog()`.
  */

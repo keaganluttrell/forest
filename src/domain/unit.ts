@@ -99,9 +99,14 @@ export function hasTrait(u: Unit, t: Trait): boolean {
   return u.traits.includes(t);
 }
 
+/** A product people eat or use. Mulch doesn't count. */
+export function isFood(p: Product): boolean {
+  return p.what !== "mulch";
+}
+
 /** Produces something people eat or use (mulch doesn't count). */
 export function producesFood(p: Plant): boolean {
-  return p.produces.some((x) => x.what !== "mulch");
+  return p.produces.some(isFood);
 }
 
 const WOODY: ReadonlySet<Layer> = new Set<Layer>(["canopy", "sub-canopy", "shrub", "vine"]);

@@ -5,6 +5,7 @@
  *   npm run sim -- sites/example-backyard/site.ts    # pick a site
  *   npm run sim -- <site> --years 30 --map 5,10,20   # more years, maps at chosen years
  */
+import { findPlant } from "./catalog/plants.ts";
 import { checkSite } from "./sim/checks.ts";
 import { renderLegend, renderMap, renderPlantTable, renderSummary } from "./sim/render.ts";
 import { simulate } from "./sim/simulate.ts";
@@ -41,7 +42,7 @@ async function main(): Promise<void> {
   const findings = checkSite(site);
   console.log(`Design checks (${findings.length} findings)`);
   for (const f of findings) console.log(`  [${f.severity}] ${f.message}`);
-  if (findings.some((f) => f.severity === "error" && f.message.includes("unknown plant"))) process.exit(1);
+  if (site.plantings.some((p) => !findPlant(p.plantId))) process.exit(1);
   if (!findings.length) console.log("  none");
 
   const snapshots = simulate(site, { years: args.years });

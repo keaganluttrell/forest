@@ -42,12 +42,13 @@ export function checkSite(site: Site): Finding[] {
     }
 
     if (!hasPollinationPartner(site, i)) {
-      const kind = plant.pollination.kind === "dioecious" ? "a plant of the other sex" : "a pollination partner";
+      const dioecious = plant.pollination.kind === "dioecious";
       const range = plant.pollination.kind === "self" ? 0 : plant.pollination.maxDistanceFt;
-      findings.push({
-        severity: "warning",
-        message: `${name} has no ${kind} within ${range} ft on this site. Expect little fruit unless a wild one grows nearby.`,
-      });
+      const message =
+        dioecious && p.sex === "male"
+          ? `${name} has no female within ${range} ft on this site to pollinate.`
+          : `${name} has no ${dioecious ? "plant of the other sex" : "pollination partner"} within ${range} ft on this site. Expect little fruit unless a wild one grows nearby.`;
+      findings.push({ severity: "warning", message });
     }
   });
 

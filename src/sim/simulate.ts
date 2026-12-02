@@ -102,8 +102,10 @@ export function partnerGroup(plant: Plant): string | null {
 /**
  * True if another planting in the same pollination group is within range.
  * For dioecious plants, two plantings of the same known sex don't count as partners.
+ * `counts`, if given, limits partners to the plantings it accepts (the sim
+ * passes "present this year"). Without it, every planting in the plan counts.
  */
-export function hasPollinationPartner(site: Site, index: number): boolean {
+export function hasPollinationPartner(site: Site, index: number, counts?: (j: number) => boolean): boolean {
   const me = site.plantings[index];
   if (!me) return false;
   const plant = getPlant(me.plantId);
@@ -111,6 +113,7 @@ export function hasPollinationPartner(site: Site, index: number): boolean {
   const { kind, partnerGroup: group, maxDistanceFt } = plant.pollination;
   return site.plantings.some((other, j) => {
     if (j === index) return false;
+    if (counts && !counts(j)) return false;
     const otherPlant = getPlant(other.plantId);
     if (partnerGroup(otherPlant) !== group) return false;
     if (kind === "dioecious" && me.sex && other.sex && me.sex === other.sex) return false;
@@ -118,7 +121,7 @@ export function hasPollinationPartner(site: Site, index: number): boolean {
   });
 }
 
-function initialState(planting: Planting, index: number, site: Site): PlantState {
+function initialState(planting: Planting, index: number): PlantState {
   const plant = getPlant(planting.plantId);
   return {
     index,
@@ -134,7 +137,7 @@ function initialState(planting: Planting, index: number, site: Site): PlantState
     light: 1,
     growth: 0,
     yieldIndex: 0,
-    hasPartner: hasPollinationPartner(site, index),
+    hasPartner: false,
     isMale: planting.sex === "male" && plant.pollination.kind === "dioecious",
     hasYielded: false,
     deepShadeYears: 0,
@@ -143,7 +146,7 @@ function initialState(planting: Planting, index: number, site: Site): PlantState
 
 export function simulate(site: Site, options: SimulationOptions): YearSnapshot[] {
   const sunElevation = site.sunElevationDeg ?? 60;
-  const states = site.plantings.map((p, i) => initialState(p, i, site));
+  const states = site.plantings.map((p, i) => initialState(p, i));
   const snapshots: YearSnapshot[] = [];
 
   for (let year = 0; year <= options.years; year++) {
@@ -165,6 +168,11 @@ export function simulate(site: Site, options: SimulationOptions): YearSnapshot[]
       const f = sizeFraction(s.progress, plant.yearsToMature);
       s.heightFt = plant.matureHeightFt * f;
       s.spreadFt = plant.matureSpreadFt * f;
+    }
+
+    // Partners are re-checked every year against plants that are present.
+    for (const s of states) {
+      s.hasPartner = hasPollinationPartner(site, s.index, (j) => states[j]!.present);
     }
 
     const present = states.filter((s) => s.present);

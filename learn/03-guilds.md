@@ -19,8 +19,8 @@ A **guild** is a small group of plants placed together so each one does a job fo
               N
               ↑
          [bergamot]   [yarrow]
-    [elderberry]  PERSIMMON  [false indigo]
-         [strawberry]  [yarrow]
+    [elderberry]  PERSIMMON
+    [strawberry] [false indigo] [yarrow]
               ↓
               S
 ```
@@ -30,7 +30,7 @@ A **guild** is a small group of plants placed together so each one does a job fo
 - **Bergamot and yarrow** bring in pollinators and predators.
 - **Wild strawberry** covers the ground under the drip line.
 
-This guild and two more are defined in [`src/catalog/guilds.ts`](../src/catalog/guilds.ts).
+This guild and two more are defined in [`src/catalog/guilds.ts`](../src/catalog/guilds.ts). The runnable version, `npm run catalog -- check native-persimmon-guild`, has different members: persimmon, false indigo, yarrow, and a pawpaw understory, because elderberry, bergamot, and strawberry aren't in the domain catalog yet.
 
 ## Guild gotchas in Middle Tennessee
 

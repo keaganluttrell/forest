@@ -40,15 +40,16 @@ resources/             Annotated sources: people, books, organizations, flora, f
 src/
   domain/              The catalog model: Unit, Relationship, Rule, Pattern, Check (pure, no I/O)
   ports/               Interfaces the domain needs from outside (CatalogSource)
-  adapters/            ts-catalog (catalog data as TypeScript), cli (`npm run catalog`)
+  adapters/            ts-catalog (catalog data as TypeScript), usda-plants (`npm run usda:fetch`), cli (`npm run catalog`)
   types.ts             Plant, Planting, Site, Guild types for the simulation (to be moved onto domain/)
-  catalog/plants.ts    Plant catalog for Middle TN (20 species: mostly natives)
+  catalog/plants.ts    The sim's plant catalog for Middle TN (20 species: mostly natives)
   catalog/guilds.ts    Starter guilds
   sim/simulate.ts      Yearly growth and shade model
   sim/checks.ts        Design checks (juglone, pollination, crowding, zones)
   sim/render.ts        ASCII map and tables
   load-site.ts         Loads and shape-checks a site.ts
   cli.ts               `npm run sim`
+data/usda-plants/snapshot.json  USDA PLANTS data the usda-plants adapter reads
 sites/
   example-backyard/    A worked 60×40 ft Nashville backyard. Copy it for your own site
 journal/               Dated notes on what you planted and what happened
