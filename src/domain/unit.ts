@@ -28,7 +28,6 @@ export const TRAITS = [
   "juglone-sensitive",
   "juglone-tolerant",
   // Growing needs and behavior
-  "needs-partner",
   "deer-resistant",
   "spreads",
 ] as const;
@@ -40,6 +39,27 @@ export interface Product {
   what: ProductKind;
   months: Month[];
   note?: string;
+}
+
+/** How a plant sets fruit. Anything but "self" needs a partner planted nearby. */
+export type Pollination =
+  /** One plant is enough. */
+  | { kind: "self" }
+  /** Needs a genetically different plant of the same group nearby. */
+  | { kind: "needs-partner"; partnerGroup: string; maxDistanceFt: number }
+  /** Separate male and female plants; females fruit and need a male nearby. */
+  | { kind: "dioecious"; partnerGroup: string; maxDistanceFt: number };
+
+/** The growth simulation's numbers. Typical values; see learn/08-modeling.md. */
+export interface Growth {
+  /** Years after planting a typical nursery plant until it reaches near-mature size. */
+  yearsToMature: number;
+  /** Years after planting until the first meaningful harvest. null = not grown for food. */
+  yearsToFirstYield: number | null;
+  /** Minimum fraction of full sun (0–1) for healthy growth. ~0.2 = shade-tolerant, ~0.7 = full sun. */
+  minLight: number;
+  /** How much light the crown blocks (0–1). Dense maple ~0.9, open locust ~0.5. */
+  canopyDensity: number;
 }
 
 /** USDA-style relative scale. */
@@ -70,6 +90,10 @@ export interface Plant extends UnitBase {
   produces: Product[];
   /** Typical mature height. USDA: "Height, Mature". */
   heightFt: number;
+  /** Typical mature crown width. */
+  spreadFt: number;
+  pollination: Pollination;
+  growth: Growth;
   /** USDA hardiness zones, 7 = 7a, 7.5 = 7b. */
   zones: { min: number; max: number };
   /** USDA: "Shade Tolerance". */
@@ -109,7 +133,8 @@ export function producesFood(p: Plant): boolean {
   return p.produces.some(isFood);
 }
 
-const WOODY: ReadonlySet<Layer> = new Set<Layer>(["canopy", "sub-canopy", "shrub", "vine"]);
+/** Vines are left out: maypop dies back each winter, so "vine" isn't reliably woody. */
+const WOODY: ReadonlySet<Layer> = new Set<Layer>(["canopy", "sub-canopy", "shrub"]);
 
 export function isWoody(p: Plant): boolean {
   return WOODY.has(p.layer);

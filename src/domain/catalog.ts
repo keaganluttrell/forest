@@ -7,7 +7,7 @@ import type { PatternId, SourceId, UnitId } from "./ids.ts";
 import type { Pattern } from "./pattern.ts";
 import type { Relationship } from "./relationship.ts";
 import { deriveRelationships, type Rule } from "./rules.ts";
-import { hasTrait, isPlant, type Unit } from "./unit.ts";
+import { hasTrait, isPlant, producesFood, type Unit } from "./unit.ts";
 
 /** A reference behind recorded relationships. Matches an entry in resources/. */
 export interface Source {
@@ -89,6 +89,9 @@ export function validateCatalog(catalog: Catalog): string[] {
       const fixes = u.nitrogenFixation !== undefined && u.nitrogenFixation !== "none";
       if (u.nitrogenFixation !== undefined && fixes !== hasTrait(u, "nitrogen-fixer")) {
         errors.push(`${u.id}: nitrogenFixation "${u.nitrogenFixation}" disagrees with the nitrogen-fixer trait.`);
+      }
+      if ((u.growth.yearsToFirstYield === null) === producesFood(u)) {
+        errors.push(`${u.id}: growth.yearsToFirstYield must be null exactly when it produces no food.`);
       }
     } else if ("layer" in u) {
       errors.push(`${u.id}: only plants have a layer.`);

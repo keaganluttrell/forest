@@ -51,7 +51,7 @@ export const partnersNeeded: Check = {
   description: "Which members need a second, genetically different plant to fruit?",
   run: ({ members }) =>
     members
-      .filter((u) => hasTrait(u, "needs-partner"))
+      .filter((u) => isPlant(u) && u.pollination.kind !== "self")
       .map((u) => ({
         check: "partners-needed",
         severity: "warn",

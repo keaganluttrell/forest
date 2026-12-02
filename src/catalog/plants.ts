@@ -77,7 +77,7 @@ export const plants: Plant[] = [
     ],
     notes: [
       "Very common in Middle TN fencerows. It is more often an existing tree you design around than one you plant.",
-      "Juglone-tolerant companions include pawpaw, persimmon, elderberry, mulberry, and black raspberry.",
+      "Juglone-tolerant companions include pawpaw, persimmon, elderberry, and black raspberry.",
       "A lone tree sets some nuts; a second tree nearby improves the crop. The sim models it as self-fertile.",
     ],
     producesJuglone: true,

@@ -31,7 +31,6 @@ export const traitTerms: Record<Trait, Term> = {
   "makes-juglone": { meaning: "Roots release juglone, which harms sensitive plants.", source: "local", sourceTerm: "juglone producer" },
   "juglone-sensitive": { meaning: "Stunted or killed by juglone.", source: "local", sourceTerm: "juglone sensitive" },
   "juglone-tolerant": { meaning: "Grows normally near black walnut.", source: "local", sourceTerm: "juglone tolerant" },
-  "needs-partner": { meaning: "Fruits well only with a genetically different plant (or the other sex) nearby.", source: "local", sourceTerm: "cross-pollination required" },
   // Lossy: USDA rates Low/Medium/High; we keep only "Low" as this trait. An importer may want a full field.
   "deer-resistant": { meaning: "Deer rarely browse it.", source: "usda-plants", sourceTerm: "Palatable Browse Animal: Low" },
   spreads: { meaning: "Spreads by roots, runners, or suckers beyond where planted.", source: "edible-forest-gardens", sourceTerm: "running / thicket-forming habit" },
@@ -71,14 +70,35 @@ export const patternTerms: Record<PatternKind, Term> = {
   "riparian-buffer": { meaning: "Trees and shrubs along a stream.", source: "usda-nac", sourceTerm: "riparian forest buffer" },
 };
 
-type PlantField = "layer" | "heightFt" | "zones" | "shadeTolerance" | "nitrogenFixation" | "bloomMonths" | "produces";
+type PlantField =
+  | "layer"
+  | "heightFt"
+  | "spreadFt"
+  | "zones"
+  | "shadeTolerance"
+  | "nitrogenFixation"
+  | "bloomMonths"
+  | "produces"
+  | "pollination"
+  | "growth";
 
 export const plantFieldTerms: Record<PlantField & keyof Plant, Term> = {
   layer: { meaning: "Vertical layer of the forest.", source: "edible-forest-gardens", sourceTerm: "layer" },
   heightFt: { meaning: "Typical mature height in feet.", source: "usda-plants", sourceTerm: "Height, Mature (feet)" },
+  spreadFt: { meaning: "Typical mature crown width in feet. USDA PLANTS has no crown-width field.", source: "local", sourceTerm: "mature spread" },
   zones: { meaning: "USDA hardiness zones it survives. USDA gives the lowest temperature in the plant's historical range, not a zone; a zone would be derived from it. Not imported.", source: "usda-plants", sourceTerm: "Temperature, Minimum (°F)" },
   shadeTolerance: { meaning: "How much shade it tolerates.", source: "usda-plants", sourceTerm: "Shade Tolerance" },
   nitrogenFixation: { meaning: "How much nitrogen it fixes. USDA thresholds: Low under 85, Medium 85–160, High over 160 lb N/acre/yr.", source: "usda-plants", sourceTerm: "Nitrogen Fixation" },
   bloomMonths: { meaning: "Months it flowers. USDA's Bloom Period is a season (when most bloom happens, nationwide); the importer turns it into months with a fixed season→month table, which is lossy.", source: "usda-plants", sourceTerm: "Bloom Period" },
   produces: { meaning: "What it yields and when. USDA's Fruit/Seed Period (the seasons fruit is visibly present) is related, not imported.", source: "usda-plants", sourceTerm: "Fruit/Seed Period Begin/End" },
+  pollination: {
+    meaning: "How it sets fruit: alone (self), only with a genetically different plant of its group nearby (needs-partner), or with separate male and female plants (dioecious).",
+    source: "local",
+    sourceTerm: "cross-pollination required / dioecious",
+  },
+  growth: {
+    meaning: "The growth simulation's numbers: years to mature size and to first harvest, the light it needs, and how much light its crown blocks. Typical values, not measurements. Related, not imported: USDA's Growth Rate, Height at 20 Years, Maximum (feet), and Foliage Porosity Summer.",
+    source: "local",
+    sourceTerm: "growth model parameters",
+  },
 };

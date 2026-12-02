@@ -10,9 +10,12 @@ npm run catalog -- check under-black-walnut
 
 ## 1. Unit: a living thing with properties
 
-A **unit** is one species: a plant, an animal (insects count), or a fungus. Every unit has a common and scientific name, whether it's native to Middle TN, a list of **traits**, **cautions** (toxicity to people, pets, or livestock; invasiveness), and notes. Plants also have a layer, height, hardiness zones, and what they **produce** and in which months.
+A **unit** is one species: a plant, an animal (insects count), or a fungus. Every unit has a common and scientific name, whether it's native to Middle TN, a list of **traits**, **cautions** (toxicity to people, pets, or livestock; invasiveness), and notes. Plants also have a layer, height and spread, hardiness zones, and what they **produce** and in which months. Two more plant fields feed the growth simulation ([08](08-modeling.md)):
 
-**Traits** are a fixed list (`TRAITS` in [`unit.ts`](../src/domain/unit.ts)), such as `nitrogen-fixer`, `insectary`, `juglone-sensitive`, `needs-partner`, and `deer-resistant`. A fixed list means a typo is a compile error, and every trait has a written meaning in [`vocabulary.ts`](../src/domain/vocabulary.ts).
+- **pollination**: how it sets fruit. `self` (one plant is enough), `needs-partner` (a genetically different plant of the same `partnerGroup` within `maxDistanceFt`), or `dioecious` (separate male and female plants; only females fruit).
+- **growth**: `yearsToMature`, `yearsToFirstYield` (`null` for a plant not grown for food), `minLight` (the fraction of full sun it needs, 0–1), and `canopyDensity` (how much light its crown blocks, 0–1). These are typical values for the teaching model, not measurements.
+
+**Traits** are a fixed list (`TRAITS` in [`unit.ts`](../src/domain/unit.ts)), such as `nitrogen-fixer`, `insectary`, `juglone-sensitive`, `deer-resistant`, and `spreads`. Needing a partner isn't a trait: it follows from `pollination`. A fixed list means a typo is a compile error, and every trait has a written meaning in [`vocabulary.ts`](../src/domain/vocabulary.ts).
 
 ## 2. Relationship: one unit acting on another
 
@@ -33,7 +36,7 @@ Many relationships follow from traits, so we don't write them by hand for every 
 |---|---|---|
 | `juglone-harm` | A *makes juglone* and B is *juglone-sensitive* | A harms B |
 | `juglone-tolerated` | A *makes juglone* and B is *juglone-tolerant* | neutral: safe together |
-| `nitrogen-support` | A is a *nitrogen-fixer* and B is a woody food plant | A helps B |
+| `nitrogen-support` | A is a *nitrogen-fixer* and B is a woody food plant (canopy, sub-canopy, or shrub) that isn't a fixer | A helps B |
 
 Add a hundred plants with the right traits and the rules connect all of them. Rules only cover facts that hold **wherever** things are planted. Shade and root competition depend on placement, so they wait for site layout.
 
@@ -44,7 +47,7 @@ A **pattern** is a named set of units meant to work together. Its kinds come fro
 - **Guilds** (*Edible Forest Gardens*): `mutual-support-guild`, `resource-partitioning-guild`
 - **Farm-scale practices** (USDA National Agroforestry Center): `alley-row`, `windbreak`, `silvopasture`, `forest-farming`, `riparian-buffer`
 
-A **check** asks a question of a pattern ([`checks.ts`](../src/domain/checks.ts)). Is there a nitrogen-fixer? An insectary plant? A groundcover? Does any member harm another? Who needs a pollination partner? What outside the pattern threatens it? Each check returns findings marked `ok`, `warn`, or `conflict`.
+A **check** asks a question of a pattern ([`checks.ts`](../src/domain/checks.ts)). Is there a nitrogen-fixer? An insectary plant? A groundcover? Does any member harm another? Who needs a pollination partner (any `pollination` other than `self`)? What outside the pattern threatens it? Each check returns findings marked `ok`, `warn`, or `conflict`.
 
 ## Borrowed vocabulary
 
@@ -97,4 +100,4 @@ That's lossy: "Late Spring" becomes May only. It's also the national picture, no
 
 **A trait:** add it to `TRAITS` in `unit.ts`. The compiler will then require its entry in `vocabulary.ts`.
 
-Then run `npm run verify`. Loading the catalog checks for duplicate ids, references to units or sources that don't exist, and contradictions such as a plant that's both juglone-sensitive and juglone-tolerant.
+Then run `npm run verify`. Loading the catalog checks for duplicate ids, references to units or sources that don't exist, and contradictions such as a plant that's both juglone-sensitive and juglone-tolerant, or a `yearsToFirstYield` that doesn't match what it produces (it must be `null` exactly when the plant produces no food; mulch doesn't count).

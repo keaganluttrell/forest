@@ -1,8 +1,11 @@
 /** Small hand-made units for domain tests, independent of the real catalog data. */
 import { unitId } from "../../src/domain/ids.ts";
-import type { Animal, Plant, Trait } from "../../src/domain/unit.ts";
+import { isFood, type Animal, type Plant, type Trait } from "../../src/domain/unit.ts";
 
 export function plant(id: string, traits: Trait[], extra: Partial<Plant> = {}): Plant {
+  const produces = extra.produces ?? [{ what: "fruit", months: [8] }];
+  // Keeps validateCatalog's rule: yearsToFirstYield is null exactly when nothing is food.
+  const yearsToFirstYield = produces.some(isFood) ? 3 : null;
   return {
     kind: "plant",
     id: unitId(id),
@@ -14,8 +17,11 @@ export function plant(id: string, traits: Trait[], extra: Partial<Plant> = {}): 
     notes: [],
     externalIds: {},
     layer: "sub-canopy",
-    produces: [{ what: "fruit", months: [8] }],
+    produces,
     heightFt: 15,
+    spreadFt: 15,
+    pollination: { kind: "self" },
+    growth: { yearsToMature: 8, yearsToFirstYield, minLight: 0.6, canopyDensity: 0.6 },
     zones: { min: 5, max: 8 },
     ...extra,
   };

@@ -16,8 +16,8 @@ import type { PatternContext } from "../../src/domain/pattern.ts";
 import { defaultRules } from "../../src/domain/rules.ts";
 import { animal, plant } from "./fixtures.ts";
 
-const walnut = plant("walnut", ["makes-juglone", "needs-partner"], { layer: "canopy" });
-const apple = plant("apple", ["juglone-sensitive", "needs-partner"]);
+const walnut = plant("walnut", ["makes-juglone"], { layer: "canopy", pollination: { kind: "dioecious", partnerGroup: "walnut", maxDistanceFt: 100 } });
+const apple = plant("apple", ["juglone-sensitive"], { pollination: { kind: "needs-partner", partnerGroup: "malus", maxDistanceFt: 100 } });
 const indigo = plant("indigo", ["nitrogen-fixer"], { layer: "shrub" });
 const yarrow = plant("yarrow", ["insectary", "groundcover"], { layer: "groundcover", produces: [] });
 const deer = animal("deer", { group: "mammal" });

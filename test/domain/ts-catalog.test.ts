@@ -58,3 +58,21 @@ test("every plant records its juglone status, or says it is unknown", () => {
     assert.ok(hasTrait || saysUnknown, `${u.id}: add a juglone trait or a "Juglone tolerance unknown" note`);
   }
 });
+
+test("every plant has a spread and growth numbers in range", () => {
+  for (const u of catalog.units.filter(isPlant)) {
+    assert.ok(u.spreadFt > 0, `${u.id}: spreadFt`);
+    assert.ok(u.growth.minLight >= 0 && u.growth.minLight <= 1, `${u.id}: minLight`);
+    assert.ok(u.growth.canopyDensity >= 0 && u.growth.canopyDensity <= 1, `${u.id}: canopyDensity`);
+  }
+});
+
+test("plum and muscadine record their toxicity to pets", () => {
+  const caution = (id: string): string => {
+    const u = catalog.units.find((x) => x.id === id);
+    assert.ok(u, id);
+    return u.cautions.join(" ");
+  };
+  assert.match(caution("american-plum"), /cyanogenic glycosides.*ASPCA/);
+  assert.match(caution("muscadine"), /kidney failure in dogs/);
+});

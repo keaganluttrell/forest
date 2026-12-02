@@ -50,6 +50,21 @@ test("catches contradictory properties", () => {
   assert.match(errors, /disagrees with the nitrogen-fixer trait/);
 });
 
+test("growth.yearsToFirstYield is null exactly when the plant produces no food", () => {
+  const growth = { yearsToMature: 4, minLight: 0.5, canopyDensity: 0.5 };
+  const c = base();
+  c.units.push(plant("mulch-only", [], { produces: [{ what: "mulch", months: [6] }], growth: { ...growth, yearsToFirstYield: null } }));
+  c.units.push(plant("bare", [], { produces: [], growth: { ...growth, yearsToFirstYield: null } }));
+  assert.deepEqual(validateCatalog(c), [], "null with no food is fine");
+
+  c.units.push(plant("fruit-never", [], { growth: { ...growth, yearsToFirstYield: null } }));
+  c.units.push(plant("mulch-harvest", [], { produces: [{ what: "mulch", months: [6] }], growth: { ...growth, yearsToFirstYield: 2 } }));
+  const errors = validateCatalog(c);
+  assert.equal(errors.length, 2);
+  assert.match(errors[0] ?? "", /^fruit-never: growth\.yearsToFirstYield must be null exactly when it produces no food/);
+  assert.match(errors[1] ?? "", /^mulch-harvest: growth\.yearsToFirstYield/);
+});
+
 test("a recorded edge replaces the same rule-derived edge", () => {
   const c = base();
   c.relationships.push({ from: unitId("walnut"), to: unitId("apple"), kind: "juglone", effect: "harms", why: "Recorded.", evidence: { level: "extension", source: sourceId("ext") } });
