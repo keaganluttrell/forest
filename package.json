@@ -11,7 +11,8 @@
     "check": "npm run typecheck && npm test",
     "verify:sites": "tsx scripts/verify-sites.ts",
     "verify": "npm run check && npm run verify:sites",
-    "catalog": "tsx src/adapters/cli/catalog.ts"
+    "catalog": "tsx src/adapters/cli/catalog.ts",
+    "usda:fetch": "tsx src/adapters/usda-plants/fetch.ts"
   },
   "engines": {
     "node": ">=22"

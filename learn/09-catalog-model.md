@@ -55,14 +55,43 @@ We don't invent terms that already exist. Layers, functions, and guild types com
 ```
 src/domain/     the model: types and pure functions, no file reads, no printing
 src/ports/      what the model needs from outside: a CatalogSource that load()s a catalog
-src/adapters/   the outside: ts-catalog (data as TypeScript), cli (npm run catalog)
+src/adapters/   the outside: ts-catalog (data as TypeScript), usda-plants (USDA data), cli (npm run catalog)
 ```
 
-`domain` imports nothing from the other two, and a test enforces it. To get data from somewhere new, like a USDA PLANTS download, write a new adapter. The model doesn't change.
+`domain` imports nothing from the other two, and a test enforces it. To get data from somewhere new, write a new adapter, as `usda-plants` does. The model doesn't change.
+
+## Imported data: USDA PLANTS
+
+The `usda-plants` adapter fills four plant fields from the [USDA PLANTS Database](https://plants.usda.gov): `externalIds.usdaSymbol`, `shadeTolerance`, `nitrogenFixation`, and `bloomMonths`. Nothing else is imported. The CLI shows them on one line: `npm run catalog -- show pawpaw` prints `USDA PLANTS ASTR: shade tolerant, N-fixation none, bloom Apr`.
+
+**Where it comes from.** A raw snapshot, [`data/usda-plants/snapshot.json`](../data/usda-plants/snapshot.json), is committed so everything works offline. It holds USDA's own rows: the checklist rows for each plant's name, part of its profile, and its Characteristics rows. The values are computed from it every time the catalog loads, never typed into `units.ts`. If a hand value in `units.ts` disagrees with USDA, loading fails.
+
+**Matching a name to a symbol.** The adapter finds the rows in USDA's Complete PLANTS Checklist whose first two words are our scientific name, skipping varieties and subspecies (`var.`, `ssp.`, `subsp.`, `f.`). Those rows must point to exactly one accepted symbol, or loading fails. The match can be the accepted name, a synonym, or a misapplied name. Apple is the misapplied case: USDA files *Malus domestica* under *Malus pumila* (MAPU), and has no Characteristics for it, so apple gets a symbol and nothing else.
+
+**Bloom: seasons, not months.** USDA's Bloom Period is a season: when most of the plant's bloom happens, nationwide. It becomes months by meteorological season (spring = Mar–May):
+
+| USDA | Months |
+|---|---|
+| Late Winter | Feb |
+| Winter | Dec, Jan, Feb |
+| Early / Mid / Late Spring | Mar / Apr / May |
+| Spring | Mar–May |
+| Early / Mid / Late Summer | Jun / Jul / Aug |
+| Summer | Jun–Aug |
+| Fall | Sep–Nov |
+| Indeterminate | left unset |
+
+That's lossy: "Late Spring" becomes May only. It's also the national picture, not Middle TN's.
+
+**National approximations.** USDA says to treat its Characteristics as approximate values for the whole country. Nitrogen fixation uses its thresholds: Low under 85, Medium 85–160, High over 160 lb N/acre/yr.
+
+**The shade-label quirk.** USDA documents Shade Tolerance as Intolerant / Intermediate / Tolerant, but the data service returns Low / Medium / High, **inverted**: High means intolerant, Low means tolerant. The adapter maps both sets, and a test checks that black walnut comes out intolerant and pawpaw tolerant.
+
+**Refreshing.** `npm run usda:fetch` downloads the checklist (cached in `data/usda-plants/cache/`, not committed), fetches each plant from USDA's data service, and rewrites the snapshot. It needs network access. The service is undocumented, so the fetch stops on any unexpected response instead of writing a bad snapshot. Review the diff before committing it.
 
 ## Adding to the catalog
 
-**A unit:** add an entry to [`src/adapters/ts-catalog/units.ts`](../src/adapters/ts-catalog/units.ts). Give the right traits and the rules connect it automatically. Leave `externalIds` empty; importers fill them.
+**A unit:** add an entry to [`src/adapters/ts-catalog/units.ts`](../src/adapters/ts-catalog/units.ts). Give the right traits and the rules connect it automatically. Leave `externalIds` empty, and leave the USDA fields (`shadeTolerance`, `nitrogenFixation`, `bloomMonths`) unset: the USDA adapter fills them. Then run `npm run usda:fetch` to add the plant to the snapshot. Until then the plant loads without USDA data.
 
 **A relationship:** add it to [`relationships.ts`](../src/adapters/ts-catalog/relationships.ts) with a source. If the source isn't listed yet, add it to `sources` (and to `resources/`).
 

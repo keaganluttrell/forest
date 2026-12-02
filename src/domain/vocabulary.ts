@@ -2,9 +2,13 @@
  * Where our terms come from. Every trait, relationship kind, and pattern kind
  * must have an entry. `Record<...>` makes a missing one a compile error.
  *
- * Outside names (USDA field names, GloBI interaction names) are taken from
- * those projects' documentation. Confirm them against the real data before
- * writing an importer.
+ * USDA PLANTS field names and values were confirmed against USDA PLANTS on
+ * 2026-12-01: the PLANTS Help Document (Conservation Plant Characteristics),
+ * https://plants.usda.gov/DocumentLibrary/Pdf/PLANTS_Help_Document.pdf, and the
+ * site's data service, https://plantsservices.sc.egov.usda.gov/api/
+ * (PlantProfile, PlantCharacteristics). GloBI interaction names come from
+ * GloBI's documentation; confirm them against the real data before writing
+ * that importer.
  */
 import type { RelationshipKind } from "./relationship.ts";
 import type { PatternKind } from "./pattern.ts";
@@ -72,9 +76,9 @@ type PlantField = "layer" | "heightFt" | "zones" | "shadeTolerance" | "nitrogenF
 export const plantFieldTerms: Record<PlantField & keyof Plant, Term> = {
   layer: { meaning: "Vertical layer of the forest.", source: "edible-forest-gardens", sourceTerm: "layer" },
   heightFt: { meaning: "Typical mature height in feet.", source: "usda-plants", sourceTerm: "Height, Mature (feet)" },
-  zones: { meaning: "USDA hardiness zones it survives.", source: "usda-plants", sourceTerm: "Temperature, Minimum (°F)" },
+  zones: { meaning: "USDA hardiness zones it survives. USDA gives the lowest temperature in the plant's historical range, not a zone; a zone would be derived from it. Not imported.", source: "usda-plants", sourceTerm: "Temperature, Minimum (°F)" },
   shadeTolerance: { meaning: "How much shade it tolerates.", source: "usda-plants", sourceTerm: "Shade Tolerance" },
-  nitrogenFixation: { meaning: "How much nitrogen it fixes.", source: "usda-plants", sourceTerm: "Nitrogen Fixation" },
-  bloomMonths: { meaning: "Months it flowers.", source: "usda-plants", sourceTerm: "Bloom Period" },
-  produces: { meaning: "What it yields and when.", source: "usda-plants", sourceTerm: "Fruit/Seed Period Begin/End" },
+  nitrogenFixation: { meaning: "How much nitrogen it fixes. USDA thresholds: Low under 85, Medium 85–160, High over 160 lb N/acre/yr.", source: "usda-plants", sourceTerm: "Nitrogen Fixation" },
+  bloomMonths: { meaning: "Months it flowers. USDA's Bloom Period is a season (when most bloom happens, nationwide); the importer turns it into months with a fixed season→month table, which is lossy.", source: "usda-plants", sourceTerm: "Bloom Period" },
+  produces: { meaning: "What it yields and when. USDA's Fruit/Seed Period (the seasons fruit is visibly present) is related, not imported.", source: "usda-plants", sourceTerm: "Fruit/Seed Period Begin/End" },
 };

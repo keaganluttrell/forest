@@ -73,6 +73,7 @@ export const units: Unit[] = [
     cautions: ["Seeds contain cyanogenic compounds. Harmless in normal eating; don't eat them by the handful."],
     notes: [
       "Eastern red cedar is everywhere in Middle TN and hosts cedar-apple rust. Choose rust-resistant cultivars such as 'Liberty' or 'Enterprise', and check each cultivar's rust rating (scab-immune 'GoldRush' is still susceptible to rust).",
+      "USDA PLANTS lists 'Malus domestica' as a misapplied name (auct. non Borkh.) under Malus pumila Mill., so the importer gives apple that species' USDA symbol. We keep the name Malus domestica, which POWO and horticulture use. USDA has no Characteristics for it, so apple's USDA entry is symbol-only: shade tolerance, nitrogen fixation, and bloom months are left unset rather than entered by hand.",
     ],
     externalIds: {},
   },

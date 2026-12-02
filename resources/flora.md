@@ -47,9 +47,11 @@ The standard list of **invasive plants in Tennessee**. It has a *natural areas* 
 ### USDA PLANTS Database
 **Type:** database · **Fit:** medium (national)
 
-Standard names, synonyms, native status by state, and distribution maps.
+Standard names, synonyms, native status by state, distribution maps, and Conservation Plant Characteristics (national approximations).
 
-**Use it for:** checking `scientificName` in the catalog.
+**Use it for:** checking `scientificName` in the catalog. The `usda-plants` adapter imports each plant's USDA symbol, shade tolerance, nitrogen fixation, and bloom period from it (see [the catalog model](../learn/09-catalog-model.md#imported-data-usda-plants)).
+
+**License:** not copyrighted, free for any use (PLANTS Help); CC0 1.0 per data.gov. Images are licensed separately and are not imported. **Cite:** Natural Resources Conservation Service. PLANTS Database. https://plants.usda.gov. Accessed 2026-12-01.
 
 [plants.usda.gov](https://plants.usda.gov/)
 

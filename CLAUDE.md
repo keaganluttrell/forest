@@ -6,6 +6,7 @@ Food forest learning, simulation, and planning repo for **Middle Tennessee (USDA
 - Coordinates: feet, x = east, y = south (north is smaller y). Shadows fall north.
 - The simulation is a teaching model. Document any new mechanic and its limits in `learn/08-modeling.md`.
 - `npm run sim` runs the example site; `npm run catalog -- check <pattern>` checks a pattern; `npm run verify` is the full gate (typecheck, tests, every site).
+- `npm run usda:fetch` refreshes `data/usda-plants/snapshot.json` from USDA PLANTS. It needs network access (the cloud container can't run it).
 
 ## Architecture: ports and adapters
 

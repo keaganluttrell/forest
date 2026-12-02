@@ -6,13 +6,14 @@
  *   npm run catalog -- check <pattern-id>       a pattern's report
  */
 import { tsCatalogSource } from "../ts-catalog/index.ts";
+import { usdaPlantsSource } from "../usda-plants/index.ts";
 import { allRelationships, findPattern, findUnit, type Catalog } from "../../domain/catalog.ts";
 import { checkPattern, defaultChecks } from "../../domain/checks.ts";
 import { patternId, unitId, type UnitId } from "../../domain/ids.ts";
 import type { Severity } from "../../domain/pattern.ts";
 import { relationshipsOf, type Relationship } from "../../domain/relationship.ts";
 import { defaultRules } from "../../domain/rules.ts";
-import { isPlant, type Month, type Unit } from "../../domain/unit.ts";
+import { isPlant, type Month, type Plant, type Unit } from "../../domain/unit.ts";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MARK: Record<Severity, string> = { ok: "✓", warn: "!", conflict: "✕" };
@@ -29,12 +30,26 @@ function months(ms: Month[]): string {
   return ms.map((m) => MONTHS[m - 1]).join(", ");
 }
 
+/** The fields the USDA PLANTS adapter fills, labeled as coming from USDA. */
+function usdaLine(p: Plant): string | undefined {
+  const symbol = p.externalIds.usdaSymbol;
+  if (!symbol) return undefined;
+  const parts = [
+    p.shadeTolerance && `shade ${p.shadeTolerance}`,
+    p.nitrogenFixation && `N-fixation ${p.nitrogenFixation}`,
+    p.bloomMonths && `bloom ${months(p.bloomMonths)}`,
+  ].filter((x) => typeof x === "string");
+  return `  USDA PLANTS ${symbol}: ${parts.join(", ") || "no Characteristics"}`;
+}
+
 function describe(u: Unit): string[] {
   const detail = u.kind === "plant" ? `, ${u.layer}, ~${u.heightFt} ft, zones ${u.zones.min}–${u.zones.max}` : u.kind === "animal" ? `, ${u.group}` : "";
   const lines = [`${u.commonName} (${u.scientificName})`, `  ${u.kind}${detail}, ${u.native ? "native" : "non-native"}`];
   if (u.traits.length) lines.push(`  traits: ${u.traits.join(", ")}`);
   if (isPlant(u)) {
     lines.push(u.produces.length ? `  produces: ${u.produces.map((p) => `${p.what} (${months(p.months)})`).join("; ")}` : "  produces: nothing to harvest");
+    const usda = usdaLine(u);
+    if (usda) lines.push(usda);
   }
   for (const c of u.cautions) lines.push(`  ⚠ ${c}`);
   for (const n of u.notes) lines.push(`  · ${n}`);
@@ -84,7 +99,7 @@ function check(catalog: Catalog, id: string): void {
 
 function main(): void {
   const [command, arg] = process.argv.slice(2);
-  const catalog = tsCatalogSource.load();
+  const catalog = usdaPlantsSource(tsCatalogSource).load();
   if (command === "list" || command === undefined) list(catalog);
   else if (command === "show" && arg) show(catalog, arg);
   else if (command === "check" && arg) check(catalog, arg);
