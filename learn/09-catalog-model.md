@@ -83,7 +83,9 @@ The `usda-plants` adapter fills four plant fields from the [USDA PLANTS Database
 - **Genus names and cultivar groups** such as thornless blackberry's "Rubus (Arkansas thornless cultivars)" are not matched: USDA matches species.
 - **Homonyms.** When the same name points to several symbols, the one accepted row wins. *Monarda fistulosa* L. (MOFI) beats *Monarda fistulosa* Sims, nom. inq., a synonym under another symbol. Two accepted rows are still ambiguous.
 
-The fetch skips a plant that doesn't match (see Refreshing), so it has no snapshot entry and loads without USDA data.
+The fetch skips a plant that doesn't match (see Refreshing), so it has no snapshot entry and loads without USDA data. Today that's only thornless blackberry. Elderberry matches through a synonym: USDA files *Sambucus canadensis* under *Sambucus nigra* ssp. *canadensis* (SANIC4).
+
+**Symbol-only plants.** USDA has no Characteristics for some species, so those plants get a USDA symbol and nothing else: shade tolerance, nitrogen fixation, and bloom months stay unset rather than being entered by hand. Today they are apple (MAPU), comfrey (SYUP), wild strawberry (FRVI), and maypop (PAIN6).
 
 **Bloom: seasons, not months.** USDA's Bloom Period is a season: when most of the plant's bloom happens, nationwide. It becomes months by meteorological season (spring = Mar–May):
 
@@ -104,7 +106,7 @@ That's lossy: "Late Spring" becomes May only. It's also the national picture, no
 
 **The shade-label quirk.** USDA documents Shade Tolerance as Intolerant / Intermediate / Tolerant, but the data service returns Low / Medium / High, **inverted**: High means intolerant, Low means tolerant. The adapter maps both sets, and a test checks that black walnut comes out intolerant and pawpaw tolerant.
 
-**Refreshing.** `npm run usda:fetch` downloads the checklist (cached in `data/usda-plants/cache/`, not committed), fetches each plant from USDA's data service, and rewrites the snapshot. It needs network access. A plant whose name has no single match is skipped, and the fetch ends with a "Skipped N plants" report that gives each reason. The service is undocumented, so the fetch stops on any unexpected response instead of writing a bad snapshot. Review the diff before committing it.
+**Refreshing.** `npm run usda:fetch` downloads the checklist (cached in `data/usda-plants/cache/`, not committed), fetches each plant from USDA's data service, and rewrites the snapshot. It needs network access. A plant whose name has no single match is skipped, and the fetch ends with a "Skipped N plants" report that gives each reason. The 2026-12-02 fetch skipped one plant, thornless blackberry (genus-level name). The service is undocumented, so the fetch stops on any unexpected response instead of writing a bad snapshot. Review the diff before committing it.
 
 ## Adding to the catalog
 

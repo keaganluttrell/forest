@@ -118,6 +118,11 @@ So the fetch adds 13 symbols, 9 with Characteristics. Comfrey, wild strawberry, 
     - Check ASPCA's lists for *Amorpha* (not *Baptisia*), and check a university extension.
     - Add a caution citing what supports it, at minimum USDA PLANTS Toxicity "Slight" (from the snapshot).
     - If ASPCA doesn't list it, say "not on the ASPCA list (checked <date>)". Don't invent symptoms.
+12b. **Stop 3 review flags** (added 2026-12-02 after the stop 3 review). Each one needs a regional source (a university extension, Missouri Botanical Garden, NC State, ASPCA); where no source supports a flag, say so and change nothing:
+   - Middle TN bloom notes (decision 4) for chestnut, red mulberry, elderberry, spicebush and serviceberry. Check white clover and Jerusalem artichoke too.
+   - A red mulberry caution for the unripe fruit and the sap.
+   - A spicebush note: USDA shade "Medium" vs our deep-shade minLight 0.2.
+   - Confirm the elderberry and muscadine cautions against a toxicity source, since USDA says "None".
 13. **Yarrow deer trait:** apply decision 3, and record the sources in the yarrow notes.
 14. **Heights.** Make a table for every plant: ours, USDA, and one regional range (Missouri Botanical Garden Plant Finder or NC State Plant Toolbox). Apply decision 6. Expected: every value we have sits inside the regional range, so none change. Where USDA differs a lot (muscadine, mulberry, serviceberry), add a one-line note.
 15. **If any `heightFt` changes for a plant on the example site:** STOP 4. Use plan 005's B2 precedent: a scratchpad diff of the old vs the new golden output, user approval, then regenerate once. Update the header in `golden.test.ts` and the golden section in `learn/08`. If nothing changes, the golden must be byte-identical.
@@ -130,7 +135,7 @@ So the fetch adds 13 symbols, 9 with Characteristics. Comfrey, wild strawberry, 
 ## Done when
 - [ ] `npm run verify` passes after each part, offline (`git grep -n "fetch(" src/adapters/usda-plants` shows only `fetch.ts`).
 - [ ] Tests added for: the hybrid × (spaced, joined, and `x`), hybrid formula, cultivar group and genus, cultivar epithet, infraspecific and `L. f.`, homonym accepted-wins, two accepted rows still ambiguous, `resolvePlants` skip-on-ambiguity, and the real-snapshot checks in step 9.
-- [ ] `git grep -n usdaSymbol src/adapters/ts-catalog` is still empty.
+- [ ] `git grep -n usdaSymbol src/adapters/ts-catalog` finds only the existing comment at `units.ts:8` (no data sets it).
 - [ ] `npm run catalog -- show wild-bergamot` prints `USDA PLANTS MOFI`.
 - [ ] 006a: `git diff -- data test/golden.test.ts.snapshot` is empty.
 - [ ] Golden is unchanged, or regenerated once after STOP 4 approval.
@@ -178,9 +183,12 @@ Approved 2026-12-02 (user replied "go") with the planner's six picks:
 
 This approval does **not** cover the import (STOP 2). `npm run usda:fetch` waits for the user's separate approval.
 
+STOP 2 (import) approved 2026-12-02: the user replied "go". `npm run usda:fetch` ran the same day: the snapshot says `retrieved: 2026-12-02`, reused the cached checklist (Last-Modified 29 May 2025), and holds 19 plants.
+
 Learned while building 006a:
 - One existing test changed. "zero or several symbols is an error" used an accepted row plus an `auct.` row with another symbol. Under decision 1 the accepted row wins, so that case now matches. The test's "several" case now uses two accepted rows. Every other existing test is unchanged.
 - A hybrid formula is any standalone `×` (or `x`) token after the epithet, so infraspecific formulas such as `Sorghum bicolor var. bicolor × bicolor var. sudanense` (SOBI5), and the Phragmites and Platanthera rows, never match a variety. A joined `×epithet` later in the name, as in `Quercus ashei Sterrett, nom. illeg., non Quercus ×ashei Trel.`, doesn't count, so that row is still the species. The parser returns a fourth rank, `hybrid formula`. (Changed after verify: the first build only counted a `×` right after the epithet.)
 - `de`, `von`, and `van` right after a genus are author particles, not epithets (`Dacrycarpus (Endl.) de Laub.`, `Eragrostis von Wolf`).
 - `f.` followed by `ex` or `non` is an author (`Hook. f. ex Hemsl.`, 32 rows in the checklist), not a forma.
 - The `learn/09` text for matching and the skip report moved into 006a, since the behavior changed there. The symbol-only list and `resources/flora.md` stay in 006b.
+- Stop 3 review: on 2026-12-02 the user reviewed the mapped values and replied "go" to commit 006b as fetched. The flags from the review became step 12b in 006c. package-lock.json (engines.node >=22, matching package.json) goes in the 006b commit.

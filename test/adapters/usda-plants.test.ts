@@ -376,6 +376,48 @@ test("apple is matched through the misapplied name: symbol only, no USDA propert
   assert.equal(apple.bloomMonths, undefined);
 });
 
+test("every plant but thornless blackberry has a USDA symbol", () => {
+  const plants = real.units.filter(isPlant);
+  assert.equal(plants.length, 20);
+  const without = plants.filter((p) => p.externalIds.usdaSymbol === undefined).map((p) => p.id);
+  assert.deepEqual(without, ["thornless-blackberry"]);
+  assert.equal(snap.plants.length, 19);
+  assert.ok(!snap.plants.some((e) => e.unit === "thornless-blackberry"));
+});
+
+test("wild bergamot and comfrey match accepted names; elderberry matches through a synonym", () => {
+  const cases: [string, string, string][] = [
+    ["wild-bergamot", "MOFI", "accepted"],
+    ["comfrey", "SYUP", "accepted"],
+    ["elderberry", "SANIC4", "synonym"],
+  ];
+  for (const [id, symbol, status] of cases) {
+    const p = realPlant(id);
+    const e = snap.plants.find((x) => x.unit === id);
+    assert.ok(e, id);
+    assert.deepEqual(matchSymbol(e.checklistRows, p.scientificName), { ok: true, symbol, status }, id);
+    assert.equal(p.externalIds.usdaSymbol, symbol, id);
+  }
+});
+
+test("comfrey, wild strawberry, and maypop are symbol-only: no USDA properties", () => {
+  for (const id of ["comfrey", "wild-strawberry", "maypop"]) {
+    const p = realPlant(id);
+    const e = snap.plants.find((x) => x.unit === id);
+    assert.ok(e, id);
+    assert.equal(e.profile.HasCharacteristics, false, id);
+    assert.ok(p.externalIds.usdaSymbol, id);
+    assert.equal(p.shadeTolerance, undefined, id);
+    assert.equal(p.nitrogenFixation, undefined, id);
+    assert.equal(p.bloomMonths, undefined, id);
+  }
+});
+
+test("white clover fixes a high amount of nitrogen and still passes validation", () => {
+  assert.equal(realPlant("white-clover").nitrogenFixation, "high");
+  assert.deepEqual(validateCatalog(real), []);
+});
+
 test("animals are not in USDA PLANTS and keep empty external ids", () => {
   const animals = real.units.filter((u) => u.kind === "animal");
   assert.equal(animals.length, 3);
