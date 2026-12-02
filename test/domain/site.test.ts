@@ -63,7 +63,6 @@ test("pollination partners: distance and sex both matter", () => {
   const { placements } = placePlantings(site([{ plantId: "pawpaw", x: 0, y: 0 }, { plantId: "pawpaw", x: 10, y: 0 }, { plantId: "pawpaw", x: 90, y: 90 }]), catalog);
   assert.equal(hasPollinationPartner(placements, 0), true);
   assert.equal(hasPollinationPartner(placements, 2), false);
-  assert.equal(hasPollinationPartner(placements, 0, (j) => j !== 1), false, "counts limits the partners");
 
   const twoFemales = placePlantings(site([{ plantId: "spicebush", x: 0, y: 0, sex: "female" }, { plantId: "spicebush", x: 5, y: 0, sex: "female" }]), catalog);
   assert.equal(hasPollinationPartner(twoFemales.placements, 0), false);
@@ -110,7 +109,7 @@ test("woody plants on the same layer that overlap at maturity get a crowding war
   ]);
 });
 
-test("two vines on one trellis are not crowding: vines aren't woody", () => {
+test("two vines on one trellis are not crowding: vines are excluded", () => {
   const f = findings(site([{ plantId: "grape", x: 1, y: 10 }, { plantId: "grape", x: 1, y: 12 }]));
   assert.ok(!f.some((x) => x.check === "site-crowding"), JSON.stringify(f));
 });

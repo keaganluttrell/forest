@@ -7,26 +7,24 @@
  *      shorter plant's crown covered by the taller plant's shadow, times the
  *      taller plant's canopy density.
  *   3. Plants with less light than they need grow more slowly. Nitrogen-fixers
- *      give nearby plants a small boost.
+ *      give nearby woody food plants a small boost (the nitrogen-support rule).
  *   4. Plants that stay deeply shaded for years die.
- *   5. Yield ramps up from first harvest to maturity and drops with shade and
- *      with missing pollination partners.
+ *   5. First harvest: a living, non-male food plant is first harvested once its
+ *      progress reaches yearsToFirstYield. This is timing only, not an amount.
  *
  * This model is for building intuition about spacing, light, and time. It is
  * not for predicting harvests. See learn/08-modeling.md.
  */
 import { coveredFraction, distance, type Circle } from "../domain/geometry.ts";
-import { hasPollinationPartner, type Placement, type Site } from "../domain/site.ts";
-import { hasTrait, type Plant } from "../domain/unit.ts";
+import { nitrogenSupport } from "../domain/rules.ts";
+import type { Placement, Site } from "../domain/site.ts";
 
 /** Size of a freshly planted nursery plant, as a fraction of its mature size. */
 const START_FRACTION = 0.15;
-/** Growth multiplier for plants near a nitrogen-fixer. */
+/** Growth multiplier for a plant the nitrogen-support rule links to a nearby fixer. */
 const NITROGEN_BONUS = 1.1;
 /** Extra reach (ft) of a nitrogen-fixer's benefit beyond its crown edge. */
 const NITROGEN_REACH_FT = 5;
-/** Yield multiplier when a plant that needs a partner has none on site. */
-const NO_PARTNER_YIELD = 0.3;
 /** Consecutive years of deep shade a plant survives before it dies. */
 const DEEP_SHADE_YEARS_TO_DIE = 5;
 
@@ -47,12 +45,10 @@ export interface PlantState {
   light: number;
   /** This year's growth multiplier (1 = normal). */
   growth: number;
-  /** 0–1 relative yield: 1 is a mature, sunlit, pollinated plant. 0 means no harvest. */
-  yieldIndex: number;
-  hasPartner: boolean;
   /** Male plant of a dioecious species: pollinates, never fruits. */
   isMale: boolean;
-  hasYielded: boolean;
+  /** Year of the first "First harvest" event. null = none yet, a male plant, or not grown for food. */
+  firstHarvestYear: number | null;
   deepShadeYears: number;
 }
 
@@ -109,10 +105,8 @@ function initialState({ index, planting, plant }: Placement): PlantState {
     spreadFt: 0,
     light: 1,
     growth: 0,
-    yieldIndex: 0,
-    hasPartner: false,
     isMale: planting.sex === "male" && plant.pollination.kind === "dioecious",
-    hasYielded: false,
+    firstHarvestYear: null,
     deepShadeYears: 0,
   };
 }
@@ -146,11 +140,6 @@ export function simulate(site: Site, placements: readonly Placement[], options: 
       s.spreadFt = p.spreadFt * f;
     });
 
-    // Partners are re-checked every year against plants that are present.
-    states.forEach((s, k) => {
-      s.hasPartner = hasPollinationPartner(placements, k, (j) => states[j]!.present);
-    });
-
     /** Present plants, each with its plant. */
     const present = states.flatMap((s, k) => (s.present ? [{ s, plant: placements[k]!.plant }] : []));
 
@@ -166,15 +155,15 @@ export function simulate(site: Site, placements: readonly Placement[], options: 
       s.light = light;
     }
 
-    // 3–5. Growth, survival, yield.
+    // 3–5. Growth, survival, first harvest.
     for (const { s, plant } of present) {
       const { minLight } = plant.growth;
       let growth = s.light >= minLight ? 1 : s.light / minLight;
 
-      // Any plant near a nitrogen-fixer gets the bonus (plan 005 moves this to the nitrogen-support rule).
+      // The bonus follows the catalog's nitrogen-support rule: a fixer helps nearby woody food plants.
       const nearFixer = present.some(({ s: other, plant: otherPlant }) => {
         if (other === s) return false;
-        if (!hasTrait(otherPlant, "nitrogen-fixer")) return false;
+        if (nitrogenSupport.apply(otherPlant, plant) === null) return false;
         return distance(s.x, s.y, other.x, other.y) <= other.spreadFt / 2 + NITROGEN_REACH_FT;
       });
       if (nearFixer) growth *= NITROGEN_BONUS;
@@ -193,9 +182,9 @@ export function simulate(site: Site, placements: readonly Placement[], options: 
         events.push(`${s.label} died after ${DEEP_SHADE_YEARS_TO_DIE} years of deep shade.`);
       }
 
-      s.yieldIndex = yieldIndex(plant.growth, s);
-      if (s.yieldIndex > 0 && !s.hasYielded) {
-        s.hasYielded = true;
+      const { yearsToFirstYield } = plant.growth;
+      if (s.firstHarvestYear === null && s.alive && !s.isMale && yearsToFirstYield !== null && s.progress >= yearsToFirstYield) {
+        s.firstHarvestYear = year;
         events.push(`First harvest from ${s.label}.`);
       }
 
@@ -206,16 +195,6 @@ export function simulate(site: Site, placements: readonly Placement[], options: 
   }
 
   return snapshots;
-}
-
-function yieldIndex(growth: Plant["growth"], s: PlantState): number {
-  if (!s.alive || s.isMale || growth.yearsToFirstYield === null) return 0;
-  if (s.progress < growth.yearsToFirstYield) return 0;
-  const span = Math.max(1, growth.yearsToMature - growth.yearsToFirstYield);
-  const maturity = Math.min(1, 0.1 + (0.9 * (s.progress - growth.yearsToFirstYield)) / span);
-  const lightFactor = Math.min(1, s.light / growth.minLight);
-  const pollination = s.hasPartner ? 1 : NO_PARTNER_YIELD;
-  return maturity * lightFactor * pollination;
 }
 
 function pct(x: number): string {

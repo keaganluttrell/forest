@@ -79,11 +79,10 @@ export function partnerGroup(plant: Plant): string | null {
 /**
  * True if another placement in the same pollination group is within range.
  * For dioecious plants, two plantings of the same known sex don't count as partners.
- * `counts`, if given, limits partners to the placements it accepts (the sim
- * passes "present this year"). Without it, every placement in the plan counts.
- * `index` and `j` are positions in `placements`.
+ * Every placement in the plan counts, whatever its plantedYear.
+ * `index` is a position in `placements`.
  */
-export function hasPollinationPartner(placements: readonly Placement[], index: number, counts?: (j: number) => boolean): boolean {
+export function hasPollinationPartner(placements: readonly Placement[], index: number): boolean {
   const me = placements[index];
   if (!me) return false;
   const pollination = me.plant.pollination;
@@ -91,7 +90,6 @@ export function hasPollinationPartner(placements: readonly Placement[], index: n
   const { kind, partnerGroup: group, maxDistanceFt } = pollination;
   return placements.some((other, j) => {
     if (j === index) return false;
-    if (counts && !counts(j)) return false;
     if (partnerGroup(other.plant) !== group) return false;
     const a = me.planting;
     const b = other.planting;

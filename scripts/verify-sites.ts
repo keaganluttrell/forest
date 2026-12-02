@@ -34,7 +34,9 @@ for (const folder of folders) {
   try {
     const site = await loadSite(file);
     const placed = placePlantings(site, catalog);
-    const errors = [...placed.errors, ...checkSite(site, placed.placements)].filter((f) => f.severity === "conflict");
+    // Unknown plants stop here, as in `npm run sim`: the layout checks only run on a fully placed site.
+    const findings = placed.errors.length ? placed.errors : checkSite(site, placed.placements);
+    const errors = findings.filter((f) => f.severity === "conflict");
     if (errors.length) {
       // Report every error. Skip the sim, which can't run with bad data.
       fail(`FAIL ${folder}/site.ts`);

@@ -57,10 +57,12 @@ function describe(u: Unit): string[] {
 }
 
 function list(catalog: Catalog): void {
+  // One width for both sections, so every name starts in the same column.
+  const width = Math.max(...[...catalog.units, ...catalog.patterns].map((x) => x.id.length)) + 1;
   console.log("Units");
-  for (const u of catalog.units) console.log(`  ${u.id.padEnd(22)} ${u.commonName}`);
+  for (const u of catalog.units) console.log(`  ${u.id.padEnd(width)} ${u.commonName}`);
   console.log("\nPatterns");
-  for (const p of catalog.patterns) console.log(`  ${p.id.padEnd(22)} ${p.name}`);
+  for (const p of catalog.patterns) console.log(`  ${p.id.padEnd(width)} ${p.name}`);
 }
 
 function show(catalog: Catalog, id: string): void {

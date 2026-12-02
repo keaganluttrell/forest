@@ -36,7 +36,7 @@ Many relationships follow from traits, so we don't write them by hand for every 
 |---|---|---|
 | `juglone-harm` | A *makes juglone* and B is *juglone-sensitive* | A harms B |
 | `juglone-tolerated` | A *makes juglone* and B is *juglone-tolerant* | neutral: safe together |
-| `nitrogen-support` | A is a *nitrogen-fixer* and B is a woody food plant (canopy, sub-canopy, or shrub) that isn't a fixer | A helps B |
+| `nitrogen-support` | A is a *nitrogen-fixer* and B is a woody food plant (canopy, sub-canopy, or shrub) that isn't a fixer | A helps B. The sim's 10% growth bonus near a fixer uses this rule ([8](08-modeling.md)) |
 
 Add a hundred plants with the right traits and the rules connect all of them. Rules only cover facts that hold **wherever** things are planted. Shade and root competition depend on placement, so they wait for site layout.
 

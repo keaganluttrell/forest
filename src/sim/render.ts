@@ -64,28 +64,32 @@ export function coverFraction(site: Site, plants: PlantState[], cellFt = 1): num
   return total ? covered / total : 0;
 }
 
-export function renderSummary(site: Site, snapshots: YearSnapshot[], years: number[]): string {
-  const header = "year  alive  cover  yield  notes";
+/**
+ * One row per year in `years`. `shaded` counts living plants getting less
+ * light than their minLight. PlantState `k` belongs to `placements[k]`.
+ */
+export function renderSummary(site: Site, placements: readonly Placement[], snapshots: YearSnapshot[], years: number[]): string {
+  const header = "year  alive  cover  shaded  notes";
   const lines = [header, "-".repeat(header.length + 20)];
   let prev: YearSnapshot | undefined;
   for (const y of years) {
     const snap = snapshots[y];
     if (!snap) continue;
-    const alive = snap.plants.filter((p) => p.present).length;
+    const alive = snap.plants.filter((p) => p.present && p.alive).length;
     const cover = coverFraction(site, snap.plants);
-    const totalYield = snap.plants.reduce((sum, p) => sum + p.yieldIndex, 0);
+    const shaded = snap.plants.filter((p, k) => p.present && p.alive && p.light < placements[k]!.plant.growth.minLight).length;
     // Deaths since the previous row, so a death between sampled years still shows.
     const deaths = snap.plants.filter((p, i) => !p.alive && (prev?.plants[i]?.alive ?? true)).length;
     prev = snap;
     lines.push(
-      `${String(y).padStart(4)}  ${String(alive).padStart(5)}  ${pctStr(cover).padStart(5)}  ${totalYield.toFixed(1).padStart(5)}  ${deaths ? `${deaths} died` : ""}`,
+      `${String(y).padStart(4)}  ${String(alive).padStart(5)}  ${pctStr(cover).padStart(5)}  ${String(shaded).padStart(6)}  ${deaths ? `${deaths} died` : ""}`,
     );
   }
   return lines.join("\n");
 }
 
 export function renderPlantTable(snapshot: YearSnapshot): string {
-  const header = "plant                               height  spread  light  yield";
+  const header = "plant                               height  spread  light  first harvest";
   const lines = [header, "-".repeat(header.length)];
   for (const p of snapshot.plants) {
     if (!p.present) {
@@ -93,7 +97,7 @@ export function renderPlantTable(snapshot: YearSnapshot): string {
       continue;
     }
     lines.push(
-      `${p.label.padEnd(34).slice(0, 34)}  ${ft(p.heightFt)}  ${ft(p.spreadFt)}  ${pctStr(p.light).padStart(5)}  ${p.yieldIndex.toFixed(2).padStart(5)}`,
+      `${p.label.padEnd(34).slice(0, 34)}  ${ft(p.heightFt)}  ${ft(p.spreadFt)}  ${pctStr(p.light).padStart(5)}  ${p.firstHarvestYear === null ? "-" : `year ${p.firstHarvestYear}`}`,
     );
   }
   return lines.join("\n");

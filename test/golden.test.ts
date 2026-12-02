@@ -1,6 +1,7 @@
 /**
- * Golden snapshot (plan 004): the sim's output must not change while it moves
- * onto domain/. Compared against golden.test.ts.snapshot.
+ * Golden snapshot: the sim's full output for the example site. Plan 004
+ * recorded it; plan 005 regenerated it once, for the yield → shaded / first
+ * harvest change. Compared against golden.test.ts.snapshot.
  *
  * To regenerate (only when a change to the sim's output is intended):
  *   node --import tsx --test --test-update-snapshots test/golden.test.ts

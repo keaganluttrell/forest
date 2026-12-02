@@ -65,7 +65,7 @@ async function main(): Promise<void> {
   const summaryYears = [...new Set([0, 1, 2, 3, 5, 7, 10, 15, 20, 25, 30, 40, 50, args.years])]
     .filter((y) => y <= args.years)
     .sort((a, b) => a - b);
-  console.log("\nSummary (yield = sum of each plant's 0–1 yield index)\n" + renderSummary(site, snapshots, summaryYears));
+  console.log("\nSummary (shaded = plants getting less light than they need)\n" + renderSummary(site, placements, snapshots, summaryYears));
 
   const last = snapshots[args.years]!;
   console.log(`\nPlants at year ${args.years}\n` + renderPlantTable(last));

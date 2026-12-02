@@ -45,5 +45,9 @@ export async function loadSite(path: string): Promise<Site> {
   if (!isSiteInput(site)) {
     throw new Error(`${path} must have a default export shaped like a Site (name, zone, widthFt, lengthFt, plantings).`);
   }
-  return toSite(site);
+  try {
+    return toSite(site);
+  } catch (err) {
+    throw new Error(`${path}: ${err instanceof Error ? err.message : String(err)}`);
+  }
 }

@@ -1,6 +1,6 @@
 # 8. How the simulation works
 
-The simulation in [`src/sim/`](../src/sim/) is a **toy model for building intuition**. It reads each plant's numbers from the domain catalog ([`units.ts`](../src/adapters/ts-catalog/units.ts)): `heightFt`, `spreadFt`, `pollination`, and the `growth` fields `yearsToMature`, `yearsToFirstYield`, `minLight`, and `canopyDensity` ([9](09-catalog-model.md)). It shows how spacing, light, and time interact. It won't predict how many pounds of pawpaws you'll get. Every simplification is listed here so you know what it ignores.
+The simulation in [`src/sim/`](../src/sim/) is a **toy model for building intuition**. It reads each plant's numbers from the domain catalog ([`units.ts`](../src/adapters/ts-catalog/units.ts)): `heightFt`, `spreadFt`, `pollination`, and the `growth` fields `yearsToMature`, `yearsToFirstYield`, `minLight`, and `canopyDensity` ([9](09-catalog-model.md)). `yearsToFirstYield` sets the year of first harvest. It shows how spacing, light, and time interact. It won't predict how many pounds of pawpaws you'll get, and it prints no harvest amounts. Every simplification is listed here so you know what it ignores.
 
 ## The model, year by year
 
@@ -18,15 +18,28 @@ With the default sun elevation of 60°, a tree 20 ft taller than its neighbor sh
 light = Π over taller neighbors of (1 − growth.canopyDensity × fraction of my crown in their shadow)
 ```
 
-**3. Growth.** If `light ≥ growth.minLight`, the plant grows at full speed. Below that, growth is proportional (`light / minLight`). Being near a plant with the `nitrogen-fixer` trait gives a 10% boost. "Near" means within the fixer's current crown radius plus 5 ft, measured trunk to trunk. Any plant gets it, herbs and other fixers included. That is broader than the catalog's `nitrogen-support` rule, which only links fixers to woody food plants; plan 005 moves the sim onto the rule.
+**3. Growth.** If `light ≥ growth.minLight`, the plant grows at full speed. Below that, growth is proportional (`light / minLight`). A plant gets a 10% boost when the catalog's `nitrogen-support` rule links a nearby fixer to it: a `nitrogen-fixer` helps a woody food plant (canopy, sub-canopy, or shrub) that isn't a fixer itself ([9](09-catalog-model.md)). "Near" means within the fixer's current crown radius plus 5 ft, measured trunk to trunk. Herbs like comfrey and other fixers like clover get no boost.
 
 **4. Death.** A plant with less than half its `minLight` for 5 years in a row dies.
 
-**5. Yield.** Yield starts at `growth.yearsToFirstYield` at 10% and ramps to 1.0 at maturity, and it scales with light. Plants without a pollination partner yield 30%, which allows for wild pollinators and partial self-fertility. Male plants of dioecious species never yield.
+**5. First harvest.** A living plant is first harvested in the year its growth progress reaches `growth.yearsToFirstYield`. This is timing only, not an amount. Plants with no `yearsToFirstYield` (not grown for food) and male plants of dioecious species never harvest.
 
-**Pollination partners.** A partner is another planting in the same `pollination.partnerGroup`, within the plant's `pollination.maxDistanceFt`. For dioecious plants it must also be the other sex (an unsexed planting counts). The sim re-checks partners every year against the plants that are present, so a partner planted later starts counting in its planting year. A partner that dies counts through the year it dies, then stops.
+**Pollination partners.** A partner is another planting in the same `pollination.partnerGroup`, within the plant's `pollination.maxDistanceFt`. For dioecious plants it must also be the other sex (an unsexed planting counts). Partners matter only to the design check below. The sim itself doesn't track them.
 
 **Planting year.** A planting with `plantedYear` isn't there until that year. It then starts at nursery size, like every planting does in year 0.
+
+## What the output shows
+
+`npm run sim` prints the design checks, a legend, maps, a summary table, a plant table, and the events.
+
+The **summary** has one row per sampled year:
+
+- `alive`: plants in the ground and alive at the end of that year. A plant that dies that year isn't counted.
+- `cover`: the share of the site under at least one crown.
+- `shaded`: living plants getting less light than their `minLight`. It rises before the deaths do, so it's the early warning.
+- `notes`: deaths since the previous row.
+
+The **plant table** shows each plant's height, spread, and light in the last year, and `first harvest`: the year of its first harvest, or `-` if it hasn't had one.
 
 ## Design checks
 
@@ -37,7 +50,7 @@ light = Π over taller neighbors of (1 − growth.canopyDensity × fraction of m
 - **Out of bounds:** an error for a planting outside the site.
 - **Pollination:** a warning when a plant has no partner, judged on the full plan (every planting, whatever its `plantedYear`).
 - **Juglone:** an error for a juglone-sensitive plant within a juglone producer's mature spread. It uses the catalog's `juglone-harm` rule to decide who is harmed.
-- **Crowding:** a warning when two woody plants on the same layer overlap more than 30% at maturity. Woody means canopy, sub-canopy, or shrub, the same definition the rules use. Vines aren't woody: maypop dies back each winter, and two vines on one trellis are normal.
+- **Crowding:** a warning when two woody plants on the same layer overlap more than 30% at maturity. Woody means canopy, sub-canopy, or shrub, the same definition the rules use. Vines are excluded: maypop dies back each winter, and two vines on one trellis are normal.
 
 ## What it ignores (on purpose, for now)
 
@@ -46,7 +59,8 @@ light = Π over taller neighbors of (1 − growth.canopyDensity × fraction of m
 - Pruning, which in reality is how you *manage* the shade it predicts
 - Seasons and daily sun path. It uses one average sun elevation
 - Plants spreading (suckering pawpaws, running maypop)
-- Timing in the design checks. They use mature sizes and the full plan, not any given year, so a partner planted in year 25 satisfies the pollination check even though the sim gives no partner until then
+- Timing in the design checks. They use mature sizes and the full plan, not any given year, so a partner planted in year 25 satisfies the pollination check
+- Partners and light in first harvest. A plant with no partner, or in shade, still gets its first harvest on time
 
 ## The golden snapshot
 
@@ -55,6 +69,8 @@ light = Π over taller neighbors of (1 − growth.canopyDensity × fraction of m
 ```bash
 node --import tsx --test --test-update-snapshots test/golden.test.ts
 ```
+
+Plan 005 regenerated it once, when the sim stopped printing yield. Before regenerating, a check proved that only the intended parts changed: the summary's `yield` column became `shaded`, `alive` stopped counting plants in their death year, the plant table's `yield` became `first harvest`, and each plant's state traded `yieldIndex`, `hasYielded` and `hasPartner` for `firstHarvestYear`. Everything else was byte-identical.
 
 ## Ideas for growing it
 

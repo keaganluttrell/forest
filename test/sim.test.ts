@@ -84,7 +84,7 @@ test("pollination partners: distance and sex both matter", () => {
   assert.equal(hasPollinationPartner(place(twoFemales), 0), false);
 });
 
-test("male dioecious plants never yield", () => {
+test("male dioecious plants never get a first harvest", () => {
   const snaps = run(
     site([
       { plantId: "spicebush", x: 10, y: 10, sex: "female" },
@@ -93,8 +93,8 @@ test("male dioecious plants never yield", () => {
     10,
   );
   const [female, male] = snaps[10]!.plants;
-  assert.ok(female!.yieldIndex > 0);
-  assert.equal(male!.yieldIndex, 0);
+  assert.notEqual(female!.firstHarvestYear, null);
+  assert.equal(male!.firstHarvestYear, null);
 });
 
 test("checks flag juglone-sensitive plants near black walnut", () => {
@@ -122,39 +122,49 @@ test("example site passes checks with no errors and simulates 30 years", () => {
 
 test("summary counts a death between sampled years", () => {
   const snaps = run(shadedBlackberry, 10);
-  const rows = renderSummary(shadedBlackberry, snaps, [0, 10]).split("\n");
+  const rows = renderSummary(shadedBlackberry, place(shadedBlackberry), snaps, [0, 10]).split("\n");
   const year0 = rows.find((r) => r.trimStart().startsWith("0 "));
   const year10 = rows.find((r) => r.trimStart().startsWith("10 "));
   assert.ok(year0 && !year0.includes("died"), year0);
   assert.ok(year10?.includes("1 died"), year10);
 });
 
-test("a partner planted later doesn't count until it is in the ground", () => {
+test("summary counts deaths per row, not cumulatively", () => {
+  const snaps = run(example, 20);
+  const rows = renderSummary(example, place(example), snaps, [0, 10, 15, 20]).split("\n");
+  const row = (y: number): string | undefined => rows.find((r) => r.trimStart().startsWith(`${y} `));
+  assert.ok(row(15)?.includes("3 died"), row(15));
+  assert.ok(row(20)?.includes("1 died"), row(20));
+});
+
+/** Summary row `year` split into its columns: year, alive, cover, shaded, then notes. */
+function summaryRow(s: Site, snaps: YearSnapshot[], year: number): string[] {
+  const rows = renderSummary(s, place(s), snaps, [year]).split("\n");
+  const row = rows.find((r) => r.trimStart().startsWith(`${year} `));
+  assert.ok(row, rows.join("\n"));
+  return row.trim().split(/\s+/);
+}
+
+test("summary: alive leaves out a plant in the year it dies", () => {
+  const snaps = run(shadedBlackberry, 4);
+  const [, alive, , , ...notes] = summaryRow(shadedBlackberry, snaps, 4);
+  assert.equal(alive, "1");
+  assert.equal(notes.join(" "), "1 died");
+});
+
+test("summary: shaded counts living plants below their minLight", () => {
+  const snaps = run(shadedBlackberry, 4);
+  const [, alive, , shaded] = summaryRow(shadedBlackberry, snaps, 3);
+  assert.equal(alive, "2");
+  assert.equal(shaded, "1");
+});
+
+test("the pollination check judges the whole plan: a partner planted in year 25 counts", () => {
   const s = site([
     { plantId: "pawpaw", x: 50, y: 50 },
     { plantId: "pawpaw", x: 60, y: 50, plantedYear: 25 },
   ]);
-  const snaps = run(s, 25);
-  assert.equal(snaps[10]!.plants[0]!.hasPartner, false);
-  assert.equal(snaps[25]!.plants[0]!.hasPartner, true);
-  // The design check still judges the whole plan.
   assert.ok(!check(s).some((f) => f.message.includes("pollination")));
-});
-
-test("a partner that dies counts through the year it dies, then stops", () => {
-  const snaps = run(
-    site([
-      { plantId: "chinese-chestnut", x: 50, y: 50 },
-      { plantId: "american-persimmon", x: 50, y: 50 },
-      { plantId: "pawpaw", x: 50, y: 50 }, // in deep shade under both trees
-      { plantId: "pawpaw", x: 50, y: 78 }, // in the sun, 28 ft south
-    ]),
-    6,
-  );
-  const deathYear = snaps.findIndex((s) => !s.plants[2]!.alive);
-  assert.equal(deathYear, 4);
-  assert.equal(snaps[deathYear]!.plants[3]!.hasPartner, true);
-  assert.equal(snaps[deathYear + 1]!.plants[3]!.hasPartner, false);
 });
 
 test("pollination messages read cleanly, and a lone male isn't told to expect fruit", () => {
@@ -203,16 +213,18 @@ test("a nitrogen-fixer boosts growth within its crown radius + 5 ft, and no fart
   assert.equal(far!.growth, 1);
 });
 
-test("the nitrogen bonus goes to any plant near a fixer, herbs included (trait test, not the nitrogen-support rule)", () => {
-  // Plan 004 keeps today's behaviour. The nitrogen-support rule would skip comfrey (not woody, not food); plan 005 moves to it.
+test("the nitrogen bonus follows the nitrogen-support rule: herbs and other fixers don't get it", () => {
   const snaps = run(
     site([
       { plantId: "false-indigo", x: 50, y: 50 },
-      { plantId: "comfrey", x: 50, y: 54 }, // south, so not shaded
+      { plantId: "comfrey", x: 50, y: 54 }, // south, so not shaded; an herb isn't woody
+      { plantId: "white-clover", x: 54, y: 50 }, // a fixer itself
     ]),
     0,
   );
-  assert.equal(snaps[0]!.plants[1]!.growth, 1.1);
+  const [, comfrey, clover] = snaps[0]!.plants;
+  assert.equal(comfrey!.growth, 1);
+  assert.equal(clover!.growth, 1);
 });
 
 test("plantedYear: nothing is there until the planting year", () => {
