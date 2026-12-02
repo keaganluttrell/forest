@@ -43,7 +43,7 @@ export interface UsdaSnapshotPlant {
   unit: string;
   /** The scientific name we searched for. */
   query: string;
-  /** Checklist rows whose first two name tokens equal the query's binomial. */
+  /** Checklist rows whose canonical genus and epithet equal the query's (see `binomialRows`). */
   checklistRows: ChecklistRow[];
   profile: UsdaProfile;
   /** Empty when the profile has no Characteristics. */

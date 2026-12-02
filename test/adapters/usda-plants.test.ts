@@ -5,7 +5,7 @@
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { binomialRows, matchSymbol, parseChecklist } from "../../src/adapters/usda-plants/checklist.ts";
+import { binomialRows, canonicalName, matchSymbol, parseChecklist, resolvePlants } from "../../src/adapters/usda-plants/checklist.ts";
 import { loadSnapshot, usdaPlantsSource } from "../../src/adapters/usda-plants/index.ts";
 import { BLOOM, enrich, usdaProperties } from "../../src/adapters/usda-plants/map.ts";
 import { tsCatalogSource } from "../../src/adapters/ts-catalog/index.ts";
@@ -91,12 +91,109 @@ test("matchSymbol ignores infraspecific rows (var., ssp., subsp., f.)", () => {
 test("matchSymbol: zero or several symbols is an error", () => {
   const none = matchSymbol([row("TEPL", "", "Testus plantus L.")], "Testus nullus");
   assert.equal(none.ok, false);
-  const two = matchSymbol([row("TEPL", "", "Testus plantus L."), row("TEXX", "TEPL2", "Testus plantus auct. non L.")], "Testus plantus");
+  // Plan 006 decision 1: an accepted row now wins over a synonym row, so "several" needs two accepted rows.
+  const two = matchSymbol([row("TEPL", "", "Testus plantus L."), row("TEXX", "", "Testus plantus Mill.")], "Testus plantus");
   assert.ok(!two.ok && two.error.includes("TEPL, TEXX"), JSON.stringify(two));
 });
 
 test("matchSymbol needs both name tokens to match, not a prefix", () => {
   assert.equal(matchSymbol([row("TEPL", "", "Testus plantusii L.")], "Testus plantus").ok, false);
+});
+
+// ── Canonical names (plan 006) ─────────────────────────────────────────────
+
+test("canonicalName drops authors, brackets, and cultivar epithets", () => {
+  assert.deepEqual(canonicalName("Testus plantus (L.) Mill."), { rank: "species", genus: "Testus", epithet: "plantus", canonical: "Testus plantus" });
+  assert.deepEqual(canonicalName("Testus (Some cultivars)"), { rank: "genus", genus: "Testus", canonical: "Testus" });
+  assert.deepEqual(canonicalName("Testus L."), { rank: "genus", genus: "Testus", canonical: "Testus" });
+  assert.equal(canonicalName("Testus plantus 'Red'").canonical, "Testus plantus");
+  assert.equal(canonicalName("Testus plantus subsp. minor").canonical, "Testus plantus ssp. minor");
+  assert.equal(canonicalName("Testus plantus Hook. f. ex Gray").canonical, "Testus plantus", "f. ex is an author, not a forma");
+});
+
+test("the (...) strip: an infrageneric note before the epithet doesn't hide it", () => {
+  assert.equal(canonicalName("Testus (subg. Alpha) plantus L.").canonical, "Testus plantus");
+});
+
+test("the [...] strip: a hybrid formula matches with or without its [unnamed hybrid] note", () => {
+  const m = matchSymbol([row("TEPO", "", "Testus plantus × other [unnamed hybrid]")], "Testus plantus × other");
+  assert.deepEqual(m, { ok: true, symbol: "TEPO", status: "accepted" });
+});
+
+test("the '...' strip: an x inside a cultivar name doesn't make a hybrid formula", () => {
+  assert.deepEqual(canonicalName("Testus plantus 'Gold x Red'"), { rank: "species", genus: "Testus", epithet: "plantus", canonical: "Testus plantus" });
+});
+
+test("author particles after a genus are not epithets", () => {
+  assert.equal(canonicalName("Testus (Endl.) de Laub.").rank, "genus");
+  assert.equal(canonicalName("Testus von Wolf").rank, "genus");
+});
+
+test("the last rank wins: ssp. then var. gives the var.", () => {
+  assert.equal(canonicalName("Testus plantus L. ssp. plantus var. minor Gray").canonical, "Testus plantus var. minor");
+});
+
+test("an infraspecific hybrid formula doesn't match either parent", () => {
+  const rows = [row("TEPF", "", "Testus plantus var. plantus × plantus var. minor [unnamed hybrid]"), row("TEPLM", "", "Testus plantus L. var. minor Gray")];
+  assert.equal(canonicalName(rows[0]!.scientificNameWithAuthor).rank, "hybrid formula");
+  assert.deepEqual(matchSymbol(rows, "Testus plantus var. minor"), { ok: true, symbol: "TEPLM", status: "accepted" });
+  assert.equal(canonicalName("Testus plantus L. ssp. alpha × ssp. beta").rank, "hybrid formula");
+  assert.equal(canonicalName("Testus ashei Auth., nom. illeg., non Testus ×ashei Trel.").canonical, "Testus ashei", "a joined ×epithet later in the name is not a formula");
+});
+
+test("hybrid: spaced ×, joined ×, and x all match a joined ×epithet row", () => {
+  const rows = [row("TEHY", "", "Testus ×hybridus Auth. (pro sp.)"), row("TEPL", "", "Testus plantus L.")];
+  for (const q of ["Testus × hybridus", "Testus ×hybridus", "Testus x hybridus"]) {
+    assert.deepEqual(matchSymbol(rows, q), { ok: true, symbol: "TEHY", status: "accepted" }, q);
+    assert.equal(binomialRows(rows, q).length, 1, q);
+  }
+});
+
+test("a hybrid-formula row doesn't match its first parent's species", () => {
+  const rows = [row("TEPO", "", "Testus plantus × other [unnamed hybrid]")];
+  assert.equal(canonicalName(rows[0]!.scientificNameWithAuthor).rank, "hybrid formula");
+  const m = matchSymbol(rows, "Testus plantus");
+  assert.ok(!m.ok && m.error.includes("No USDA PLANTS checklist row"), JSON.stringify(m));
+});
+
+test("a cultivar group or a bare genus is a genus-level name, even when a genus row exists", () => {
+  const rows = [row("TESTU", "", "Testus L."), row("TEPL", "", "Testus plantus L.")];
+  for (const q of ["Testus (Some cultivars)", "Testus"]) {
+    const m = matchSymbol(rows, q);
+    assert.ok(!m.ok && m.error.includes("genus-level name (cultivar group); USDA matches species"), `${q}: ${JSON.stringify(m)}`);
+  }
+});
+
+test("a cultivar epithet matches the species", () => {
+  assert.deepEqual(matchSymbol([row("TEPL", "", "Testus plantus L.")], "Testus plantus 'Red'"), { ok: true, symbol: "TEPL", status: "accepted" });
+});
+
+test("infraspecific: subsp. matches the ssp. row, not the species; an L. f. author is the species", () => {
+  const rows = [row("TEPL", "", "Testus plantus L. f."), row("TEPLM", "", "Testus plantus L. f. ssp. minor (Gray) Auth.")];
+  assert.deepEqual(matchSymbol(rows, "Testus plantus subsp. minor"), { ok: true, symbol: "TEPLM", status: "accepted" });
+  assert.deepEqual(matchSymbol(rows, "Testus plantus"), { ok: true, symbol: "TEPL", status: "accepted" });
+});
+
+test("homonym: an accepted row wins over a nom. inq. synonym row with another symbol", () => {
+  const rows = [row("TEOT", "TEPL2", "Testus plantus Sims, nom. inq."), row("TEPL", "", "Testus plantus L.")];
+  assert.deepEqual(matchSymbol(rows, "Testus plantus"), { ok: true, symbol: "TEPL", status: "accepted" });
+});
+
+test("homonym: two accepted rows are still ambiguous", () => {
+  const m = matchSymbol([row("TEPL", "", "Testus plantus L."), row("TEXX", "", "Testus plantus Mill.")], "Testus plantus");
+  assert.ok(!m.ok && m.error.includes("several USDA PLANTS symbols: TEPL, TEXX"), JSON.stringify(m));
+});
+
+test("resolvePlants skips an ambiguous plant with its reason and keeps the good one", () => {
+  const rows = [row("TEPL", "", "Testus plantus L."), row("TEAM", "", "Testus ambiguus L."), row("TEAX", "", "Testus ambiguus Mill.")];
+  const good = plant("good-plant", [], { scientificName: "Testus plantus" });
+  const bad = plant("bad-plant", [], { scientificName: "Testus ambiguus" });
+  const r = resolvePlants([bad, good], rows);
+  assert.deepEqual(r.resolved, [{ plant: good, symbol: "TEPL", status: "accepted" }]);
+  assert.equal(r.skipped.length, 1);
+  assert.equal(r.skipped[0]!.unit, "bad-plant");
+  assert.equal(r.skipped[0]!.query, "Testus ambiguus");
+  assert.match(r.skipped[0]!.reason, /several USDA PLANTS symbols: TEAM, TEAX/);
 });
 
 // ── Mapping ────────────────────────────────────────────────────────────────

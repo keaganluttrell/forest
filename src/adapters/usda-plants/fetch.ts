@@ -8,6 +8,8 @@
  * 2. For each plant in the hand-written catalog: matches its scientific name
  *    to a symbol, then fetches `PlantProfile?symbol=` and, if it has any,
  *    `PlantCharacteristics/{Id}` from the plants.usda.gov data service.
+ *    Plants with no single match (a genus-level name, no row, several
+ *    symbols) are skipped and listed in a report at the end.
  * 3. Writes data/usda-plants/snapshot.json (pretty, sorted).
  *
  * It aborts on a non-200 response, an unexpected JSON shape, or a symbol the
@@ -18,7 +20,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { tsCatalogSource } from "../ts-catalog/index.ts";
 import { isPlant } from "../../domain/unit.ts";
-import { binomialRows, matchSymbol, parseChecklist } from "./checklist.ts";
+import { binomialRows, parseChecklist, resolvePlants } from "./checklist.ts";
 import { SNAPSHOT_FILE } from "./index.ts";
 import { enrich } from "./map.ts";
 import { isUsdaCharacteristics, isUsdaProfile, isUsdaSnapshot, type UsdaCharacteristic, type UsdaProfile, type UsdaSnapshot, type UsdaSnapshotPlant } from "./snapshot.ts";
@@ -83,11 +85,10 @@ async function main(): Promise<void> {
   const rows = parseChecklist(text);
   console.log(`Checklist: ${rows.length} rows, Last-Modified ${lastModified}`);
 
+  const { resolved, skipped } = resolvePlants(catalog.units.filter(isPlant), rows);
+  for (const s of skipped) console.log(`  ${s.unit.padEnd(22)} skipped: ${s.reason}`);
   const plants: UsdaSnapshotPlant[] = [];
-  for (const u of catalog.units.filter(isPlant)) {
-    const match = matchSymbol(rows, u.scientificName);
-    if (!match.ok) throw new Error(`${u.id}: ${match.error} Aborting; snapshot not written.`);
-
+  for (const { plant: u, ...match } of resolved) {
     const profileUrl = `${API_BASE}PlantProfile?symbol=${encodeURIComponent(match.symbol)}`;
     const profile = await getJson(profileUrl);
     if (!isUsdaProfile(profile)) throw new Error(`${profileUrl}: unexpected JSON shape (need Id, Symbol, AcceptedId, HasCharacteristics). Aborting.`);
@@ -131,6 +132,10 @@ async function main(): Promise<void> {
   console.log(`\nWrote ${SNAPSHOT_FILE}. Review the diff before committing.\n`);
   for (const u of units.filter(isPlant)) {
     console.log(`  ${u.id.padEnd(22)} ${u.externalIds.usdaSymbol ?? "-"}  shade ${u.shadeTolerance ?? "-"}, N-fixation ${u.nitrogenFixation ?? "-"}, bloom ${u.bloomMonths?.join(",") ?? "-"}`);
+  }
+  if (skipped.length) {
+    console.log(`\nSkipped ${skipped.length} plant${skipped.length === 1 ? "" : "s"} (no USDA data):`);
+    for (const s of skipped) console.log(`  ${s.unit.padEnd(22)} ${s.reason}`);
   }
 }
 

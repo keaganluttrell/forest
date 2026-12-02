@@ -77,7 +77,13 @@ The `usda-plants` adapter fills four plant fields from the [USDA PLANTS Database
 
 **Where it comes from.** A raw snapshot, [`data/usda-plants/snapshot.json`](../data/usda-plants/snapshot.json), is committed so everything works offline. It holds USDA's own rows: the checklist rows for each plant's name, part of its profile, and its Characteristics rows. The values are computed from it every time the catalog loads, never typed into `units.ts`. If a hand value in `units.ts` disagrees with USDA, loading fails.
 
-**Matching a name to a symbol.** The adapter finds the rows in USDA's Complete PLANTS Checklist whose first two words are our scientific name, skipping varieties and subspecies (`var.`, `ssp.`, `subsp.`, `f.`). Those rows must point to exactly one accepted symbol, or loading fails. The match can be the accepted name, a synonym, or a misapplied name. Apple is the misapplied case: USDA files *Malus domestica* under *Malus pumila* (MAPU), and has no Characteristics for it, so apple gets a symbol and nothing else.
+**Matching a name to a symbol.** The adapter compares canonical names: names without authors, the way the GBIF name parser and TNRS do it. It drops anything in `(...)` or `[...]` and quoted cultivar names like `'Red'`, then reads the genus, the species epithet, and any variety, subspecies, or forma (`var.`, `ssp.`, `subsp.`, `f.`). The checklist rows with the same canonical name must point to exactly one accepted symbol, or loading fails. The match can be the accepted name, a synonym, or a misapplied name. Apple is the misapplied case: USDA files *Malus domestica* under *Malus pumila* (MAPU), and has no Characteristics for it, so apple gets a symbol and nothing else. A few special cases:
+
+- **Hybrids.** USDA writes *Symphytum ×uplandicum* with the × against the epithet. `× uplandicum`, `×uplandicum`, and `x uplandicum` all match it. A hybrid formula, a name with a standalone × between two parents such as *Rubus bifrons × laciniatus*, never matches a single species or variety.
+- **Genus names and cultivar groups** such as thornless blackberry's "Rubus (Arkansas thornless cultivars)" are not matched: USDA matches species.
+- **Homonyms.** When the same name points to several symbols, the one accepted row wins. *Monarda fistulosa* L. (MOFI) beats *Monarda fistulosa* Sims, nom. inq., a synonym under another symbol. Two accepted rows are still ambiguous.
+
+The fetch skips a plant that doesn't match (see Refreshing), so it has no snapshot entry and loads without USDA data.
 
 **Bloom: seasons, not months.** USDA's Bloom Period is a season: when most of the plant's bloom happens, nationwide. It becomes months by meteorological season (spring = Mar–May):
 
@@ -98,7 +104,7 @@ That's lossy: "Late Spring" becomes May only. It's also the national picture, no
 
 **The shade-label quirk.** USDA documents Shade Tolerance as Intolerant / Intermediate / Tolerant, but the data service returns Low / Medium / High, **inverted**: High means intolerant, Low means tolerant. The adapter maps both sets, and a test checks that black walnut comes out intolerant and pawpaw tolerant.
 
-**Refreshing.** `npm run usda:fetch` downloads the checklist (cached in `data/usda-plants/cache/`, not committed), fetches each plant from USDA's data service, and rewrites the snapshot. It needs network access. The service is undocumented, so the fetch stops on any unexpected response instead of writing a bad snapshot. Review the diff before committing it.
+**Refreshing.** `npm run usda:fetch` downloads the checklist (cached in `data/usda-plants/cache/`, not committed), fetches each plant from USDA's data service, and rewrites the snapshot. It needs network access. A plant whose name has no single match is skipped, and the fetch ends with a "Skipped N plants" report that gives each reason. The service is undocumented, so the fetch stops on any unexpected response instead of writing a bad snapshot. Review the diff before committing it.
 
 ## Adding to the catalog
 
