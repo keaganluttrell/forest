@@ -16,6 +16,15 @@ Shepard coined **restoration agriculture**: commercial-scale farming with tree c
 
 [Book page (Acres U.S.A.)](https://bookstore.acresusa.com/products/restoration-agriculture)
 
+### Ben Stallings: notes from Shepard's class (2014)
+**Type:** practitioner (second-hand) · **Fit:** low (climate) / high (system design)
+
+**Second-hand source.** Stallings' own notes from Shepard's Restoration Agriculture class (Aug 26–28, 2014, Clark's Grove, MN), not Shepard's writing. Useful for Shepard's order of work (biome and keystone species, then earthworks and water, then woody polycultures, then fences and roads) and "put trees in the ground right away, soil will follow." Quoted in [playbooks 01–02a](../playbooks/README.md). Check anything important against the book.
+
+**Use it for:** Shepard's order of work until the book is read.
+
+[Notes (Interdependent Web)](https://www.interdependentweb.com/es/node/27)
+
 ## J. Russell Smith: *Tree Crops: A Permanent Agriculture* (1929)
 **Type:** practitioner · **Fit:** medium
 

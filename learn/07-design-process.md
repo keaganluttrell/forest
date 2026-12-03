@@ -2,6 +2,8 @@
 
 A simple, repeatable process. Each step produces a file in your `sites/<name>/` folder.
 
+For farm scale (buying land, a first planting block), follow the [playbooks](../playbooks/README.md).
+
 ## 1. Observe (ideally for a full year)
 
 Write down what you notice in `sites/<name>/observations.md`:

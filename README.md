@@ -3,6 +3,7 @@
 Learn, simulate, and build **food forests in Middle Tennessee** (USDA zones 7a–7b).
 
 - **Learn:** short guides on layers, guilds, succession, soil, and the regional specifics of Middle TN, backed by [annotated resources](resources/README.md).
+- **Playbooks:** numbered, step-by-step checklists for starting a farm: choosing land, goals, a first planting. Start at [playbooks/README.md](playbooks/README.md).
 - **Simulate:** describe a site in TypeScript, then watch it grow for 20+ years, as text or in a 3D view. The sim tracks shade, deaths, canopy cover, and first harvests, and design checks catch juglone conflicts, missing pollinators, and crowding.
 - **Build:** site plans, observations, and a planting journal for real places.
 
@@ -37,6 +38,7 @@ Sample output (year 5 of the example backyard; capitals are trunks, lowercase ar
 
 ```
 learn/                 Learning path. Start at learn/README.md
+playbooks/             Step-by-step runbooks by stage (00 choose land, 01 goals, 02 first planting...)
 resources/             Annotated sources: people, books, organizations, flora, fauna
 src/
   domain/              The model: Unit, Relationship, Rule, Pattern, Check, and Site with its design checks (pure, no I/O)

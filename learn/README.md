@@ -13,6 +13,8 @@ A learning path, in order. Each page is short. Read one, then go try something i
 9. [The catalog model](09-catalog-model.md): units, relationships, rules, and patterns
 10. [Livestock](10-livestock.md): chickens, sheep, and hogs, and the plants that feed or poison them
 
+Ready to act? The [playbooks](../playbooks/README.md) turn these pages into checklists, stage by stage.
+
 Going deeper: [resources/](../resources/README.md) lists the books, organizations, and databases behind these pages, and how far to trust each one.
 
 ## Exercises
