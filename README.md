@@ -3,7 +3,7 @@
 Learn, simulate, and build **food forests in Middle Tennessee** (USDA zones 7a–7b).
 
 - **Learn:** short guides on layers, guilds, succession, soil, and the regional specifics of Middle TN, backed by [annotated resources](resources/README.md).
-- **Simulate:** describe a site in TypeScript, then watch it grow for 20+ years. The sim tracks shade, deaths, canopy cover, and first harvests, and design checks catch juglone conflicts, missing pollinators, and crowding.
+- **Simulate:** describe a site in TypeScript, then watch it grow for 20+ years, as text or in a 3D view. The sim tracks shade, deaths, canopy cover, and first harvests, and design checks catch juglone conflicts, missing pollinators, and crowding.
 - **Build:** site plans, observations, and a planting journal for real places.
 
 ## Quick start
@@ -11,6 +11,7 @@ Learn, simulate, and build **food forests in Middle Tennessee** (USDA zones 7a�
 ```bash
 npm install
 npm run sim                                                      # example site, 20 years
+npm run view                                                     # the same site in 3D: writes out/example-backyard-view.html
 npm run sim -- sites/example-backyard/site.ts --years 30 --map 3,10,30
 npm run verify                                                   # typecheck + tests + every site
 npm run catalog -- check native-persimmon-guild                  # check a pattern against the catalog
@@ -41,9 +42,10 @@ src/
   domain/              The model: Unit, Relationship, Rule, Pattern, Check, and Site with its design checks (pure, no I/O)
   ports/               Interfaces the domain needs from outside (CatalogSource)
   adapters/            ts-catalog (21 plants for Middle TN, mostly natives, plus guilds as patterns), usda-plants (`npm run usda:fetch`),
-                       sites (loads and shape-checks a site.ts), cli (`npm run catalog`, `npm run sim`)
+                       sites (loads and shape-checks a site.ts), cli (`npm run catalog`, `npm run sim`, `npm run view`), view (the 3D page)
   sim/simulate.ts      Yearly growth and shade model (pure; imports only domain/)
   sim/render.ts        ASCII map and tables
+  sim/scene.ts         The sim's output shaped for the 3D view (adapters/view/ draws it; `npm run view`)
 data/usda-plants/snapshot.json  USDA PLANTS data the usda-plants adapter reads
 sites/
   example-backyard/    A worked 60×40 ft Nashville backyard. Copy it for your own site
@@ -60,7 +62,7 @@ plans/                 Written plans for large changes (TEMPLATE.md)
 cp -r sites/example-backyard sites/my-yard
 ```
 
-Then edit `sites/my-yard/site.ts`, run `npm run sim -- sites/my-yard/site.ts`, and keep notes in `sites/my-yard/observations.md`. The process is in [learn/07-design-process.md](learn/07-design-process.md).
+Then edit `sites/my-yard/site.ts`, run `npm run sim -- sites/my-yard/site.ts` (or `npm run view -- sites/my-yard/site.ts` to watch it grow in 3D), and keep notes in `sites/my-yard/observations.md`. The process is in [learn/07-design-process.md](learn/07-design-process.md).
 
 ## A note on the numbers
 

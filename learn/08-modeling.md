@@ -74,6 +74,32 @@ Plan 005 regenerated it once, when the sim stopped printing yield. Before regene
 
 Plan 006 regenerated it once more, when maypop's `heightFt` went from 15 to 8 ft to match the regional range (UT Extension 6–8 ft). The shorter vines changed the maypops' and Apple 'Liberty's light, one row in each shade map, and the `shaded` count (+1 from year 7). No deaths or events changed.
 
+## Seeing it in 3D
+
+`npm run view` writes the same run as one web page (`out/<site>-view.html`, not committed). Open it in a browser, then drag the year slider or press **Play** to watch the site grow. Drag to orbit, scroll to zoom, and click a plant to read its height, spread, light, and first harvest year that year. It needs internet, because it loads three.js from a CDN.
+
+```bash
+npm run view                                     # example site, 30 years
+npm run view -- sites/my-yard/site.ts --years 40
+```
+
+**What you see:**
+
+| Shape | Layer |
+|---|---|
+| Trunk with a dome crown on its top 60% | Canopy and sub-canopy |
+| Rounded clump | Shrub |
+| Cylinder at the plant's height and spread (a low disc for groundcover, a column for a tall sunchoke) | Herbaceous, groundcover, and root crops |
+| Thin column | Vine |
+
+Each species has one color. A plant turns **grey** when it gets less light than its `minLight`, the same plants the summary counts as `shaded`. A **stump** marks a plant that died. The compass shows north. Shadows fall north from one sun at the site's `sunElevationDeg`.
+
+**Limits:**
+- The page adds no math. Every size, light value, and death comes from the sim above, so the view has every limit listed under "What it ignores".
+- The shapes are simple stand-ins sized from height and spread, not real tree forms.
+- The shadows on screen are a **visual cue only**. three.js draws them. The light numbers come from the sim's top-down model, so the two won't match exactly.
+- There's one sun angle, all year, and the ground is flat.
+
 ## Ideas for growing it
 
 These make good learning projects:
@@ -83,4 +109,4 @@ These make good learning projects:
 - **Water budget.** Monthly rainfall vs. evapotranspiration, with root depth.
 - **Spreading plants** that sucker or run.
 - **Calibration.** Record real heights each fall in your journal and fit `yearsToMature` per plant.
-- **A web view** that draws the map as an SVG, with a slider for the year.
+- **Terrain and a real sun path** in the 3D view: slope, aspect, and frost pockets.

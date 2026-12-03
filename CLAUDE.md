@@ -5,7 +5,7 @@ Food forest learning, simulation, and planning repo for **Middle Tennessee (USDA
 - Docs are Markdown in `learn/`. TypeScript is the config language for sites (`sites/*/site.ts`) and the plant catalog (`src/adapters/ts-catalog/`).
 - Coordinates: feet, x = east, y = south (north is smaller y). Shadows fall north.
 - The simulation is a teaching model. Document any new mechanic and its limits in `learn/08-modeling.md`.
-- `npm run sim` runs the example site; `npm run catalog -- check <pattern>` checks a pattern; `npm run verify` is the full gate (typecheck, tests, every site).
+- `npm run sim` runs the example site; `npm run view` writes it as a 3D page in `out/` (gitignored; three.js from a pinned CDN with SRI, see `src/adapters/view/html.ts`); `npm run catalog -- check <pattern>` checks a pattern; `npm run verify` is the full gate (typecheck, tests, every site).
 - `npm run usda:fetch` refreshes `data/usda-plants/snapshot.json` from USDA PLANTS. It needs network access to plants.usda.gov and plantsservices.sc.egov.usda.gov.
 
 ## Architecture: ports and adapters

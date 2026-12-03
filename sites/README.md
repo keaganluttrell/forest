@@ -4,7 +4,7 @@ One folder per real (or practice) place:
 
 ```
 sites/<site-name>/
-  site.ts            The plan: dimensions, zone, plantings (used by `npm run sim`)
+  site.ts            The plan: dimensions, zone, plantings (used by `npm run sim` and `npm run view`)
   observations.md    Sun, water, soil test, existing plants, frost pockets
 ```
 

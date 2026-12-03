@@ -25,6 +25,8 @@ const START_FRACTION = 0.15;
 const NITROGEN_BONUS = 1.1;
 /** Extra reach (ft) of a nitrogen-fixer's benefit beyond its crown edge. */
 const NITROGEN_REACH_FT = 5;
+/** Sun elevation (degrees) when a site doesn't set one. */
+export const DEFAULT_SUN_ELEVATION_DEG = 60;
 /** Consecutive years of deep shade a plant survives before it dies. */
 const DEEP_SHADE_YEARS_TO_DIE = 5;
 
@@ -116,7 +118,7 @@ function initialState({ index, planting, plant }: Placement): PlantState {
  * to `placements[k]`.
  */
 export function simulate(site: Site, placements: readonly Placement[], options: SimulationOptions): YearSnapshot[] {
-  const sunElevation = site.sunElevationDeg ?? 60;
+  const sunElevation = site.sunElevationDeg ?? DEFAULT_SUN_ELEVATION_DEG;
   const states = placements.map(initialState);
   const snapshots: YearSnapshot[] = [];
 

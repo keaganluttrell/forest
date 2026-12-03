@@ -1,6 +1,8 @@
 /** The CLI adapters and scripts/verify-sites.ts, run as child processes (plan 005, A3 and A5). */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -58,4 +60,26 @@ test("catalog show chicken prints its controls-pests-of edge", () => {
   assert.equal(r.status, 0, r.output);
   assert.ok(r.output.includes("animal, bird, livestock"), r.output);
   assert.ok(r.output.includes("Chicken controls-pests-of Apple"), r.output);
+});
+
+test("npm run view writes the page and says where", () => {
+  const dir = mkdtempSync(join(tmpdir(), "forest-view-"));
+  const out = join(dir, "page.html");
+  const r = run("src/adapters/cli/view.ts", ["--years", "5", "--out", out]);
+  assert.equal(r.status, 0, r.output);
+  assert.ok(r.output.includes(`Wrote ${out}`), r.output);
+  const html = readFileSync(out, "utf8");
+  assert.ok(html.startsWith("<!doctype html>"));
+  assert.ok(html.includes("Example backyard"));
+  rmSync(dir, { recursive: true });
+});
+
+test("npm run view exits 1 on an unknown plant id and writes nothing", () => {
+  const dir = mkdtempSync(join(tmpdir(), "forest-view-"));
+  const out = join(dir, "page.html");
+  const r = run("src/adapters/cli/view.ts", ["test/fixtures/bad-sites/sites/unknown-id/site.ts", "--out", out]);
+  assert.equal(r.status, 1, r.output);
+  assert.ok(r.output.includes('unknown plant id "not-a-plant"'), r.output);
+  assert.ok(!existsSync(out));
+  rmSync(dir, { recursive: true });
 });

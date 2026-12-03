@@ -1,6 +1,6 @@
 # 008: A 3D view of the forest growing
 
-**Status:** draft
+**Status:** done
 **Size:** large (a new module: a scene builder, a viewer page, and a CLI command)
 
 ## Goal
@@ -43,6 +43,7 @@ export interface SceneFrame {
     heightFt: number;
     spreadFt: number;
     light: number;        // 0–1, rounded to 0.01
+    shaded: boolean;      // present and light < minLight, on the unrounded light (see Decisions)
     firstHarvestYear: number | null;
   }[];
   events: string[];
@@ -89,7 +90,7 @@ Run `npm run check` after each step.
    - **Shapes by layer**, scaled each year from height and spread:
      - canopy and sub-canopy: a trunk cylinder with a dome crown on the upper part
      - shrub: an ellipsoid from the ground up
-     - herbaceous, groundcover and root: a low flattened disc
+     - herbaceous, groundcover and root: a cylinder at the plant's height and spread (see Decisions)
      - vine: a thin column
    - **Color** per plant id, in legend order. A plant with `light < minLight` (shaded) fades toward grey, matching the sim's `shaded` count.
    - **Dead plants** become a small grey stump (decision 4), so you can see where something failed. Plants not yet planted are hidden.
@@ -125,11 +126,11 @@ Run `npm run check` after each step.
    - Show the screenshots to the user.
 
 ## Done when
-- [ ] `npm run verify` passes, and the sim golden snapshot is unchanged (no sim math changed)
-- [ ] Tests added for: scene building (sizes, planting year, death, determinism), the HTML (pinned URLs with SRI, safe JSON, banner), and the CLI (writes a file, unknown id exits 1)
-- [ ] Docs updated: learn/08-modeling.md, README.md, CLAUDE.md, sites/README.md
-- [ ] Browser check done, with screenshots shared
-- [ ] `verify` agent: PASS
+- [x] `npm run verify` passes, and the sim golden snapshot is unchanged (no sim math changed)
+- [x] Tests added for: scene building (sizes, planting year, death, determinism), the HTML (pinned URLs with SRI, safe JSON, banner), and the CLI (writes a file, unknown id exits 1)
+- [x] Docs updated: learn/08-modeling.md, README.md, CLAUDE.md, sites/README.md
+- [x] Browser check done, with screenshots shared
+- [x] `verify` agent: PASS
 
 ## Open questions (recommendations first)
 1. **three.js source.** Recommended: CDN (jsdelivr), pinned to `0.170.0` with SRI hashes. The alternative, vendoring the files into the repo (about 1.3 MB), works offline but bloats the repo.
@@ -138,4 +139,19 @@ Run `npm run check` after each step.
 4. **Dead plants.** Recommended: a grey stump, so you see where things died. The alternative is that they vanish, and the events list says why.
 
 ## Decisions and changes
-(none yet)
+- 2026-12-03: The user approved the plan with all four recommendations: CDN three.js with SRI, a plain-JS viewer, output in `out/`, and stumps for dead plants.
+- Build, from the browser check (step 7):
+  - **Camera.** It now backs off to fit the tallest plant, because the 40 ft persimmons were cut off.
+  - **Stumps.** They're bigger and lighter, because they were hard to see.
+  - **Compass.** The "N" sprite hid behind the trees, so there's now an on-screen SVG compass that turns with the camera.
+- Build: the page also sets a **Content Security Policy** (inline scripts by sha256 hash, plus jsDelivr). It has a fallback message if three.js can't load (offline or failed integrity). Both are best-practice additions within the plan's scope.
+- Build: `DEFAULT_SUN_ELEVATION_DEG` is exported from `simulate.ts`, so the scene uses the same 60° default instead of repeating the number. The sim output is unchanged.
+- Browser check results:
+  - The page loads in Chromium 158 with no errors, and the integrity check passes.
+  - A wrong sha384 under a valid policy is refused ("Failed to find a valid digest"), and the fallback message shows.
+  - Clicking Persimmon 'Prok' at year 16 shows 38.5 ft, 100% light, and first harvest in year 5.
+- After the verify agent (PASS with four minor points), fixed:
+  - **Low layers.** They're drawn as a cylinder at the plant's true height and spread, not a fixed low disc. It's more honest: a sunchoke is 8 ft tall. The plan and learn/08 now say so.
+  - **`SceneFramePlant.shaded`.** Grey now uses the sim's unrounded light, so it always matches the summary's `shaded` count. Before, the viewer compared the rounded light.
+  - **WebGL failure.** If WebGL fails to start after three.js loads, the error box now shows instead of a blank page.
+  - **Scene test catalog.** The scene test builds its catalog the way the CLI does (`usdaPlantsSource(tsCatalogSource)`).
