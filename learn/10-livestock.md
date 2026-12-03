@@ -28,6 +28,13 @@ These are `toxic-to` edges, and each plant's cautions say the same thing:
 - **White oak → sheep**: tannins in the acorns, buds, and young leaves. Cattle and sheep are hit hardest, goats and swine less, and it usually takes about half the diet as oak (Cornell Weed ID). Feed hay when forage is short, and rake up acorns in mast years. Cattle aren't in the catalog, so their risk is in the oak's cautions only.
 - **White oak → chickens**: Arkansas Extension FSA3104 lists chickens among animals oaks can intermittently poison. It gives no dose or detail, so this edge is thin.
 
+Comfrey and daffodil are in the catalog too, but with no `toxic-to` edges, because no source checked names sheep, hogs, or chickens as poisoned by eating the plants. Their cautions say what is known for each animal:
+
+- **Daffodil**: all parts are poisonous, especially the bulbs. It "can cause poisoning in cattle" (Alberta Agriculture). Purdue says pets are primarily at risk from garden bulbs.
+- **Comfrey**: its alkaloids poison cattle and horses (Feedipedia). Feedipedia says fresh comfrey is palatable to sheep, pigs, and poultry, and pigs did fine on up to a fifth of their diet. Chicks dosed with an extract of a related comfrey showed signs of poisoning in a USDA lab study, but that's not the plant eaten.
+
+Fence both off while animals are in ([playbook 04](../playbooks/04-adding-livestock.md#plants-under-the-trees-toxicity)).
+
 ## Young trees
 
 Keep livestock off young trees until they're established, or protect them with electric fence (UMCA).
@@ -38,7 +45,7 @@ For the signs that each animal is ready, and how to protect the trees, see [play
 
 Every link above cites a source that was checked when it was added: Purdue, Cornell, Arkansas Extension, Oregon State, Feedipedia, a summary of Buehrer & Grieshop, UMCA, and USDA NAC. None of them is from Tennessee. These were left out because no source could be found or loaded: black walnut and any livestock, chickens eating dropped fruit or clover, hogs and chestnuts or persimmons, livestock toxicity for apple, and mulberry as fodder. A feral-swine caution waits until TWRA's wild hog page can be checked.
 
-Playbook 04 cites comfrey (Feedipedia) and daffodil (Alberta Agriculture) toxicity to livestock. The catalog doesn't record them yet.
+Comfrey's and daffodil's livestock cautions cite Feedipedia, Merck, Brown et al. 2016 (a USDA lab study in chicks), Alberta Agriculture, Purdue WS-9, the ASPCA, and NC State. None names sheep, hogs, or chickens as poisoned by eating the plants (Brown dosed chicks with an extract), so neither has an edge. Cattle aren't in the catalog, so their risk is in the cautions only.
 
 ## Why there are no stocking rates
 

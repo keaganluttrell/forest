@@ -55,6 +55,15 @@ Standard names, synonyms, native status by state, distribution maps, and Conserv
 
 [plants.usda.gov](https://plants.usda.gov/)
 
+### NC State Extension Gardener Plant Toolbox
+**Type:** extension database · **Fit:** medium (North Carolina, a near neighbor)
+
+Plant profiles with size, hardiness zones, light, bloom time, wildlife value, and poison severity and symptoms for people, pets, and horses.
+
+**Use it for:** height, spread, and zones in the catalog, such as white oak, shagbark hickory, and daffodil.
+
+[plants.ces.ncsu.edu](https://plants.ces.ncsu.edu/) · [Narcissus](https://plants.ces.ncsu.edu/plants/narcissus/) · [Narcissus pseudonarcissus](https://plants.ces.ncsu.edu/plants/narcissus-pseudonarcissus/)
+
 ### Lady Bird Johnson Wildflower Center: Native Plant Database
 **Type:** database · **Fit:** medium (national, Texas-based)
 

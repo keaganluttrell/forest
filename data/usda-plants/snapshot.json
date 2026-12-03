@@ -2629,6 +2629,26 @@
       "characteristics": []
     },
     {
+      "unit": "daffodil",
+      "query": "Narcissus pseudonarcissus",
+      "checklistRows": [
+        {
+          "symbol": "NAPS",
+          "synonymSymbol": "",
+          "scientificNameWithAuthor": "Narcissus pseudonarcissus L.",
+          "commonName": "daffodil",
+          "family": "Liliaceae"
+        }
+      ],
+      "profile": {
+        "Id": 28954,
+        "Symbol": "NAPS",
+        "AcceptedId": 28954,
+        "HasCharacteristics": false
+      },
+      "characteristics": []
+    },
+    {
       "unit": "elderberry",
       "query": "Sambucus canadensis",
       "checklistRows": [

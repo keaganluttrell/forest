@@ -84,14 +84,19 @@ Sources are in each section below.
 
 **Our choice:** fence off the comfrey and daffodil strips while any animals are in, chickens included. Poultry find fresh comfrey leaves palatable *(Feedipedia)*.
 
+The catalog records both, with no `toxic-to` edges, because no source names sheep, hogs, or chickens as poisoned by eating the plants (`npm run catalog -- show daffodil`, `npm run catalog -- show comfrey`).
+
 - **Daffodil (*Narcissus*):**
   - "Can cause poisoning in cattle". All parts are poisonous, especially the bulbs *(Alberta Agriculture)*.
   - Toxic to dogs, cats, and horses *(ASPCA)*.
-  - Chickens and pigs: no extension or vet source found. Cornell's livestock database has no *Narcissus* entry (checked 2026-12-03).
+  - Pets are primarily at risk from garden bulbs, and are more likely to meet them than livestock are *(Purdue WS-9)*. A small dose gives few or no signs; a large one causes vomiting, abdominal pain, diarrhea, and dehydration *(Merck)*.
+  - Sheep, hogs, and chickens: no extension or vet source names them. Cornell's livestock database has no *Narcissus* entry (checked 2026-12-03).
 - **Comfrey (*Symphytum × uplandicum*, the catalog's comfrey):**
   - Feedipedia says it "can be considered as a toxic plant". Its pyrrolizidine alkaloids "cause acute necrosis of liver and lungs in cattle and horses" *(Feedipedia)*.
   - The fresh leaves are palatable to pigs and poultry. Grazing stock don't relish it, because of its hairy leaves. Feedipedia also notes that feeding trials with Russian comfrey "do not mention toxicity issues" *(Feedipedia)*.
-  - Merck, on these alkaloids in general (it doesn't name comfrey): cattle and pigs are among the most susceptible, young growing animals most of all, and signs may not show for weeks or months *(Merck)*.
+  - Freshly cut comfrey is "very palatable to sheep". Gilts fed up to 20% of their diet kept their feed efficiency and growth *(Feedipedia)*.
+  - Merck, on these alkaloids in general (it doesn't name comfrey): cattle and pigs are among the most susceptible, young growing animals most of all, and signs may not show for weeks or months. Sheep need about 20 times more plant material than cattle before a fatal poisoning *(Merck)*.
+  - Chicks dosed by mouth with an alkaloid extract of common comfrey (*S. officinale*) showed signs of poisoning *(Brown et al. 2016)*. That's an extract of a related species, not the plant eaten.
 - **Oak (*Quercus*):** acorns drop where the animals graze. Cattle and sheep are hit hardest, and acorns should be raked out of pastures in mast years *(Cornell Weed ID)*; oaks can also intermittently poison chickens *(Arkansas FSA3104)*.
 
 ## Watch for
@@ -119,6 +124,9 @@ Write it in `journal/` or `sites/<name>/observations.md`.
 - University of Missouri Center for Agroforestry, *Agroforestry: An Integration of Land Use Practices* (AF1001), p. 4. [PDF](https://extension.missouri.edu/media/wysiwyg/Extensiondata/Pub/pdf/agguides/agroforestry/af1001.pdf)
 - Tran G., "Russian comfrey (*Symphytum × uplandicum*)", Feedipedia (2015). Non-commercial use with attribution. [Web page](https://www.feedipedia.org/node/92)
 - Bildfell, "Pyrrolizidine Alkaloidosis in Animals", *Merck Veterinary Manual*. © Merck; quoted only. [Web page](https://www.merckvetmanual.com/toxicology/pyrrolizidine-alkaloidosis/pyrrolizidine-alkaloidosis-in-animals)
+- "Poisonous Houseplants and Ornamentals" (table), *Merck Veterinary Manual*: *Narcissus* (checked 2026-12-03). © Merck; quoted only. [Web page](https://www.merckvetmanual.com/multimedia/table/poisonous-houseplants-and-ornamentals)
+- Goetz, Jordan, McCain & Su, *Indiana Plants Poisonous to Livestock and Pets*, Purdue Extension WS-9: bulb-bearing plants (checked 2026-12-03). [PDF](https://ag.purdue.edu/btny/purdueweedscience/wp-content/uploads/2021/01/WS-9.pdf)
+- Brown et al., "The comparative toxicity of a reduced, crude comfrey (*Symphytum officinale*) alkaloid extract and the pure, comfrey-derived pyrrolizidine alkaloids, lycopsamine and intermedine in chicks", *Journal of Applied Toxicology* 36(5):716–725 (2016), doi:10.1002/jat.3205. Abstract read. [PubMed](https://pubmed.ncbi.nlm.nih.gov/26177929/)
 - Government of Alberta, "Poisonous Outdoor Plants – Garden Plants: Flowers", Agdex 13351 (Nov 2010): Daffodil, Narcissus. [Web page](https://www1.agric.gov.ab.ca/$department/deptdocs.nsf/all/agdex13351)
 - ASPCA, "Daffodil". [Web page](https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/daffodil)
 - Cornell University Animal Science, "Plants Poisonous to Livestock" database: searched for *Narcissus* and daffodil (checked 2026-12-03).

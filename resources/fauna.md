@@ -170,11 +170,11 @@ Joseph Orefice (2016) on pigs in wooded pastures: root damage that shows years l
 ### Merck Veterinary Manual: Pyrrolizidine Alkaloidosis in Animals
 **Type:** veterinary reference · **Fit:** medium (general)
 
-Which livestock are most susceptible to pyrrolizidine alkaloids, and how slowly the poisoning shows. It doesn't name comfrey. © Merck; quote only.
+Which livestock are most susceptible to pyrrolizidine alkaloids, and how slowly the poisoning shows. It doesn't name comfrey. Its table of poisonous houseplants and ornamentals covers daffodil (*Narcissus*) for animals in general, with no livestock named. © Merck; quote only.
 
-**Use it for:** the comfrey caution in [playbook 04](../playbooks/04-adding-livestock.md).
+**Use it for:** the comfrey and daffodil cautions in the catalog and [playbook 04](../playbooks/04-adding-livestock.md).
 
-[Pyrrolizidine Alkaloidosis in Animals](https://www.merckvetmanual.com/toxicology/pyrrolizidine-alkaloidosis/pyrrolizidine-alkaloidosis-in-animals)
+[Pyrrolizidine Alkaloidosis in Animals](https://www.merckvetmanual.com/toxicology/pyrrolizidine-alkaloidosis/pyrrolizidine-alkaloidosis-in-animals) · [Poisonous Houseplants and Ornamentals](https://www.merckvetmanual.com/multimedia/table/poisonous-houseplants-and-ornamentals)
 
 ### Alberta Agriculture: Poisonous Outdoor Plants (Agdex 13351)
 **Type:** government extension · **Fit:** low (Alberta, Canada)
@@ -184,3 +184,21 @@ Garden flowers that poison people and animals, with the poisonous parts. © Gove
 **Use it for:** daffodil toxicity to cattle.
 
 [Garden Plants: Flowers](https://www1.agric.gov.ab.ca/$department/deptdocs.nsf/all/agdex13351)
+
+### Purdue Extension WS-9: Indiana Plants Poisonous to Livestock and Pets
+**Type:** extension · **Fit:** medium (Indiana)
+
+Goetz, Jordan, McCain & Su: plants by group, with the animals affected, signs, first aid, and prevention. Its garden-bulb group includes daffodil: pets are primarily at risk, and cattle have been poisoned by iris.
+
+**Use it for:** daffodil toxicity, and why no livestock edge is recorded for it.
+
+[WS-9 (PDF)](https://ag.purdue.edu/btny/purdueweedscience/wp-content/uploads/2021/01/WS-9.pdf)
+
+### Brown et al. 2016: comfrey alkaloid extract in chicks
+**Type:** research (USDA-ARS Poisonous Plant Research Laboratory) · **Fit:** low (lab study)
+
+Chicks dosed by mouth with an alkaloid extract of common comfrey (*Symphytum officinale*) showed clinical signs of poisoning, and the extract was more toxic than its purified alkaloids. It's an extract of a related species, not the plant eaten, so the catalog records no comfrey → chicken edge from it. Only the US government authors' contributions are public domain, per the PubMed record; some authors are at Utah State. Nothing is quoted from it. Journal of Applied Toxicology 36(5):716–725, doi:10.1002/jat.3205.
+
+**Use it for:** what is known about comfrey and chickens.
+
+[PubMed 26177929](https://pubmed.ncbi.nlm.nih.gov/26177929/)
