@@ -58,7 +58,7 @@ You've done [01](01-goals-and-first-look.md): the keyline is marked and the rows
 - [ ] Deer: a deer fence goes up before planting. Without one, have tree shelters on hand for planting day *(Savanna p. 66)*. Shepard's cheap option: eggs and water sprayed on the trees repel deer as well as Sepp Holzer's bone sauce *(Shepard (Stallings))*.
 - [ ] Plant comfrey and daffodils under the trees. They "suppress grass and rodents below trees" and draw pollinators just before apples bloom *(Shepard (Stallings))*.
   - Comfrey is in the catalog (`npm run catalog -- show comfrey`). Its cautions: don't eat it, and any root piece regrows.
-  - Daffodils (*Narcissus*) are toxic to dogs, cats, and horses, and the bulbs are the most poisonous part *(ASPCA)*. Toxicity to chickens, pigs, and cattle wasn't checked; do that before playbook 04 puts animals under these trees.
+  - Daffodils (*Narcissus*) are toxic to dogs, cats, and horses, and the bulbs are the most poisonous part *(ASPCA)*. For livestock, see [04's toxicity section](04-adding-livestock.md#plants-under-the-trees-toxicity).
   - Neither is on the [TN-IPC](../resources/flora.md#tennessee-invasive-plant-council-tn-ipc) invasive list (checked 2026-12-02).
 
 **First growing season**
@@ -67,7 +67,7 @@ You've done [01](01-goals-and-first-look.md): the keyline is marked and the rows
 
 - [ ] No scheduled weeding. The sheet mulch is the weed control, and later the animals are.
 - [ ] No watering after planting day.
-- [ ] Journal deaths by variety. The survivors tell you what to plant next.
+- [ ] Journal deaths by variety. The survivors tell you what to plant next ([03](03-establishment-years.md)).
 - Contrast: Savanna waters weekly through the first season unless about 1 in. of rain falls each week, and starts weed control within a few days of planting *(Savanna p. 77)*.
 
 **Alleys**
@@ -76,7 +76,7 @@ You've done [01](01-goals-and-first-look.md): the keyline is marked and the rows
 
 **Animals**
 
-- [ ] **Our choice:** animals come in when the system can take them, not after a fixed number of years. Some disturbance is wanted. One possible order: chickens, then pigs, then cattle. [04](README.md#stage-map) will cover it (not written yet).
+- [ ] **Our choice:** animals come in when the system can take them, not after a fixed number of years. Some disturbance is wanted. One possible order: chickens, then pigs, then cattle. [04](04-adding-livestock.md) covers it.
 - [ ] Know the damage risks:
   - Tuskegee says trees take about three to four years to get tall enough for livestock *(Tuskegee p. 13)*, and to graze only once trees can resist damage *(Tuskegee p. 74)*.
   - Chickens' scratching can damage tree roots *(Tuskegee p. 42)*.

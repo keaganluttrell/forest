@@ -30,9 +30,13 @@ These are `toxic-to` edges, and each plant's cautions say the same thing:
 
 Keep livestock off young trees until they're established, or protect them with electric fence (UMCA).
 
+For the signs that each animal is ready, and how to protect the trees, see [playbook 04](../playbooks/04-adding-livestock.md).
+
 ## What's sourced, and what isn't
 
-Every link above cites a source that was checked when it was added: Purdue, Cornell, Oregon State, Feedipedia, a summary of Buehrer & Grieshop, UMCA, and USDA NAC. None of them is from Tennessee. These were left out because no source could be found or loaded: comfrey and hogs or chickens, black walnut and any livestock, chickens eating dropped fruit or clover, hogs and chestnuts or persimmons, livestock toxicity for apple, and mulberry as fodder. A feral-swine caution waits until TWRA's wild hog page can be checked.
+Every link above cites a source that was checked when it was added: Purdue, Cornell, Oregon State, Feedipedia, a summary of Buehrer & Grieshop, UMCA, and USDA NAC. None of them is from Tennessee. These were left out because no source could be found or loaded: black walnut and any livestock, chickens eating dropped fruit or clover, hogs and chestnuts or persimmons, livestock toxicity for apple, and mulberry as fodder. A feral-swine caution waits until TWRA's wild hog page can be checked.
+
+Playbook 04 cites comfrey (Feedipedia) and daffodil (Alberta Agriculture) toxicity to livestock. The catalog doesn't record them yet.
 
 ## Why there are no stocking rates
 

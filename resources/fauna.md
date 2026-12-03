@@ -127,6 +127,51 @@ Miller, Witmer, and Brewer (2021): moveable chicken flocks in an apple orchard. 
 
 The animal feed resources database of INRAE, CIRAD, AFZ, and FAO. Reproduction is encouraged for non-commercial use, with attribution.
 
-**Use it for:** Jerusalem artichoke as pig feed.
+**Use it for:** Jerusalem artichoke as pig feed, and comfrey's toxicity and palatability to livestock.
 
-[Jerusalem artichoke](https://www.feedipedia.org/node/544)
+[Jerusalem artichoke](https://www.feedipedia.org/node/544) · [Russian comfrey](https://www.feedipedia.org/node/92)
+
+### Hamilton (ed.): Silvopasture handbook
+**Type:** extension · **Fit:** medium (southern pines)
+
+*Silvopasture: Establishment & management principles for pine forests in the Southeastern United States* (USDA National Agroforestry Center, 2008). When trees can take livestock, and how to rotate. Written for pines, not hardwoods.
+
+**Use it for:** readiness signs and move timing in [playbook 04](../playbooks/04-adding-livestock.md).
+
+[PDF](https://fs.usda.gov/nac/assets/documents/morepublications/silvopasturehandbook.pdf)
+
+### Fike et al. 2004: Considerations for establishing and managing silvopastures
+**Type:** research review · **Fit:** medium (hardwoods; Virginia Tech lead author)
+
+*Forage and Grazinglands*, doi:10.1094/FG-2004-1209-01-RV. Protecting young trees from livestock, and what tubes, cages, fences, and repellents can and can't do. © Plant Management Network; quote only.
+
+**Use it for:** tree protection and introducing livestock in [playbook 04](../playbooks/04-adding-livestock.md).
+
+[PDF (Virginia Tech copy)](https://ext.vt.edu/content/dam/ext_vt_edu/topics/agriculture/silvopasture/files/silvopastures-considerations.pdf)
+
+### Cornell Small Farms: Pigs 'n Trees
+**Type:** practitioner · **Fit:** medium (New York and New England)
+
+Joseph Orefice (2016) on pigs in wooded pastures: root damage that shows years later, short rotations, and grazing only on mast.
+
+**Use it for:** when to bring pigs in and how long to leave them.
+
+[Pigs 'n Trees](https://smallfarms.cornell.edu/2016/01/pigs-n-trees)
+
+### Merck Veterinary Manual: Pyrrolizidine Alkaloidosis in Animals
+**Type:** veterinary reference · **Fit:** medium (general)
+
+Which livestock are most susceptible to pyrrolizidine alkaloids, and how slowly the poisoning shows. It doesn't name comfrey. © Merck; quote only.
+
+**Use it for:** the comfrey caution in [playbook 04](../playbooks/04-adding-livestock.md).
+
+[Pyrrolizidine Alkaloidosis in Animals](https://www.merckvetmanual.com/toxicology/pyrrolizidine-alkaloidosis/pyrrolizidine-alkaloidosis-in-animals)
+
+### Alberta Agriculture: Poisonous Outdoor Plants (Agdex 13351)
+**Type:** government extension · **Fit:** low (Alberta, Canada)
+
+Garden flowers that poison people and animals, with the poisonous parts. © Government of Alberta.
+
+**Use it for:** daffodil toxicity to cattle.
+
+[Garden Plants: Flowers](https://www1.agric.gov.ab.ca/$department/deptdocs.nsf/all/agdex13351)
