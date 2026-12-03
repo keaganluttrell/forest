@@ -6,7 +6,7 @@ Food forest learning, simulation, and planning repo for **Middle Tennessee (USDA
 - Coordinates: feet, x = east, y = south (north is smaller y). Shadows fall north.
 - The simulation is a teaching model. Document any new mechanic and its limits in `learn/08-modeling.md`.
 - `npm run sim` runs the example site; `npm run catalog -- check <pattern>` checks a pattern; `npm run verify` is the full gate (typecheck, tests, every site).
-- `npm run usda:fetch` refreshes `data/usda-plants/snapshot.json` from USDA PLANTS. It needs network access (the cloud container can't run it).
+- `npm run usda:fetch` refreshes `data/usda-plants/snapshot.json` from USDA PLANTS. It needs network access to plants.usda.gov and plantsservices.sc.egov.usda.gov.
 
 ## Architecture: ports and adapters
 
@@ -71,7 +71,7 @@ Match the process to the size of the change:
 - Use established vocabulary instead of inventing it: *Edible Forest Gardens* for layers, functions, and guild types; USDA PLANTS Characteristics for plant properties; GloBI / Relations Ontology for interaction kinds; USDA NAC for farm-scale practices. Record each mapping in `src/domain/vocabulary.ts`.
 - External IDs (USDA symbol, GBIF key) come from an importer or a checked lookup. Never guess them.
 - Record each source's license in its `Source` entry. Confirm PFAF's terms before importing, and check GloBI's per source dataset.
-- The cloud container can't reach these sites (the proxy blocks them). Imports run where the user has set up access.
+- Imports need network access to the source. The USDA PLANTS hosts were reachable from the cloud container on 2026-12-03; others (PFAF, GloBI, GBIF) are untested. Check the host is reachable before running an import.
 
 **Docs**
 - Short pages, plain language, Middle TN examples.

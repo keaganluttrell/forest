@@ -114,7 +114,7 @@ That's lossy: "Late Spring" becomes May only. It's also the national picture, no
 
 **The shade-label quirk.** USDA documents Shade Tolerance as Intolerant / Intermediate / Tolerant, but the data service returns Low / Medium / High, **inverted**: High means intolerant, Low means tolerant. The adapter maps both sets, and a test checks that black walnut comes out intolerant and pawpaw tolerant.
 
-**Refreshing.** `npm run usda:fetch` downloads the checklist (cached in `data/usda-plants/cache/`, not committed), fetches each plant from USDA's data service, and rewrites the snapshot. It needs network access. A plant whose name has no single match is skipped, and the fetch ends with a "Skipped N plants" report that gives each reason. The 2026-12-02 fetch skipped one plant, thornless blackberry (genus-level name). The service is undocumented, so the fetch stops on any unexpected response instead of writing a bad snapshot. Review the diff before committing it.
+**Refreshing.** `npm run usda:fetch` downloads the checklist (cached in `data/usda-plants/cache/`, not committed), fetches each plant from USDA's data service, and rewrites the snapshot. It needs network access. A plant whose name has no single match is skipped, and the fetch ends with a "Skipped N plants" report that gives each reason. The 2026-12-03 fetch skipped one plant, thornless blackberry (genus-level name). The service is undocumented, so the fetch stops on any unexpected response instead of writing a bad snapshot. Review the diff before committing it.
 
 ## Adding to the catalog
 

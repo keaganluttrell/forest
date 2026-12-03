@@ -378,17 +378,18 @@ test("apple is matched through the misapplied name: symbol only, no USDA propert
 
 test("every plant but thornless blackberry has a USDA symbol", () => {
   const plants = real.units.filter(isPlant);
-  assert.equal(plants.length, 20);
+  assert.equal(plants.length, 21);
   const without = plants.filter((p) => p.externalIds.usdaSymbol === undefined).map((p) => p.id);
   assert.deepEqual(without, ["thornless-blackberry"]);
-  assert.equal(snap.plants.length, 19);
+  assert.equal(snap.plants.length, 20);
   assert.ok(!snap.plants.some((e) => e.unit === "thornless-blackberry"));
 });
 
-test("wild bergamot and comfrey match accepted names; elderberry matches through a synonym", () => {
+test("wild bergamot, comfrey, and American hazelnut match accepted names; elderberry matches through a synonym", () => {
   const cases: [string, string, string][] = [
     ["wild-bergamot", "MOFI", "accepted"],
     ["comfrey", "SYUP", "accepted"],
+    ["american-hazelnut", "COAM3", "accepted"],
     ["elderberry", "SANIC4", "synonym"],
   ];
   for (const [id, symbol, status] of cases) {

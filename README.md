@@ -40,7 +40,7 @@ resources/             Annotated sources: people, books, organizations, flora, f
 src/
   domain/              The model: Unit, Relationship, Rule, Pattern, Check, and Site with its design checks (pure, no I/O)
   ports/               Interfaces the domain needs from outside (CatalogSource)
-  adapters/            ts-catalog (20 plants for Middle TN, mostly natives, plus guilds as patterns), usda-plants (`npm run usda:fetch`),
+  adapters/            ts-catalog (21 plants for Middle TN, mostly natives, plus guilds as patterns), usda-plants (`npm run usda:fetch`),
                        sites (loads and shape-checks a site.ts), cli (`npm run catalog`, `npm run sim`)
   sim/simulate.ts      Yearly growth and shade model (pure; imports only domain/)
   sim/render.ts        ASCII map and tables
