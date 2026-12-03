@@ -31,6 +31,7 @@ Get a soil test before adding lime, sulfur, or fertilizer. The **[UT Soil, Plant
 Middle TN gets **about 50 inches of rain a year**, but it's uneven. Winter and spring are wet, and **late summer droughts (Aug–Sept) are common**. Young trees can die of drought in their first two summers even in a "wet" state.
 
 - **Water deeply in years 1–2.** About 5 gallons per young tree per week in dry spells, slowly, at the root zone.
+- **The playbooks take the other road (STUN).** Water each tree in once on planting day, never after, and keep the survivors ([playbook 02](../playbooks/02-first-planting.md)). Watering deeply, above, is the conventional option.
 - **Mulch** cuts evaporation dramatically.
 - **Slow, spread, sink.** On slopes, use swales on contour or simple berms to hold runoff long enough for it to soak in.
 - **Watch for ponding.** Heavy clay and fragipan soils (common on the Highland Rim) perch water. Most fruit trees hate wet feet. Plant on low mounds, or use wet-tolerant species (elderberry, pawpaw near creek bottoms, persimmon).

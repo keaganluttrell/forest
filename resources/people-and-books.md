@@ -8,7 +8,7 @@ Books are listed by author, title, and year, which is enough to find them at a l
 Shepard coined **restoration agriculture**: commercial-scale farming with tree crops and livestock, modeled on oak savanna. He farms New Forest Farm in Viola, Wisconsin, a former row-crop farm turned into perennial polycultures of chestnut, hazelnut, apple, and grazing animals.
 
 - *Restoration Agriculture: Real-World Permaculture for Farmers* (Acres U.S.A., 2013)
-- *Water for Any Farm* (Acres U.S.A.)
+- *Water for Any Farm* (Acres U.S.A.). Not read yet.
 
 **Use it for:** the clearest model of a food forest as a *business*: alley rows on contour, mechanical harvest, livestock under trees, staple crops (nuts) rather than snacks. It feeds the later strategy and finance work directly.
 
@@ -24,6 +24,21 @@ Shepard coined **restoration agriculture**: commercial-scale farming with tree c
 **Use it for:** Shepard's order of work until the book is read.
 
 [Notes (Interdependent Web)](https://www.interdependentweb.com/es/node/27)
+
+## P. A. Yeomans: Keyline
+**Type:** practitioner · **Fit:** low (semi-arid Australia) / medium (method)
+
+Yeomans developed the Keyline system in Australia through the 1950s and 1960s, for semi-arid, pastured land. It combines ponds, irrigation ditches, and a special subsoiling plow ([Savanna](organizations.md#perennial-pathways-planting-tree-crops-2018) p. 16). Shepard taught his scale of permanence ([Stallings' notes](#ben-stallings-notes-from-shepards-class-2014)).
+
+- *The Challenge of Landscape* (1958). Free online, offered with Allan Yeomans' permission. The Keyline scale of permanence is ch. IV; the keypoint and keyline cultivation are ch. VI.
+- *The City Forest* (1971). Free online, with permission.
+- *Water for Every Farm*. Not read yet.
+
+**Use it for:** the keypoint, the keyline, and the scale of permanence in [playbook 01](../playbooks/01-goals-and-first-look.md).
+
+**Watch out:** his claims, such as erosion being "not a factor" under Keyline cultivation, are a practitioner's, not tested results. Field trials of the keyline plow found small, soil-dependent effects (see the evidence box in [playbook 01](../playbooks/01-goals-and-first-look.md)).
+
+[*The Challenge of Landscape* (PDF)](https://yeomansplow.com.au/wp-content/uploads/2026/06/The-Challenge-of-Landscape-compressed.pdf) · [*The City Forest* (PDF)](https://yeomansplow.com.au/wp-content/uploads/2026/06/The-City-Forest.pdf)
 
 ## J. Russell Smith: *Tree Crops: A Permanent Agriculture* (1929)
 **Type:** practitioner · **Fit:** medium

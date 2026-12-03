@@ -65,6 +65,15 @@ Tennessee's land-grant extension service, with an office in every county. Use it
 
 [utextension.tennessee.edu](https://utextension.tennessee.edu/) · [Soil, Plant and Pest Center](https://soillab.tennessee.edu/)
 
+## TN Division of Forestry: East Tennessee Nursery
+**Type:** state nursery · **Fit:** high
+
+The Tennessee Department of Agriculture's Division of Forestry grows native hardwood, pine, and shrub seedlings at its East Tennessee Nursery and sells them in bulk, to individuals too. The seedlings are "grown from seed collected within 50 miles of Tennessee's borders." Orders for the 2026–27 season run Sept 1, 2026 to Mar 15, 2027. Pickup is free in Jan–Mar at the nursery or a regional cooler, one of them in Cannon County. Some species sell only in lots of 25.
+
+**Use it for:** cheap, local-seed native stock in bulk: oaks, hickories, black walnut, persimmon, pawpaw, American hazelnut, elderberry ([playbook 02](../playbooks/02-first-planting.md)). Stock changes through the season, so check the store.
+
+[News release (Aug 31, 2026)](https://www.tn.gov/agriculture/news/2026/8/31/division-of-forestry-nursery-opens-for-tree-seedling-orders-sept--1.html) · [Seedling store](https://store.planttntrees.tn.gov/) · [Order and pickup info](https://store.planttntrees.tn.gov/order-pickup-info/)
+
 ## USDA National Agroforestry Center (NAC)
 **Type:** research + extension · **Fit:** medium (national)
 

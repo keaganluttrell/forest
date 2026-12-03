@@ -50,7 +50,7 @@ The **plant table** shows each plant's height, spread, and light in the last yea
 - **Out of bounds:** an error for a planting outside the site.
 - **Pollination:** a warning when a plant has no partner, judged on the full plan (every planting, whatever its `plantedYear`).
 - **Juglone:** an error for a juglone-sensitive plant within a juglone producer's mature spread. It uses the catalog's `juglone-harm` rule to decide who is harmed.
-- **Crowding:** a warning when two woody plants on the same layer overlap more than 30% at maturity. Woody means canopy, sub-canopy, or shrub, the same definition the rules use. Vines are excluded: maypop dies back each winter, and two vines on one trellis are normal.
+- **Crowding:** a warning when two woody plants on the same layer overlap more than 30% at maturity. Woody means canopy, sub-canopy, or shrub, the same definition the rules use. Vines are excluded: maypop dies back each winter, and two vines on one trellis are normal. Expect this warning when you plant tight on purpose to thin later ([playbook 02](../playbooks/02-first-planting.md)).
 
 ## What it ignores (on purpose, for now)
 
