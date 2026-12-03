@@ -91,9 +91,18 @@ Purdue's toxic plant exhibit: each plant's affected species, toxic parts, and wh
 
 Pasture trees that poison livestock, with the species affected and the riskiest conditions.
 
-**Use it for:** plum (Prunus) and elderberry toxicity to sheep.
+**Use it for:** plum (Prunus), elderberry, and oak (Quercus) toxicity to sheep.
 
 [Poisonous Trees of Pasture](https://blogs.cornell.edu/weedid/poisonoustreesofpasture)
+
+### Arkansas Extension FSA3104: Acorn Poisoning in Cattle
+**Type:** extension · **Fit:** medium (Arkansas)
+
+Jeremy Powell, an Arkansas Extension veterinarian: signs, treatment, and prevention of acorn poisoning in cattle. Notes that oaks can also intermittently poison chickens, goats, and horses.
+
+**Use it for:** oak toxicity to chickens.
+
+[FSA3104](https://www.uaex.uada.edu/publications/pdf/FSA-3104.pdf)
 
 ### Cornell Small Farms: Pasture Bloat in Sheep
 **Type:** practitioner · **Fit:** medium (New York)

@@ -25,6 +25,8 @@ These are `toxic-to` edges, and each plant's cautions say the same thing:
 - **White clover → sheep**: bloat (Purdue).
 - **American plum → sheep**: the leaves hold cyanogenic glycosides. Wilted leaves are the most toxic: Cornell Weed ID names trees stressed by drought or frost.
 - **Elderberry → sheep**: all parts are poisonous, especially new growth and wilted plants (Cornell). The elderberry entry notes that it "loves the moist spots and creek edges common in Middle TN", so check paddock edges along creeks for it.
+- **White oak → sheep**: tannins in the acorns, buds, and young leaves. Cattle and sheep are hit hardest, goats and swine less, and it usually takes about half the diet as oak (Cornell Weed ID). Feed hay when forage is short, and rake up acorns in mast years. Cattle aren't in the catalog, so their risk is in the oak's cautions only.
+- **White oak → chickens**: Arkansas Extension FSA3104 lists chickens among animals oaks can intermittently poison. It gives no dose or detail, so this edge is thin.
 
 ## Young trees
 
@@ -34,7 +36,7 @@ For the signs that each animal is ready, and how to protect the trees, see [play
 
 ## What's sourced, and what isn't
 
-Every link above cites a source that was checked when it was added: Purdue, Cornell, Oregon State, Feedipedia, a summary of Buehrer & Grieshop, UMCA, and USDA NAC. None of them is from Tennessee. These were left out because no source could be found or loaded: black walnut and any livestock, chickens eating dropped fruit or clover, hogs and chestnuts or persimmons, livestock toxicity for apple, and mulberry as fodder. A feral-swine caution waits until TWRA's wild hog page can be checked.
+Every link above cites a source that was checked when it was added: Purdue, Cornell, Arkansas Extension, Oregon State, Feedipedia, a summary of Buehrer & Grieshop, UMCA, and USDA NAC. None of them is from Tennessee. These were left out because no source could be found or loaded: black walnut and any livestock, chickens eating dropped fruit or clover, hogs and chestnuts or persimmons, livestock toxicity for apple, and mulberry as fodder. A feral-swine caution waits until TWRA's wild hog page can be checked.
 
 Playbook 04 cites comfrey (Feedipedia) and daffodil (Alberta Agriculture) toxicity to livestock. The catalog doesn't record them yet.
 

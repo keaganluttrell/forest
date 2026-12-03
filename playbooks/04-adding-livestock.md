@@ -92,6 +92,7 @@ Sources are in each section below.
   - Feedipedia says it "can be considered as a toxic plant". Its pyrrolizidine alkaloids "cause acute necrosis of liver and lungs in cattle and horses" *(Feedipedia)*.
   - The fresh leaves are palatable to pigs and poultry. Grazing stock don't relish it, because of its hairy leaves. Feedipedia also notes that feeding trials with Russian comfrey "do not mention toxicity issues" *(Feedipedia)*.
   - Merck, on these alkaloids in general (it doesn't name comfrey): cattle and pigs are among the most susceptible, young growing animals most of all, and signs may not show for weeks or months *(Merck)*.
+- **Oak (*Quercus*):** acorns drop where the animals graze. Cattle and sheep are hit hardest, and acorns should be raked out of pastures in mast years *(Cornell Weed ID)*; oaks can also intermittently poison chickens *(Arkansas FSA3104)*.
 
 ## Watch for
 
@@ -121,4 +122,6 @@ Write it in `journal/` or `sites/<name>/observations.md`.
 - Government of Alberta, "Poisonous Outdoor Plants – Garden Plants: Flowers", Agdex 13351 (Nov 2010): Daffodil, Narcissus. [Web page](https://www1.agric.gov.ab.ca/$department/deptdocs.nsf/all/agdex13351)
 - ASPCA, "Daffodil". [Web page](https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/daffodil)
 - Cornell University Animal Science, "Plants Poisonous to Livestock" database: searched for *Narcissus* and daffodil (checked 2026-12-03).
+- Cornell Weed Identification, "Poisonous Trees of Pasture": Oak spp. (checked 2026-12-03). [Web page](https://blogs.cornell.edu/weedid/poisonoustreesofpasture)
+- Jeremy Powell, *Acorn Poisoning in Cattle*, University of Arkansas Cooperative Extension FSA3104. [PDF](https://www.uaex.uada.edu/publications/pdf/FSA-3104.pdf)
 - Repo pages: [02](02-first-planting.md), [03](03-establishment-years.md), [learn/10](../learn/10-livestock.md).

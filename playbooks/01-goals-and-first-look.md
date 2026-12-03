@@ -66,7 +66,7 @@ You have land (or a lease), and nothing is planted yet.
    - **Hickory**: *Prunus*, persimmon, pawpaw, berries, grape, fungi, forage, animals.
    - **Black walnut**: *Prunus*, berries, grapes, fungi, forage, livestock. Still run the sim's juglone check ([learn/08](../learn/08-modeling.md#design-checks)).
 
-The catalog has no oak or hickory yet. Tallamy's "keystone plants" are a different idea: the native plants that host the most caterpillars. See [resources/fauna.md](../resources/fauna.md) for that related list.
+The catalog has white oak and shagbark hickory (`npm run catalog -- show white-oak`). Tallamy's "keystone plants" are a different idea: the native plants that host the most caterpillars. See [resources/fauna.md](../resources/fauna.md) for that related list.
 
 **Water and keyline (before the first planting)**
 

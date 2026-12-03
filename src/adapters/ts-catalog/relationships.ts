@@ -34,6 +34,11 @@ export const sources: Source[] = [
     url: "https://blogs.cornell.edu/weedid/poisonoustreesofpasture",
   },
   {
+    id: sourceId("uaex-fsa3104"),
+    title: "University of Arkansas Cooperative Extension FSA3104: Acorn Poisoning in Cattle (Jeremy Powell)",
+    url: "https://www.uaex.uada.edu/publications/pdf/FSA-3104.pdf",
+  },
+  {
     id: sourceId("cornell-small-farms-sheep-bloat"),
     title: "Cornell Small Farms: Pasture Bloat in Sheep (Ulf Kintzel, 2010)",
     url: "https://smallfarms.cornell.edu/2010/10/pasture-bloat-in-sheep/",
@@ -116,6 +121,22 @@ export const relationships: Relationship[] = [
     effect: "harms",
     why: "All parts of elderberry are poisonous to sheep, especially new growth and wilted plants.",
     evidence: { level: "extension", source: sourceId("cornell-weed-id-poisonous-trees") },
+  },
+  {
+    from: unitId("white-oak"),
+    to: unitId("sheep"),
+    kind: "toxic-to",
+    effect: "harms",
+    why: "Oak tannins in acorns, buds, and young leaves poison sheep, usually when oak makes up about half the diet. Feed hay when forage is short, and rake up acorns in mast years.",
+    evidence: { level: "extension", source: sourceId("cornell-weed-id-poisonous-trees") },
+  },
+  {
+    from: unitId("white-oak"),
+    to: unitId("chicken"),
+    kind: "toxic-to",
+    effect: "harms",
+    why: "Arkansas Extension FSA3104 lists chickens among animals oaks can intermittently poison (genus-level; no dose or detail given).",
+    evidence: { level: "extension", source: sourceId("uaex-fsa3104") },
   },
   {
     from: unitId("chicken"),

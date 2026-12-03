@@ -127,7 +127,7 @@ test("every livestock edge cites a recorded source", () => {
   const livestock = new Set<string>(catalog.units.filter(isLivestock).map((u) => u.id));
   const sources = new Set<string>(catalog.sources.map((s) => s.id));
   const edges = catalog.relationships.filter((r) => livestock.has(r.from) || livestock.has(r.to));
-  assert.equal(edges.length, 7);
+  assert.equal(edges.length, 9);
   for (const r of edges) {
     assert.notEqual(r.evidence.level, "rule");
     if (r.evidence.level !== "rule") assert.ok(sources.has(r.evidence.source), `${r.from} ${r.kind} ${r.to}`);
@@ -145,5 +145,5 @@ test("walnut-silvopasture flags clover bloat as its one conflict", () => {
     assert.ok(report.findings.some((f) => f.check === check && f.severity === "ok"), check);
   }
   const threats = report.findings.filter((f) => f.check === "outside-threats").map((f) => f.message.split(":")[0]);
-  assert.deepEqual(threats, ["American plum → Sheep (toxic-to)", "American elderberry → Sheep (toxic-to)"]);
+  assert.deepEqual(threats, ["American plum → Sheep (toxic-to)", "American elderberry → Sheep (toxic-to)", "White oak → Sheep (toxic-to)"]);
 });
