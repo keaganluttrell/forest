@@ -12,7 +12,7 @@
  */
 import type { RelationshipKind } from "./relationship.ts";
 import type { PatternKind } from "./pattern.ts";
-import type { Layer, Plant, Trait } from "./unit.ts";
+import type { Animal, Layer, Plant, Trait } from "./unit.ts";
 
 export type VocabularySource = "edible-forest-gardens" | "usda-plants" | "globi" | "usda-nac" | "local";
 
@@ -55,13 +55,20 @@ export const relationshipTerms: Record<RelationshipKind, Term> = {
   "host-of": { meaning: "From is food or home for To (e.g. a caterpillar's host plant).", source: "globi", sourceTerm: "hostOf" },
   pollinates: { meaning: "From pollinates To.", source: "globi", sourceTerm: "pollinates" },
   "visits-flowers-of": { meaning: "From feeds at To's flowers.", source: "globi", sourceTerm: "visitsFlowersOf" },
-  eats: { meaning: "From eats To (including deer browsing).", source: "globi", sourceTerm: "eats" },
+  eats: { meaning: "From eats To (including deer browsing and livestock forage).", source: "globi", sourceTerm: "eats" },
   "parasite-of": { meaning: "From lives on or in To, at its expense.", source: "globi", sourceTerm: "parasiteOf" },
   "pathogen-of": { meaning: "From causes disease in To.", source: "globi", sourceTerm: "pathogenOf" },
   juglone: { meaning: "From's juglone reaches To.", source: "local", sourceTerm: "allelopathy (juglone)" },
   nitrogen: { meaning: "From supplies nitrogen to To through leaf and root turnover.", source: "local", sourceTerm: "nitrogen support" },
   mulches: { meaning: "From is cut as mulch for To.", source: "local", sourceTerm: "chop and drop" },
   decoys: { meaning: "From draws a pest or bird away from To.", source: "local", sourceTerm: "decoy / trap crop" },
+  // GloBI has no toxicity interaction (checked 2026-12-02), so this one is local.
+  "toxic-to": {
+    meaning: "From (a plant) is poisonous to To (an animal). The plant's cautions say the same in prose.",
+    source: "local",
+    sourceTerm: "poisonous to (livestock poisonous-plant lists: Purdue, Cornell)",
+  },
+  "controls-pests-of": { meaning: "From (an animal) eats or kills pests of To (a plant).", source: "local", sourceTerm: "biological pest control" },
 };
 
 export const patternTerms: Record<PatternKind, Term> = {
@@ -108,5 +115,14 @@ export const plantFieldTerms: Record<PlantField & keyof Plant, Term> = {
     meaning: "The growth simulation's numbers: years to mature size and to first harvest, the light it needs, and how much light its crown blocks. Typical values, not measurements. Related, not imported: USDA's Growth Rate, Height at 20 Years, Maximum (feet), and Foliage Porosity Summer.",
     source: "local",
     sourceTerm: "growth model parameters",
+  },
+};
+
+export const animalFieldTerms: Record<("group" | "livestock") & keyof Animal, Term> = {
+  group: { meaning: "Broad animal group: insect, bird, mammal, or other.", source: "local", sourceTerm: "animal group" },
+  livestock: {
+    meaning: "Raised on the farm, as opposed to wildlife. Chickens count, as NAC counts them.",
+    source: "usda-nac",
+    sourceTerm: "Potential livestock choices include: cattle, sheep, goats, horses, turkeys, chickens",
   },
 };

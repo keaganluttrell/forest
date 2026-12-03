@@ -41,4 +41,12 @@ export const patterns: Pattern[] = [
     description: "Planting near an existing black walnut, a common Middle TN situation. Includes an apple to show the conflict.",
     members: [unitId("black-walnut"), unitId("pawpaw"), unitId("american-persimmon"), unitId("apple")],
   },
+  {
+    id: patternId("walnut-silvopasture"),
+    name: "Walnut silvopasture",
+    kind: "silvopasture",
+    description:
+      "Sheep grazing white clover under black walnut. The University of Missouri Center for Agroforestry (AF1001) lists black walnut among silvopasture nut trees and sheep among its livestock; USDA NAC defines the practice. White clover fixes nitrogen and tolerates juglone. Includes the clover to show the bloat conflict on purpose, as under-black-walnut includes the apple: graze clover with care, not without it. Keep the sheep off the young trees until they're established.",
+    members: [unitId("black-walnut"), unitId("white-clover"), unitId("sheep")],
+  },
 ];

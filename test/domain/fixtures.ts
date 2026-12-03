@@ -39,6 +39,7 @@ export function animal(id: string, extra: Partial<Animal> = {}): Animal {
     notes: [],
     externalIds: {},
     group: "insect",
+    livestock: false,
     ...extra,
   };
 }

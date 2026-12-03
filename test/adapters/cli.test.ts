@@ -52,3 +52,10 @@ test("catalog list: every name under Units and Patterns starts in the same colum
   assert.equal(columns.size, 1, r.output);
   assert.ok(!columns.has(-1), r.output);
 });
+
+test("catalog show chicken prints its controls-pests-of edge", () => {
+  const r = run("src/adapters/cli/catalog.ts", ["show", "chicken"]);
+  assert.equal(r.status, 0, r.output);
+  assert.ok(r.output.includes("animal, bird, livestock"), r.output);
+  assert.ok(r.output.includes("Chicken controls-pests-of Apple"), r.output);
+});

@@ -72,3 +72,61 @@ Tennessee-specific guides to fruit pests (Japanese beetle, plum curculio, codlin
 **Use it for:** naming a pest or disease and finding the Tennessee-specific treatment.
 
 [utextension.tennessee.edu](https://utextension.tennessee.edu/)
+
+## Livestock
+
+Sources behind the chicken, sheep, and hog links in the catalog ([learn/10](../learn/10-livestock.md)). None is from Tennessee; no UT or TSU source was found for these links. UMCA and USDA NAC, cited in the animals' notes, are in [organizations.md](organizations.md). The UMCA guide cited is [AF1001, Agroforestry: An Integration of Land Use Practices](https://extension.missouri.edu/media/wysiwyg/Extensiondata/Pub/pdf/agguides/agroforestry/af1001.pdf) (p. 5, checked 2026-12-02).
+
+### Purdue SIPAC Toxic Plants
+**Type:** extension · **Fit:** medium (Indiana)
+
+Purdue's toxic plant exhibit: each plant's affected species, toxic parts, and when it's worst.
+
+**Use it for:** white clover bloat in sheep.
+
+[White clover](https://ag.purdue.edu/department/arge/PACs/sipac/toxic-plants/white-clover.html)
+
+### Cornell Weed Identification: Poisonous Trees of Pasture
+**Type:** extension · **Fit:** medium (New York)
+
+Pasture trees that poison livestock, with the species affected and the riskiest conditions.
+
+**Use it for:** plum (Prunus) and elderberry toxicity to sheep.
+
+[Poisonous Trees of Pasture](https://blogs.cornell.edu/weedid/poisonoustreesofpasture)
+
+### Cornell Small Farms: Pasture Bloat in Sheep
+**Type:** practitioner · **Fit:** medium (New York)
+
+Ulf Kintzel (2010) on grazing sheep on legume-rich pasture without losses to bloat.
+
+**Use it for:** managing sheep on clover.
+
+[Pasture Bloat in Sheep](https://smallfarms.cornell.edu/2010/10/pasture-bloat-in-sheep/)
+
+### Oregon State EM 9320: Chicken tractors
+**Type:** extension · **Fit:** medium (Oregon)
+
+Miller, Witmer, and Brewer (2021): moveable chicken flocks in an apple orchard. Partial pest and weed control, and heavy predator losses.
+
+**Use it for:** chickens under apples.
+
+[EM 9320](https://extension.oregonstate.edu/catalog/em-9320-chicken-tractors-moveable-flocks-help-manage-orchard-pests)
+
+### Buehrer & Grieshop 2014: Postharvest grazing of hogs in organic fruit orchards
+**Type:** research · **Fit:** medium (northeastern US growers, per the summary)
+
+*Organic Agriculture* 4(3):223–232, doi:10.1007/s13165-014-0076-0. Hogs grazed after harvest in apple, cherry, and pear orchards. The paper is behind Springer's login; the catalog cites The Pig Site's summary of it.
+
+**Use it for:** hogs cleaning up dropped fruit.
+
+[Summary (The Pig Site)](https://www.thepigsite.com/articles/postharvest-grazing-of-hogs-in-organic-fruit-orchards-for-weed-fruit-and-insect-pest-management) · [Paper](https://doi.org/10.1007/s13165-014-0076-0)
+
+### Feedipedia
+**Type:** research database · **Fit:** medium (worldwide)
+
+The animal feed resources database of INRAE, CIRAD, AFZ, and FAO. Reproduction is encouraged for non-commercial use, with attribution.
+
+**Use it for:** Jerusalem artichoke as pig feed.
+
+[Jerusalem artichoke](https://www.feedipedia.org/node/544)

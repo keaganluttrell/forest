@@ -217,6 +217,7 @@ export const units: Unit[] = [
     cautions: [
       "Suckers into thickets, which is useful as a hedge and annoying in a lawn",
       "Leaves, stems, and seeds contain cyanogenic glycosides, worst while the leaves are wilting. The ASPCA lists plum as toxic to dogs, cats, and horses. Its entry is for P. domestica, so this is genus-level for American plum.",
+      "Poisonous to cattle, sheep, and goats. Cornell Weed ID's Poisonous Trees of Pasture covers the Prunus genus, plums included, and says wilted leaves are the most toxic, so trees stressed by drought or frost are the greatest risk. Genus-level for American plum.",
     ],
     notes: [
       "Early bloom can be caught by a late-April frost.",
@@ -246,6 +247,7 @@ export const units: Unit[] = [
     traits: ["juglone-tolerant"],
     cautions: [
       "Raw berries, stems, leaves, and roots contain a cyanogenic glycoside and an alkaloid. Eating them can cause nausea, vomiting, diarrhea, and coma, and unripe berries are much more toxic than ripe ones (NC State Extension, which rates the toxicity low; USDA PLANTS says None). Always cook the berries: cooking helps inactivate the glycoside.",
+      "Poisonous to livestock. Cornell Weed ID's Poisonous Trees of Pasture says cattle and sheep are most affected (horses rarely), and all parts are poisonous, especially new growth and wilted plants.",
     ],
     notes: [
       "Loves the moist spots and creek edges common in Middle TN.",
@@ -534,6 +536,7 @@ export const units: Unit[] = [
   {
     kind: "animal",
     group: "insect",
+    livestock: false,
     id: unitId("zebra-swallowtail"),
     commonName: "Zebra swallowtail",
     scientificName: "Protographium marcellus",
@@ -546,6 +549,7 @@ export const units: Unit[] = [
   {
     kind: "animal",
     group: "mammal",
+    livestock: false,
     id: unitId("white-tailed-deer"),
     commonName: "White-tailed deer",
     scientificName: "Odocoileus virginianus",
@@ -558,6 +562,7 @@ export const units: Unit[] = [
   {
     kind: "animal",
     group: "insect",
+    livestock: false,
     id: unitId("parasitoid-wasps"),
     commonName: "Parasitoid wasps",
     scientificName: "Braconidae, Ichneumonidae, and others",
@@ -565,6 +570,65 @@ export const units: Unit[] = [
     traits: [],
     cautions: [],
     notes: ["Tiny wasps that lay eggs in pest caterpillars. They need small flowers for nectar. They don't sting people."],
+    externalIds: {},
+  },
+
+  // ── Livestock ─────────────────────────────────────────────────────────────
+  {
+    kind: "animal",
+    group: "bird",
+    livestock: true,
+    id: unitId("chicken"),
+    commonName: "Chicken",
+    scientificName: "Gallus gallus domesticus",
+    native: false,
+    traits: [],
+    cautions: [
+      "Predators: in Oregon State's EM 9320 orchard trial, the free-range laying hens 'experienced significant predator pressure', and losses approached 37% by March. Give them a coop that shelters them from predators.",
+    ],
+    notes: [
+      "USDA NAC lists chickens among potential silvopasture livestock: 'Even chickens can enjoy the benefits of silvopasture systems.'",
+      "Oregon State EM 9320 (Miller, Witmer, Brewer 2021) ran chickens in moveable pens under apples: partial insect and weed control, not a complete pest management solution.",
+    ],
+    externalIds: {},
+  },
+  {
+    kind: "animal",
+    group: "mammal",
+    livestock: true,
+    id: unitId("sheep"),
+    commonName: "Sheep",
+    scientificName: "Ovis aries",
+    native: false,
+    traits: [],
+    cautions: [
+      "Bloat on lush clover and other legumes, worst after rain or dew and at the pre-bud and bloom stages (Purdue SIPAC Toxic Plants). See white clover.",
+      "Plum leaves are poisonous to sheep, worst when wilted by drought or frost (Cornell Weed ID). See American plum.",
+      "Elderberry is poisonous to sheep, especially new growth and wilted plants (Cornell Weed ID). See American elderberry.",
+    ],
+    notes: [
+      "UMCA's AF1001 (Agroforestry: An Integration of Land Use Practices) names sheep among silvopasture livestock and black walnut among its nut trees.",
+      "UMCA AF1001: while trees are getting established, keep livestock off the site, or protect the young trees, for example with electric fence.",
+      "One New York grazier's way with clover (Ulf Kintzel, Cornell Small Farms, 2010): keep the sheep full, and move them onto new pasture in the evening, so they are too full to bloat when the morning dew comes.",
+    ],
+    externalIds: {},
+  },
+  {
+    kind: "animal",
+    group: "mammal",
+    livestock: true,
+    id: unitId("hog"),
+    commonName: "Hog",
+    scientificName: "Sus scrofa domesticus",
+    native: false,
+    traits: [],
+    cautions: [],
+    notes: [
+      "Post-harvest cleanup: hogs grazed after harvest in organic apple, cherry, and pear orchards ate all the leftover fruit, which can harbor pest larvae (Buehrer & Grieshop 2014, read via The Pig Site's summary).",
+      "Rooting bares the ground: in the same study, hogs increased bare ground and cut the grass in all three orchard types.",
+      "Pigs dig and eat Jerusalem artichoke tubers once the stems are cut. Not in rain, when they may damage the soil (Feedipedia).",
+      "UMCA AF1001: while trees are getting established, keep livestock off the site, or protect the young trees, for example with electric fence.",
+    ],
     externalIds: {},
   },
 ];

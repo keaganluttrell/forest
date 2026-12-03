@@ -5,7 +5,7 @@
  */
 import type { PatternId, SourceId, UnitId } from "./ids.ts";
 import type { Pattern } from "./pattern.ts";
-import type { Relationship } from "./relationship.ts";
+import type { Relationship, RelationshipKind } from "./relationship.ts";
 import { deriveRelationships, type Rule } from "./rules.ts";
 import { hasTrait, isPlant, producesFood, type Unit } from "./unit.ts";
 
@@ -63,6 +63,12 @@ export function validateCatalog(catalog: Catalog): string[] {
   dupes(catalog.patterns.map((p) => p.id), "pattern");
 
   const unitIds = new Set<string>(catalog.units.map((u) => u.id));
+  const kindOf = new Map<string, Unit["kind"]>(catalog.units.map((u) => [u.id, u.kind]));
+  /** Kinds that only make sense in one direction. */
+  const direction: Partial<Record<RelationshipKind, [Unit["kind"], Unit["kind"]]>> = {
+    "toxic-to": ["plant", "animal"],
+    "controls-pests-of": ["animal", "plant"],
+  };
   const sourceIds = new Set<string>(catalog.sources.map((s) => s.id));
 
   for (const r of catalog.relationships) {
@@ -70,6 +76,10 @@ export function validateCatalog(catalog: Catalog): string[] {
     if (!unitIds.has(r.from)) errors.push(`${label}: unknown unit "${r.from}".`);
     if (!unitIds.has(r.to)) errors.push(`${label}: unknown unit "${r.to}".`);
     if (r.from === r.to) errors.push(`${label}: a unit can't relate to itself.`);
+    const dir = direction[r.kind];
+    if (dir && unitIds.has(r.from) && unitIds.has(r.to) && (kindOf.get(r.from) !== dir[0] || kindOf.get(r.to) !== dir[1])) {
+      errors.push(`${label}: ${r.kind} must go from a unit of kind ${dir[0]} to one of kind ${dir[1]}.`);
+    }
     if (r.evidence.level === "rule") errors.push(`${label}: rule-derived relationships are computed, not recorded.`);
     else if (!sourceIds.has(r.evidence.source)) errors.push(`${label}: unknown source "${r.evidence.source}".`);
   }

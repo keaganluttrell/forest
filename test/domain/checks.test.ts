@@ -23,7 +23,7 @@ const yarrow = plant("yarrow", ["insectary", "groundcover"], { layer: "groundcov
 const deer = animal("deer", { group: "mammal" });
 const moth = animal("moth");
 
-const ctx = (members: PatternContext["members"]): PatternContext => ({ members, inside: [], outside: [] });
+const ctx = (members: PatternContext["members"]): PatternContext => ({ members, inside: [], outside: [], neighbors: [] });
 
 test("function checks pass when present and warn when missing", () => {
   assert.equal(hasNitrogenFixer.run(ctx([indigo]))[0]?.severity, "ok");
@@ -60,7 +60,8 @@ test("checkPattern: a walnut with an apple is a conflict; deer is an outside thr
   const conflicts = report.findings.filter((f) => f.severity === "conflict");
   assert.equal(conflicts.length, 1);
   assert.deepEqual(conflicts[0]?.units, [walnut.id, apple.id]);
-  assert.ok(report.findings.some((f) => f.check === outsideThreats.name && f.units.includes(deer.id)));
+  const threat = report.findings.find((f) => f.check === outsideThreats.name && f.units.includes(deer.id));
+  assert.equal(threat?.message, "deer → apple (eats): Deer browse young apples.", "names both ends, like a conflict");
   assert.deepEqual(report.supports.map((u) => u.id), [moth.id]);
 });
 
@@ -80,4 +81,36 @@ test("checkPattern throws on an unknown member", () => {
   assert.throws(() =>
     checkPattern(catalog, { id: patternId("x"), name: "X", kind: "windbreak", description: "", members: [unitId("ghost")] }, defaultRules, defaultChecks),
   );
+});
+
+test("checkPattern: livestock goes in the livestock list, not in supports", () => {
+  const hen = animal("hen", { group: "bird", livestock: true, native: false });
+  const ewe = animal("ewe", { group: "mammal", livestock: true, native: false });
+  const ev = { level: "extension", source: sourceId("ext") } as const;
+  const c: Catalog = {
+    ...catalog,
+    units: [...catalog.units, hen, ewe],
+    relationships: [
+      ...catalog.relationships,
+      { from: hen.id, to: apple.id, kind: "controls-pests-of", effect: "helps", why: "Eats dropped-fruit larvae.", evidence: ev },
+      { from: apple.id, to: ewe.id, kind: "toxic-to", effect: "harms", why: "Fixture only.", evidence: ev },
+    ],
+  };
+  const report = checkPattern(
+    c,
+    { id: patternId("orchard"), name: "Orchard", kind: "silvopasture", description: "", members: [walnut.id, apple.id] },
+    defaultRules,
+    defaultChecks,
+  );
+  assert.deepEqual(report.supports.map((u) => u.id), [moth.id], "a helping livestock edge isn't wildlife");
+  assert.deepEqual(
+    report.livestock.map((r) => `${r.from} ${r.kind} ${r.to}`),
+    ["hen controls-pests-of apple", "apple toxic-to ewe"],
+  );
+  assert.ok(!report.findings.some((f) => f.check === outsideThreats.name && f.units.includes(ewe.id)), "a toxic plant isn't a threat to the pattern");
+
+  // With the ewe inside, the outside apple is a threat to it, not a livestock link.
+  const pasture = checkPattern(c, { id: patternId("pasture"), name: "Pasture", kind: "silvopasture", description: "", members: [walnut.id, ewe.id] }, defaultRules, defaultChecks);
+  assert.deepEqual(pasture.livestock, []);
+  assert.ok(pasture.findings.some((f) => f.check === outsideThreats.name && f.units.includes(ewe.id)));
 });

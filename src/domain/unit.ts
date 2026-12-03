@@ -107,6 +107,8 @@ export interface Plant extends UnitBase {
 export interface Animal extends UnitBase {
   kind: "animal";
   group: "insect" | "bird" | "mammal" | "other";
+  /** Raised on the farm (USDA NAC's "livestock", which counts chickens). false = wildlife. */
+  livestock: boolean;
 }
 
 export interface Fungus extends UnitBase {
@@ -117,6 +119,10 @@ export type Unit = Plant | Animal | Fungus;
 
 export function isPlant(u: Unit): u is Plant {
   return u.kind === "plant";
+}
+
+export function isLivestock(u: Unit): u is Animal {
+  return u.kind === "animal" && u.livestock;
 }
 
 export function hasTrait(u: Unit, t: Trait): boolean {

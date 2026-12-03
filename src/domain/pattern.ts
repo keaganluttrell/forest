@@ -43,6 +43,8 @@ export interface PatternContext {
   inside: Relationship[];
   /** Edges between a member and a unit outside the pattern (wildlife, pests). */
   outside: Relationship[];
+  /** The units outside the pattern at the other end of `outside` edges, so findings can name them. */
+  neighbors: Unit[];
 }
 
 export interface Check {

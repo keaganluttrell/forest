@@ -43,7 +43,7 @@ function usdaLine(p: Plant): string | undefined {
 }
 
 function describe(u: Unit): string[] {
-  const detail = u.kind === "plant" ? `, ${u.layer}, ~${u.heightFt} ft, zones ${u.zones.min}–${u.zones.max}` : u.kind === "animal" ? `, ${u.group}` : "";
+  const detail = u.kind === "plant" ? `, ${u.layer}, ~${u.heightFt} ft, zones ${u.zones.min}–${u.zones.max}` : u.kind === "animal" ? `, ${u.group}${u.livestock ? ", livestock" : ""}` : "";
   const lines = [`${u.commonName} (${u.scientificName})`, `  ${u.kind}${detail}, ${u.native ? "native" : "non-native"}`];
   if (u.traits.length) lines.push(`  traits: ${u.traits.join(", ")}`);
   if (isPlant(u)) {
@@ -94,6 +94,12 @@ function check(catalog: Catalog, id: string): void {
     for (const r of helps) console.log(`  ${name(catalog, r.from)} ${r.kind} ${name(catalog, r.to)}  [${evidence(r)}]`);
   }
   console.log(`\nWildlife supported: ${report.supports.map((u) => u.commonName).join(", ") || "none recorded"}`);
+  if (report.livestock.length) {
+    console.log("Livestock links");
+    for (const r of report.livestock) console.log(`  ${MARK[r.effect === "harms" ? "warn" : "ok"]} ${name(catalog, r.from)} ${r.kind} ${name(catalog, r.to)}  [${evidence(r)}]`);
+  } else {
+    console.log("Livestock links: none recorded");
+  }
   const food = report.members.filter(isPlant).flatMap((u) => u.produces.filter(isFood).flatMap((x) => x.months));
   const covered = MONTHS.filter((_, i) => food.some((m) => m === i + 1));
   console.log(`Food months: ${covered.join(" ") || "none"} (${covered.length} of 12)`);

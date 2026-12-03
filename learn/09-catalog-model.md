@@ -15,16 +15,20 @@ A **unit** is one species: a plant, an animal (insects count), or a fungus. Ever
 - **pollination**: how it sets fruit. `self` (one plant is enough), `needs-partner` (a genetically different plant of the same `partnerGroup` within `maxDistanceFt`), or `dioecious` (separate male and female plants; only females fruit).
 - **growth**: `yearsToMature`, `yearsToFirstYield` (`null` for a plant not grown for food), `minLight` (the fraction of full sun it needs, 0–1), and `canopyDensity` (how much light its crown blocks, 0–1). These are typical values for the teaching model, not measurements.
 
+Animals have a **group** (`insect`, `bird`, `mammal`, or `other`) and a **livestock** flag: `true` for animals raised on the farm (chickens, sheep, hogs), `false` for wildlife (deer, swallowtails, parasitoid wasps). "Livestock" follows USDA NAC, which counts chickens. `show` prints it, as in `animal, bird, livestock`.
+
 **Traits** are a fixed list (`TRAITS` in [`unit.ts`](../src/domain/unit.ts)), such as `nitrogen-fixer`, `insectary`, `juglone-sensitive`, `deer-resistant`, and `spreads`. Needing a partner isn't a trait: it follows from `pollination`. A fixed list means a typo is a compile error, and every trait has a written meaning in [`vocabulary.ts`](../src/domain/vocabulary.ts).
 
 ## 2. Relationship: one unit acting on another
 
 A **relationship** is a typed, directed edge: *pawpaw* **host-of** *zebra swallowtail*, *deer* **eats** *apple*. Each one has:
 
-- **kind**: what happens (`host-of`, `pollinates`, `eats`, `juglone`, `nitrogen`...)
+- **kind**: what happens (`host-of`, `pollinates`, `eats`, `juglone`, `nitrogen`, `toxic-to`, `controls-pests-of`...)
 - **effect**: good or bad for the planting, from the grower's view (`helps`, `harms`, `neutral`)
 - **why**: one plain sentence
 - **evidence**: where we know it from
+
+Two kinds only make sense one way round, and loading the catalog checks it. **`toxic-to`** goes from a plant to an animal (the plant is poisonous to it). GloBI has no toxicity interaction, so this kind is local, and the plant's `cautions` must say the same thing in words. **`controls-pests-of`** goes from an animal to a plant (the animal eats the plant's pests). Livestock forage is plain `eats`.
 
 Evidence is either **recorded** (`research`, `extension`, or `practitioner`, citing a source from [`resources/`](../resources/README.md)) or **derived by a rule**.
 
@@ -48,6 +52,8 @@ A **pattern** is a named set of units meant to work together. Its kinds come fro
 - **Farm-scale practices** (USDA National Agroforestry Center): `alley-row`, `windbreak`, `silvopasture`, `forest-farming`, `riparian-buffer`
 
 A **check** asks a question of a pattern ([`checks.ts`](../src/domain/checks.ts)). Is there a nitrogen-fixer? An insectary plant? A groundcover? Does any member harm another? Who needs a pollination partner (any `pollination` other than `self`)? What outside the pattern threatens it? Each check returns findings marked `ok`, `warn`, or `conflict`.
+
+The pattern report also lists what's linked from outside. **Wildlife supported** is every wild animal or fungus a member helps or is helped by. Livestock is left out of it and gets its own list, **Livestock links**: every edge between a member and a livestock unit outside the pattern, helping or harming (forage, cleanup, pest control, toxicity). The livestock themselves are covered in [10. Livestock](10-livestock.md).
 
 ## Sites: units placed on real ground
 

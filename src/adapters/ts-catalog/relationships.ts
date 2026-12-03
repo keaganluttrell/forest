@@ -22,6 +22,40 @@ export const sources: Source[] = [
     title: "UT Extension: fruit and wildlife damage publications",
     url: "https://utextension.tennessee.edu/",
   },
+  // ── Livestock (resources/fauna.md) ──
+  {
+    id: sourceId("purdue-sipac-toxic-plants"),
+    title: "Purdue SIPAC Toxic Plants: White Clover",
+    url: "https://ag.purdue.edu/department/arge/PACs/sipac/toxic-plants/white-clover.html",
+  },
+  {
+    id: sourceId("cornell-weed-id-poisonous-trees"),
+    title: "Cornell Weed Identification: Poisonous Trees of Pasture",
+    url: "https://blogs.cornell.edu/weedid/poisonoustreesofpasture",
+  },
+  {
+    id: sourceId("cornell-small-farms-sheep-bloat"),
+    title: "Cornell Small Farms: Pasture Bloat in Sheep (Ulf Kintzel, 2010)",
+    url: "https://smallfarms.cornell.edu/2010/10/pasture-bloat-in-sheep/",
+  },
+  {
+    id: sourceId("osu-em9320"),
+    title: "Oregon State University Extension EM 9320: Chicken tractors: Moveable flocks help manage orchard pests (Miller, Witmer, Brewer 2021)",
+    url: "https://extension.oregonstate.edu/catalog/em-9320-chicken-tractors-moveable-flocks-help-manage-orchard-pests",
+  },
+  {
+    // The paper is behind Springer's login. The URL is the page actually read: The Pig Site's summary of it (loaded 2026-12-02).
+    id: sourceId("buehrer-grieshop-2014"),
+    title:
+      "Buehrer & Grieshop 2014, Postharvest grazing of hogs in organic fruit orchards for weed, fruit, and insect pest management, Organic Agriculture 4(3):223–232, doi:10.1007/s13165-014-0076-0. Page read: The Pig Site's summary of the paper (2014-11-25)",
+    url: "https://www.thepigsite.com/articles/postharvest-grazing-of-hogs-in-organic-fruit-orchards-for-weed-fruit-and-insect-pest-management",
+  },
+  {
+    id: sourceId("feedipedia-jerusalem-artichoke"),
+    title: "Feedipedia (INRAE, CIRAD, AFZ, FAO): Jerusalem artichoke (Helianthus tuberosus)",
+    url: "https://www.feedipedia.org/node/544",
+    license: "© INRA, CIRAD, AFZ and FAO. Reproduction encouraged for private study, research, teaching, and limited non-commercial use, with attribution (feedipedia.org copyright page).",
+  },
 ];
 
 export const relationships: Relationship[] = [
@@ -48,5 +82,63 @@ export const relationships: Relationship[] = [
     effect: "harms",
     why: "Deer browse young apple trees. Cage them 5–6 ft high until the lower branches are out of reach.",
     evidence: { level: "extension", source: sourceId("ut-extension") },
+  },
+
+  // ── Livestock ──
+  {
+    from: unitId("sheep"),
+    to: unitId("white-clover"),
+    kind: "eats",
+    effect: "helps",
+    why: "Clover is good sheep forage. One New York grazier keeps 50–70% legumes in his sheep pasture and manages bloat by keeping the sheep full and moving them in the evening.",
+    evidence: { level: "practitioner", source: sourceId("cornell-small-farms-sheep-bloat") },
+  },
+  {
+    from: unitId("white-clover"),
+    to: unitId("sheep"),
+    kind: "toxic-to",
+    effect: "harms",
+    why: "Lush clover can bloat sheep, worst after rain or dew and at the pre-bud and bloom stages.",
+    evidence: { level: "extension", source: sourceId("purdue-sipac-toxic-plants") },
+  },
+  {
+    from: unitId("american-plum"),
+    to: unitId("sheep"),
+    kind: "toxic-to",
+    effect: "harms",
+    why: "Prunus leaves hold cyanogenic glycosides that poison sheep; wilted leaves, after drought or frost, are the most toxic.",
+    evidence: { level: "extension", source: sourceId("cornell-weed-id-poisonous-trees") },
+  },
+  {
+    from: unitId("elderberry"),
+    to: unitId("sheep"),
+    kind: "toxic-to",
+    effect: "harms",
+    why: "All parts of elderberry are poisonous to sheep, especially new growth and wilted plants.",
+    evidence: { level: "extension", source: sourceId("cornell-weed-id-poisonous-trees") },
+  },
+  {
+    from: unitId("chicken"),
+    to: unitId("apple"),
+    kind: "controls-pests-of",
+    effect: "helps",
+    why: "Codling moth and apple maggot larvae drop from the fruit to the orchard floor, where foraging chickens eat them. Partial control, not a complete solution.",
+    evidence: { level: "extension", source: sourceId("osu-em9320") },
+  },
+  {
+    from: unitId("hog"),
+    to: unitId("apple"),
+    kind: "eats",
+    effect: "helps",
+    why: "Turned in after harvest, hogs ate all the leftover fruit on the orchard floor (Buehrer & Grieshop 2014, read via The Pig Site's summary).",
+    evidence: { level: "research", source: sourceId("buehrer-grieshop-2014") },
+  },
+  {
+    from: unitId("hog"),
+    to: unitId("jerusalem-artichoke"),
+    kind: "eats",
+    effect: "helps",
+    why: "Pigs dig and eat the tubers once the stems are cut. Not in rain, when they may damage the soil, and limit their daily time on the patch.",
+    evidence: { level: "research", source: sourceId("feedipedia-jerusalem-artichoke") },
   },
 ];

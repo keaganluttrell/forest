@@ -6,7 +6,7 @@ import { findPattern, validateCatalog } from "../../src/domain/catalog.ts";
 import { checkPattern, defaultChecks } from "../../src/domain/checks.ts";
 import { patternId } from "../../src/domain/ids.ts";
 import { defaultRules } from "../../src/domain/rules.ts";
-import { isPlant } from "../../src/domain/unit.ts";
+import { isLivestock, isPlant } from "../../src/domain/unit.ts";
 
 const catalog = tsCatalogSource.load();
 
@@ -48,6 +48,7 @@ test("native-persimmon-guild has no conflicts and supports wildlife", () => {
   assert.ok(!report.findings.some((f) => f.severity === "conflict"));
   assert.ok(report.findings.some((f) => f.check === "has-nitrogen-fixer" && f.severity === "ok"));
   assert.deepEqual(report.supports.map((u) => u.id), ["parasitoid-wasps"], "no pawpaw, so no zebra swallowtail");
+  assert.deepEqual(report.livestock.map((r) => `${r.from} ${r.kind} ${r.to}`), ["elderberry toxic-to sheep"]);
 });
 
 test("pawpaw-understory supports the zebra swallowtail and has no conflicts", () => {
@@ -68,8 +69,14 @@ test("disease-resistant-apple-guild has a fixer, an insectary, and a groundcover
   }
 });
 
-test("the catalog has four patterns", () => {
-  assert.deepEqual(catalog.patterns.map((p) => p.id), ["native-persimmon-guild", "pawpaw-understory", "disease-resistant-apple-guild", "under-black-walnut"]);
+test("the catalog has five patterns", () => {
+  assert.deepEqual(catalog.patterns.map((p) => p.id), [
+    "native-persimmon-guild",
+    "pawpaw-understory",
+    "disease-resistant-apple-guild",
+    "under-black-walnut",
+    "walnut-silvopasture",
+  ]);
 });
 
 test("every plant records its juglone status, or says it is unknown", () => {
@@ -97,4 +104,46 @@ test("plum and muscadine record their toxicity to pets", () => {
   };
   assert.match(caution("american-plum"), /cyanogenic glycosides.*ASPCA/);
   assert.match(caution("muscadine"), /kidney failure in dogs/);
+});
+
+test("chicken, sheep, and hog are livestock animals", () => {
+  assert.deepEqual(catalog.units.filter(isLivestock).map((u) => u.id), ["chicken", "sheep", "hog"]);
+  assert.deepEqual(catalog.units.filter((u) => u.kind === "animal" && !u.livestock).map((u) => u.id), ["zebra-swallowtail", "white-tailed-deer", "parasitoid-wasps"]);
+});
+
+test("every toxic-to edge is also in the plant's cautions, naming the animal", () => {
+  const toxic = catalog.relationships.filter((r) => r.kind === "toxic-to");
+  assert.ok(toxic.length >= 3);
+  for (const r of toxic) {
+    const plant = catalog.units.find((u) => u.id === r.from);
+    const animal = catalog.units.find((u) => u.id === r.to);
+    assert.ok(plant && animal, `${r.from} → ${r.to}`);
+    const name = animal.commonName.toLowerCase();
+    assert.ok(plant.cautions.some((c) => c.toLowerCase().includes(name)), `${plant.id}: add a caution that names ${name}`);
+  }
+});
+
+test("every livestock edge cites a recorded source", () => {
+  const livestock = new Set<string>(catalog.units.filter(isLivestock).map((u) => u.id));
+  const sources = new Set<string>(catalog.sources.map((s) => s.id));
+  const edges = catalog.relationships.filter((r) => livestock.has(r.from) || livestock.has(r.to));
+  assert.equal(edges.length, 7);
+  for (const r of edges) {
+    assert.notEqual(r.evidence.level, "rule");
+    if (r.evidence.level !== "rule") assert.ok(sources.has(r.evidence.source), `${r.from} ${r.kind} ${r.to}`);
+  }
+});
+
+test("walnut-silvopasture flags clover bloat as its one conflict", () => {
+  const p = findPattern(catalog, patternId("walnut-silvopasture"));
+  assert.ok(p);
+  const report = checkPattern(catalog, p, defaultRules, defaultChecks);
+  const conflicts = report.findings.filter((f) => f.severity === "conflict");
+  assert.equal(conflicts.length, 1);
+  assert.deepEqual(conflicts[0]?.units, ["white-clover", "sheep"]);
+  for (const check of ["has-nitrogen-fixer", "has-groundcover"]) {
+    assert.ok(report.findings.some((f) => f.check === check && f.severity === "ok"), check);
+  }
+  const threats = report.findings.filter((f) => f.check === "outside-threats").map((f) => f.message.split(":")[0]);
+  assert.deepEqual(threats, ["American plum → Sheep (toxic-to)", "American elderberry → Sheep (toxic-to)"]);
 });

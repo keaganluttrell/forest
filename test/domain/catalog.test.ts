@@ -79,3 +79,25 @@ test("allRelationships = recorded + derived", () => {
   assert.ok(edges.some((e) => e.kind === "juglone" && e.evidence.level === "rule"));
   assert.ok(edges.some((e) => e.kind === "eats" && e.evidence.level === "extension"));
 });
+
+test("toxic-to must go from a plant to an animal", () => {
+  const c = base();
+  c.relationships.push({ from: unitId("apple"), to: unitId("deer"), kind: "toxic-to", effect: "harms", why: "", evidence: { level: "extension", source: sourceId("ext") } });
+  assert.deepEqual(validateCatalog(c), [], "plant → animal is fine");
+  c.relationships.push({ from: unitId("deer"), to: unitId("apple"), kind: "toxic-to", effect: "harms", why: "", evidence: { level: "extension", source: sourceId("ext") } });
+  c.relationships.push({ from: unitId("walnut"), to: unitId("apple"), kind: "toxic-to", effect: "harms", why: "", evidence: { level: "extension", source: sourceId("ext") } });
+  const errors = validateCatalog(c);
+  assert.equal(errors.length, 2, errors.join("\n"));
+  assert.match(errors[0] ?? "", /deer toxic-to apple: toxic-to must go from a unit of kind plant to one of kind animal/);
+  assert.match(errors[1] ?? "", /walnut toxic-to apple/);
+});
+
+test("controls-pests-of must go from an animal to a plant", () => {
+  const c = base();
+  c.relationships.push({ from: unitId("deer"), to: unitId("apple"), kind: "controls-pests-of", effect: "helps", why: "", evidence: { level: "extension", source: sourceId("ext") } });
+  assert.deepEqual(validateCatalog(c), [], "animal → plant is fine");
+  c.relationships.push({ from: unitId("apple"), to: unitId("deer"), kind: "controls-pests-of", effect: "helps", why: "", evidence: { level: "extension", source: sourceId("ext") } });
+  const errors = validateCatalog(c);
+  assert.equal(errors.length, 1, errors.join("\n"));
+  assert.match(errors[0] ?? "", /apple controls-pests-of deer: controls-pests-of must go from a unit of kind animal to one of kind plant/);
+});

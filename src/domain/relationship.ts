@@ -7,7 +7,7 @@
 import type { SourceId, UnitId } from "./ids.ts";
 
 export const GLOBI_KINDS = ["host-of", "pollinates", "visits-flowers-of", "eats", "parasite-of", "pathogen-of"] as const;
-export const LOCAL_KINDS = ["juglone", "nitrogen", "mulches", "decoys"] as const;
+export const LOCAL_KINDS = ["juglone", "nitrogen", "mulches", "decoys", "toxic-to", "controls-pests-of"] as const;
 
 export type RelationshipKind = (typeof GLOBI_KINDS)[number] | (typeof LOCAL_KINDS)[number];
 

@@ -420,6 +420,6 @@ test("white clover fixes a high amount of nitrogen and still passes validation",
 
 test("animals are not in USDA PLANTS and keep empty external ids", () => {
   const animals = real.units.filter((u) => u.kind === "animal");
-  assert.equal(animals.length, 3);
+  assert.equal(animals.length, 6, "three wild, three livestock");
   for (const a of animals) assert.deepEqual(a.externalIds, {}, a.id);
 });

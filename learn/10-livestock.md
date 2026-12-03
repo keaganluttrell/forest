@@ -1,0 +1,39 @@
+# 10. Livestock
+
+Chickens, sheep, and hogs are in the catalog. They're **units** like the plants ([9](09-catalog-model.md)), marked `livestock: true` so they don't show up as wildlife. The links between them and the plants are recorded from sources, one citation per pair. Try:
+
+```bash
+npm run catalog -- show chicken
+npm run catalog -- show sheep
+npm run catalog -- check walnut-silvopasture
+```
+
+The simulation doesn't use them. A site can't place an animal, and there's no grazing, manure, or rooting in the model.
+
+## What each animal does here
+
+**Chickens under apples.** Codling moth and apple maggot larvae drop out of the fruit onto the ground to pupate, where chickens can eat them. In Middle TN, apples ripen and drop from August to October. Oregon State's trial (EM 9320) found chickens give *partial* pest and weed control, not a complete solution. Predators took many of their free-range hens, so give the flock a coop that shelters them.
+
+**Hogs for cleanup.** After harvest, hogs in organic orchards ate all the leftover fruit on the ground, which can harbor pest larvae, and they bared the ground and cut back the grass (Buehrer & Grieshop 2014, read via The Pig Site's summary because the paper is behind a login). They'll also dig Jerusalem artichokes: sunchokes are dug November to March here, so a hog can do the digging once the stems are cut. Feedipedia says not to do it in the rain, when pigs may damage the soil, and to limit their daily time on the patch.
+
+**Sheep in a walnut–clover pasture.** The `walnut-silvopasture` pattern puts sheep on white clover under black walnut. The University of Missouri Center for Agroforestry (AF1001) lists black walnut among silvopasture nut trees and sheep among its livestock. Clover tolerates juglone and fixes nitrogen. The catch is **bloat**: lush clover can bloat sheep, worst after rain or dew and from pre-bud to bloom (Purdue). The pattern check flags it as a conflict on purpose. It's a risk to manage, not a reason to skip clover. One New York grazier keeps his sheep full and moves them onto new pasture in the evening, so they're too full to bloat when the morning dew comes.
+
+## Plants that poison livestock
+
+These are `toxic-to` edges, and each plant's cautions say the same thing:
+
+- **White clover → sheep**: bloat (Purdue).
+- **American plum → sheep**: the leaves hold cyanogenic glycosides. Wilted leaves are the most toxic: Cornell Weed ID names trees stressed by drought or frost.
+- **Elderberry → sheep**: all parts are poisonous, especially new growth and wilted plants (Cornell). The elderberry entry notes that it "loves the moist spots and creek edges common in Middle TN", so check paddock edges along creeks for it.
+
+## Young trees
+
+Keep livestock off young trees until they're established, or protect them with electric fence (UMCA).
+
+## What's sourced, and what isn't
+
+Every link above cites a source that was checked when it was added: Purdue, Cornell, Oregon State, Feedipedia, a summary of Buehrer & Grieshop, UMCA, and USDA NAC. None of them is from Tennessee. These were left out because no source could be found or loaded: comfrey and hogs or chickens, black walnut and any livestock, chickens eating dropped fruit or clover, hogs and chestnuts or persimmons, livestock toxicity for apple, and mulberry as fodder. A feral-swine caution waits until TWRA's wild hog page can be checked.
+
+## Why there are no stocking rates
+
+How many animals an acre can carry depends on the forage growing on that land, that season. It's the livestock version of a yield target, which this project doesn't set (see VISION.md). So the catalog gives **observe-and-move** guidance instead: watch the forage and the animals, and move them on.
