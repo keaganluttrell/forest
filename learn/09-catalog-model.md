@@ -91,7 +91,7 @@ The `usda-plants` adapter fills four plant fields from the [USDA PLANTS Database
 
 The fetch skips a plant that doesn't match (see Refreshing), so it has no snapshot entry and loads without USDA data. Today that's only thornless blackberry. Elderberry matches through a synonym: USDA files *Sambucus canadensis* under *Sambucus nigra* ssp. *canadensis* (SANIC4).
 
-**Symbol-only plants.** USDA has no Characteristics for some species, so those plants get a USDA symbol and nothing else: shade tolerance, nitrogen fixation, and bloom months stay unset rather than being entered by hand. Today they are apple (MAPU), comfrey (SYUP), wild strawberry (FRVI), maypop (PAIN6), and daffodil (NAPS).
+**Symbol-only plants.** USDA has no Characteristics for some species, so those plants get a USDA symbol and nothing else: shade tolerance, nitrogen fixation, and bloom months stay unset rather than being entered by hand. Today they are apple (MAPU), comfrey (SYUP), wild strawberry (FRVI), maypop (PAIN6), daffodil (NAPS), and Missouri gooseberry (RIMI).
 
 **Heights are not imported.** `heightFt` is a typical Middle TN value entered by hand. USDA's Height, Mature is national and often taller (red mulberry: USDA 70 ft, ours 35 ft). A height changes only when it falls outside a regional range from NC State Extension or UT Extension, and the plant's notes say where USDA differs a lot.
 

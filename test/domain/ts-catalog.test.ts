@@ -69,14 +69,33 @@ test("disease-resistant-apple-guild has a fixer, an insectary, and a groundcover
   }
 });
 
-test("the catalog has five patterns", () => {
+test("the catalog has seven patterns", () => {
   assert.deepEqual(catalog.patterns.map((p) => p.id), [
     "native-persimmon-guild",
     "pawpaw-understory",
     "disease-resistant-apple-guild",
     "under-black-walnut",
     "walnut-silvopasture",
+    "oak-guild",
+    "hickory-guild",
   ]);
+});
+
+test("oak-guild and hickory-guild keep Shepard's lists, each with a fixer, an insectary, and a groundcover, and no conflicts", () => {
+  const members: Record<string, string[]> = {
+    "oak-guild": ["white-oak", "american-hazelnut", "apple", "american-plum", "black-raspberry", "missouri-gooseberry", "summer-grape", "false-indigo", "wild-bergamot", "wild-strawberry"],
+    "hickory-guild": ["shagbark-hickory", "american-persimmon", "pawpaw", "american-plum", "black-raspberry", "elderberry", "summer-grape", "maypop", "false-indigo", "yarrow"],
+  };
+  for (const [id, expected] of Object.entries(members)) {
+    const p = findPattern(catalog, patternId(id));
+    assert.ok(p, id);
+    assert.deepEqual(p.members, expected, id);
+    const report = checkPattern(catalog, p, defaultRules, defaultChecks);
+    assert.ok(!report.findings.some((f) => f.severity === "conflict"), id);
+    for (const check of ["has-nitrogen-fixer", "has-insectary", "has-groundcover"]) {
+      assert.ok(report.findings.some((f) => f.check === check && f.severity === "ok"), `${id}: ${check}`);
+    }
+  }
 });
 
 test("every plant records its juglone status, or says it is unknown", () => {
@@ -96,7 +115,7 @@ test("every plant has a height, a spread, and growth numbers in range", () => {
   }
 });
 
-test("plum and muscadine record their toxicity to pets", () => {
+test("plum, muscadine, and summer grape record their toxicity to pets", () => {
   const caution = (id: string): string => {
     const u = catalog.units.find((x) => x.id === id);
     assert.ok(u, id);
@@ -104,6 +123,7 @@ test("plum and muscadine record their toxicity to pets", () => {
   };
   assert.match(caution("american-plum"), /cyanogenic glycosides.*ASPCA/);
   assert.match(caution("muscadine"), /kidney failure in dogs/);
+  assert.match(caution("summer-grape"), /kidney failure in dogs/);
 });
 
 test("chicken, sheep, and hog are livestock animals", () => {

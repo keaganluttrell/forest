@@ -64,6 +64,15 @@ Plant profiles with size, hardiness zones, light, bloom time, wildlife value, an
 
 [plants.ces.ncsu.edu](https://plants.ces.ncsu.edu/) · [Narcissus](https://plants.ces.ncsu.edu/plants/narcissus/) · [Narcissus pseudonarcissus](https://plants.ces.ncsu.edu/plants/narcissus-pseudonarcissus/)
 
+### UT Extension: home fruit series
+**Type:** extension publications · **Fit:** high (Tennessee)
+
+Free PDFs on growing fruit at home in Tennessee. *Selecting … for Residential Production in Tennessee* (W895) rates cultivars by difficulty and says which crops suit which parts of the state: blueberries (W895-A), caneberries (W895-B), grapes (W895-E), and peaches, plums, and cherries (W895-F). *Planting and Managing … for Residential Production in Tennessee* (W1297) covers site, planting, pruning, and pests for blueberries (W1297-A), caneberries (W1297-B), and strawberries (W1297-C). *Disease and Insect Control in Home Fruit Plantings* (PB1622) gives the spray schedules.
+
+**Use it for:** checking whether a fruit suits Middle TN before it goes in the catalog, as for black raspberry and summer grape, and for why peaches and cherries are left out.
+
+[W895 series](https://solutions.tennessee.edu/publicationseries/W895/) · [W1297 series](https://solutions.tennessee.edu/publicationseries/W1297/) · [PB1622](https://solutions.tennessee.edu/publication/PB1622/)
+
 ### Lady Bird Johnson Wildflower Center: Native Plant Database
 **Type:** database · **Fit:** medium (national, Texas-based)
 

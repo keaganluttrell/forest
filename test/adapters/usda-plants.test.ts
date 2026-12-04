@@ -378,14 +378,14 @@ test("apple is matched through the misapplied name: symbol only, no USDA propert
 
 test("every plant but thornless blackberry has a USDA symbol", () => {
   const plants = real.units.filter(isPlant);
-  assert.equal(plants.length, 24);
+  assert.equal(plants.length, 27);
   const without = plants.filter((p) => p.externalIds.usdaSymbol === undefined).map((p) => p.id);
   assert.deepEqual(without, ["thornless-blackberry"]);
-  assert.equal(snap.plants.length, 23);
+  assert.equal(snap.plants.length, 26);
   assert.ok(!snap.plants.some((e) => e.unit === "thornless-blackberry"));
 });
 
-test("wild bergamot, comfrey, daffodil, American hazelnut, white oak, and shagbark hickory match accepted names; elderberry matches through a synonym", () => {
+test("wild bergamot, comfrey, daffodil, American hazelnut, white oak, shagbark hickory, black raspberry, Missouri gooseberry, and summer grape match accepted names; elderberry matches through a synonym", () => {
   const cases: [string, string, string][] = [
     ["wild-bergamot", "MOFI", "accepted"],
     ["comfrey", "SYUP", "accepted"],
@@ -393,6 +393,9 @@ test("wild bergamot, comfrey, daffodil, American hazelnut, white oak, and shagba
     ["american-hazelnut", "COAM3", "accepted"],
     ["white-oak", "QUAL", "accepted"],
     ["shagbark-hickory", "CAOV2", "accepted"],
+    ["black-raspberry", "RUOC", "accepted"],
+    ["missouri-gooseberry", "RIMI", "accepted"],
+    ["summer-grape", "VIAE", "accepted"],
     ["elderberry", "SANIC4", "synonym"],
   ];
   for (const [id, symbol, status] of cases) {
@@ -404,8 +407,8 @@ test("wild bergamot, comfrey, daffodil, American hazelnut, white oak, and shagba
   }
 });
 
-test("comfrey, daffodil, wild strawberry, and maypop are symbol-only: no USDA properties", () => {
-  for (const id of ["comfrey", "daffodil", "wild-strawberry", "maypop"]) {
+test("comfrey, daffodil, Missouri gooseberry, wild strawberry, and maypop are symbol-only: no USDA properties", () => {
+  for (const id of ["comfrey", "daffodil", "missouri-gooseberry", "wild-strawberry", "maypop"]) {
     const p = realPlant(id);
     const e = snap.plants.find((x) => x.unit === id);
     assert.ok(e, id);

@@ -25,7 +25,7 @@ Middle TN has two main regions with very different soils. Figure out which one y
 **Highland Rim.** The higher land around the Basin (e.g. Cookeville and Manchester to the east, Dickson and Clarksville to the west).
 - Older, more weathered soils, often **cherty** (full of flint-like rock) and **more acidic**.
 - **Fragipan** layers in some soils perch water and limit root depth.
-- Better for acid-lovers like blueberries and chestnuts.
+- Better for acid-lovers like blueberries (where a soil test reads 5.5 or below *([UT W895-A](https://solutions.tennessee.edu/publication/W895A/))*) and chestnuts.
 
 To look up the exact soil series for your address, use the **USDA Web Soil Survey**. It's free and shows drainage class, depth to bedrock, and pH ranges.
 

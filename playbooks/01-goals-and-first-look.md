@@ -66,7 +66,7 @@ You have land (or a lease), and nothing is planted yet.
    - **Hickory**: *Prunus*, persimmon, pawpaw, berries, grape, fungi, forage, animals.
    - **Black walnut**: *Prunus*, berries, grapes, fungi, forage, livestock. Still run the sim's juglone check ([learn/08](../learn/08-modeling.md#design-checks)).
 
-The catalog has white oak and shagbark hickory (`npm run catalog -- show white-oak`). Tallamy's "keystone plants" are a different idea: the native plants that host the most caterpillars. See [resources/fauna.md](../resources/fauna.md) for that related list.
+The catalog has white oak and shagbark hickory, and a guild for each (`npm run catalog -- check oak-guild`, `hickory-guild`). Middle TN stand-ins for Shepard's lists: black raspberry for raspberry, Missouri gooseberry for currant and gooseberry, summer grape or muscadine for grape, and American plum for stone fruit *(W895-B, W895-E, W895-F)*. Summer grape still needs disease management *(W895-E)*; muscadine is the lower-spray grape, but UT warns that winter cold can damage muscadines in the eastern, northern and higher parts of the state, and vines can be killed back below 10°F *(W895-E)*. UT rates black raspberry "Challenging to grow in many parts of TN" *(W895-B)*. Peaches and cherries are left out: UT says "Stone fruits are the most challenging fruit crops to grow in Tennessee", and they need a spray program *(W895-F)*. UT's stone fruits include plums, so watch the American plum too. Tallamy's "keystone plants" are a different idea: the native plants that host the most caterpillars. See [resources/fauna.md](../resources/fauna.md) for that related list.
 
 **Water and keyline (before the first planting)**
 
@@ -121,4 +121,7 @@ The catalog has white oak and shagbark hickory (`npm run catalog -- show white-o
 - TDEC Division of Water Resources, G-DWR-UIC-01, "Regulation of karst features used for stormwater management under the UIC Class V injection well program" (Dec 2017), p. 1–2, 4. [PDF](https://www.tn.gov/content/dam/tn/environment/water/policy-and-guidance/DWR-UIC-G-01-Regulation_of_Karst_for_Stormwater_Management-120817.pdf)
 - Duncan & Krawczyk, *Keyline Water Management: Field Research & Education in the Capital Region* (BC Climate Action Initiative, 2018), p. ii–iii, 3, 57. [PDF](https://www.bcclimatechangeadaptation.ca/app/uploads/FI09-Keyline-Water-Management-CRD-2018-report.pdf)
 - Giambastiani et al., "Modelling the Effect of Keyline Practice on Soil Erosion Control", *Land* 12:100 (2023), p. 2. [Article](https://doi.org/10.3390/land12010100)
+- UT Extension, *Selecting Caneberries for Residential Production in Tennessee* (W895-B), Table 1. [Web page](https://solutions.tennessee.edu/publication/W895B/)
+- UT Extension, *Selecting Grapes for Residential Production in Tennessee* (W895-E), Tables 1–2. [Web page](https://solutions.tennessee.edu/publication/W895E/)
+- UT Extension, *Selecting Peaches, Plums, and Cherries for Residential Production in Tennessee* (W895-F), p. 1–2. [Web page](https://solutions.tennessee.edu/publication/W895F/)
 - Repo pages: [VISION.md](../VISION.md), [learn/05](../learn/05-soil-and-water.md), [learn/06](../learn/06-middle-tennessee.md), [learn/07](../learn/07-design-process.md), [learn/08](../learn/08-modeling.md), [resources/fauna.md](../resources/fauna.md).

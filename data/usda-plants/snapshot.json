@@ -1589,6 +1589,527 @@
       "characteristics": []
     },
     {
+      "unit": "black-raspberry",
+      "query": "Rubus occidentalis",
+      "checklistRows": [
+        {
+          "symbol": "RULEL",
+          "synonymSymbol": "RUOCL2",
+          "scientificNameWithAuthor": "Rubus occidentalis L. var. leucodermis (Douglas ex Torr. & A. Gray) Focke",
+          "commonName": "",
+          "family": ""
+        },
+        {
+          "symbol": "RUOC",
+          "synonymSymbol": "RUOCP2",
+          "scientificNameWithAuthor": "Rubus occidentalis L. var. pallidus L.H. Bailey",
+          "commonName": "",
+          "family": ""
+        },
+        {
+          "symbol": "RUOC",
+          "synonymSymbol": "",
+          "scientificNameWithAuthor": "Rubus occidentalis L.",
+          "commonName": "black raspberry",
+          "family": "Rosaceae"
+        }
+      ],
+      "profile": {
+        "Id": 91407,
+        "Symbol": "RUOC",
+        "AcceptedId": 91407,
+        "HasCharacteristics": true
+      },
+      "characteristics": [
+        {
+          "PlantCharacteristicName": "Adapted to Coarse Textured Soils",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Adapted to Fine Textured Soils",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Adapted to Medium Textured Soils",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Anaerobic Tolerance",
+          "PlantCharacteristicValue": "Low",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "CaCO3 Tolerance",
+          "PlantCharacteristicValue": "High",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Cold Stratification Required",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Drought Tolerance",
+          "PlantCharacteristicValue": "Medium",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fertility Requirement",
+          "PlantCharacteristicValue": "Medium",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fire Tolerance",
+          "PlantCharacteristicValue": "High",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Frost Free Days, Minimum",
+          "PlantCharacteristicValue": "129",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Hedge Tolerance",
+          "PlantCharacteristicValue": "None",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Moisture Use",
+          "PlantCharacteristicValue": "Medium",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Planting Density per Acre, Maximum",
+          "PlantCharacteristicValue": "4800",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Planting Density per Acre, Minimum",
+          "PlantCharacteristicValue": "1200",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Precipitation, Maximum",
+          "PlantCharacteristicValue": "45",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Precipitation, Minimum",
+          "PlantCharacteristicValue": "24",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Root Depth, Minimum (inches)",
+          "PlantCharacteristicValue": "12",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Salinity Tolerance",
+          "PlantCharacteristicValue": "None",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Shade Tolerance",
+          "PlantCharacteristicValue": "Medium",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Temperature, Minimum (°F)",
+          "PlantCharacteristicValue": "-28",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "pH, Maximum",
+          "PlantCharacteristicValue": "7.5",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "pH, Minimum",
+          "PlantCharacteristicValue": "5.2",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Active Growth Period",
+          "PlantCharacteristicValue": "Spring and Summer",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Bloat",
+          "PlantCharacteristicValue": "None",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "C:N Ratio",
+          "PlantCharacteristicValue": "Low",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Coppice Potential",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fall Conspicuous",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fire Resistant",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Flower Color",
+          "PlantCharacteristicValue": "White",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Flower Conspicuous",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Foliage Color",
+          "PlantCharacteristicValue": "Green",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Foliage Porosity Summer",
+          "PlantCharacteristicValue": "Moderate",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Foliage Porosity Winter",
+          "PlantCharacteristicValue": "Porous",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Foliage Texture",
+          "PlantCharacteristicValue": "Coarse",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fruit/Seed Color",
+          "PlantCharacteristicValue": "Purple",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fruit/Seed Conspicuous",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Growth Form",
+          "PlantCharacteristicValue": "Thicket Forming",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Growth Rate",
+          "PlantCharacteristicValue": "Rapid",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Height at 20 Years, Maximum (feet)",
+          "PlantCharacteristicValue": "5",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Height, Mature (feet)",
+          "PlantCharacteristicValue": "6.0",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Known Allelopath",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Leaf Retention",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Lifespan",
+          "PlantCharacteristicValue": "Short",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Low Growing Grass",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Nitrogen Fixation",
+          "PlantCharacteristicValue": "None",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Resprout Ability",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Shape and Orientation",
+          "PlantCharacteristicValue": "Erect",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Toxicity",
+          "PlantCharacteristicValue": "None",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Bloom Period",
+          "PlantCharacteristicValue": "Mid Spring",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Commercial Availability",
+          "PlantCharacteristicValue": "Routinely Available",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fruit/Seed Abundance",
+          "PlantCharacteristicValue": "High",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fruit/Seed Period Begin",
+          "PlantCharacteristicValue": "Summer",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fruit/Seed Period End",
+          "PlantCharacteristicValue": "Summer",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fruit/Seed Persistence",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Propagated by Bare Root",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Propagated by Bulb",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Propagated by Container",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Propagated by Corm",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Propagated by Cuttings",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Propagated by Seed",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Propagated by Sod",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Propagated by Sprigs",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Propagated by Tubers",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Seed Spread Rate",
+          "PlantCharacteristicValue": "Slow",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Seed per Pound",
+          "PlantCharacteristicValue": "335000",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Seedling Vigor",
+          "PlantCharacteristicValue": "Medium",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Small Grain",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Vegetative Spread Rate",
+          "PlantCharacteristicValue": "Rapid",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Berry/Nut/Seed Product",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Christmas Tree Product",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fodder Product",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Lumber Product",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Naval Store Product",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Nursery Stock Product",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Palatable Browse Animal",
+          "PlantCharacteristicValue": "High",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Palatable Graze Animal",
+          "PlantCharacteristicValue": "Low",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Palatable Human",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Post Product",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Protein Potential",
+          "PlantCharacteristicValue": "Low",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Pulpwood Product",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Veneer Product",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        }
+      ]
+    },
+    {
       "unit": "black-walnut",
       "query": "Juglans nigra",
       "checklistRows": [
@@ -4722,6 +5243,33 @@
         "Id": 69379,
         "Symbol": "PAIN6",
         "AcceptedId": 69379,
+        "HasCharacteristics": false
+      },
+      "characteristics": []
+    },
+    {
+      "unit": "missouri-gooseberry",
+      "query": "Ribes missouriense",
+      "checklistRows": [
+        {
+          "symbol": "RIMI",
+          "synonymSymbol": "RIMIO",
+          "scientificNameWithAuthor": "Ribes missouriense Nutt. var. ozarkanum Fassett",
+          "commonName": "",
+          "family": ""
+        },
+        {
+          "symbol": "RIMI",
+          "synonymSymbol": "",
+          "scientificNameWithAuthor": "Ribes missouriense Nutt.",
+          "commonName": "Missouri gooseberry",
+          "family": "Grossulariaceae"
+        }
+      ],
+      "profile": {
+        "Id": 88254,
+        "Symbol": "RIMI",
+        "AcceptedId": 88254,
         "HasCharacteristics": false
       },
       "characteristics": []
@@ -7866,6 +8414,550 @@
         {
           "PlantCharacteristicName": "Protein Potential",
           "PlantCharacteristicValue": "Low",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Pulpwood Product",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Veneer Product",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        }
+      ]
+    },
+    {
+      "unit": "summer-grape",
+      "query": "Vitis aestivalis",
+      "checklistRows": [
+        {
+          "symbol": "VIAEA2",
+          "synonymSymbol": "",
+          "scientificNameWithAuthor": "Vitis aestivalis Michx. var. aestivalis",
+          "commonName": "summer grape",
+          "family": "Vitaceae"
+        },
+        {
+          "symbol": "VIAEB",
+          "synonymSymbol": "VIAEA",
+          "scientificNameWithAuthor": "Vitis aestivalis Michx. var. argentifolia Fernald",
+          "commonName": "",
+          "family": ""
+        },
+        {
+          "symbol": "VIAEB",
+          "synonymSymbol": "",
+          "scientificNameWithAuthor": "Vitis aestivalis Michx. var. bicolor Deam",
+          "commonName": "summer grape",
+          "family": "Vitaceae"
+        },
+        {
+          "symbol": "VICIC2",
+          "synonymSymbol": "VIAEC",
+          "scientificNameWithAuthor": "Vitis aestivalis Michx. var. canescens Engelm.",
+          "commonName": "",
+          "family": ""
+        },
+        {
+          "symbol": "VICIC2",
+          "synonymSymbol": "VIAEC2",
+          "scientificNameWithAuthor": "Vitis aestivalis Michx. var. cinerea Engelm.",
+          "commonName": "",
+          "family": ""
+        },
+        {
+          "symbol": "VIAEL",
+          "synonymSymbol": "",
+          "scientificNameWithAuthor": "Vitis aestivalis Michx. var. lincecumii (Buckley) Munson",
+          "commonName": "long grape",
+          "family": "Vitaceae"
+        },
+        {
+          "symbol": "VIMO2",
+          "synonymSymbol": "VIAEM",
+          "scientificNameWithAuthor": "Vitis aestivalis Michx. var. monticola (Buckley) Engelm.",
+          "commonName": "",
+          "family": ""
+        },
+        {
+          "symbol": "VIAE",
+          "synonymSymbol": "",
+          "scientificNameWithAuthor": "Vitis aestivalis Michx.",
+          "commonName": "summer grape",
+          "family": "Vitaceae"
+        }
+      ],
+      "profile": {
+        "Id": 87468,
+        "Symbol": "VIAE",
+        "AcceptedId": 87468,
+        "HasCharacteristics": true
+      },
+      "characteristics": [
+        {
+          "PlantCharacteristicName": "Adapted to Coarse Textured Soils",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Adapted to Fine Textured Soils",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Adapted to Medium Textured Soils",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Anaerobic Tolerance",
+          "PlantCharacteristicValue": "Low",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "CaCO3 Tolerance",
+          "PlantCharacteristicValue": "Medium",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Cold Stratification Required",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Drought Tolerance",
+          "PlantCharacteristicValue": "High",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fertility Requirement",
+          "PlantCharacteristicValue": "Medium",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fire Tolerance",
+          "PlantCharacteristicValue": "Low",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Frost Free Days, Minimum",
+          "PlantCharacteristicValue": "120",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Hedge Tolerance",
+          "PlantCharacteristicValue": "None",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Moisture Use",
+          "PlantCharacteristicValue": "Medium",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Planting Density per Acre, Maximum",
+          "PlantCharacteristicValue": "300",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Planting Density per Acre, Minimum",
+          "PlantCharacteristicValue": "170",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Precipitation, Maximum",
+          "PlantCharacteristicValue": "55",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Precipitation, Minimum",
+          "PlantCharacteristicValue": "30",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Root Depth, Minimum (inches)",
+          "PlantCharacteristicValue": "16",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Salinity Tolerance",
+          "PlantCharacteristicValue": "None",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Shade Tolerance",
+          "PlantCharacteristicValue": "Low",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Temperature, Minimum (°F)",
+          "PlantCharacteristicValue": "-23",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "pH, Maximum",
+          "PlantCharacteristicValue": "7.0",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "pH, Minimum",
+          "PlantCharacteristicValue": "5.3",
+          "PlantCharacteristicCategory": "Growth Requirements",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Active Growth Period",
+          "PlantCharacteristicValue": "Spring and Summer",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Bloat",
+          "PlantCharacteristicValue": "None",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "C:N Ratio",
+          "PlantCharacteristicValue": "High",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Coppice Potential",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fall Conspicuous",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fire Resistant",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Flower Color",
+          "PlantCharacteristicValue": "Green",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Flower Conspicuous",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Foliage Color",
+          "PlantCharacteristicValue": "Green",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Foliage Porosity Summer",
+          "PlantCharacteristicValue": "Moderate",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Foliage Porosity Winter",
+          "PlantCharacteristicValue": "Porous",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Foliage Texture",
+          "PlantCharacteristicValue": "Fine",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fruit/Seed Color",
+          "PlantCharacteristicValue": "Black",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fruit/Seed Conspicuous",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Growth Form",
+          "PlantCharacteristicValue": "Multiple Stem",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Growth Rate",
+          "PlantCharacteristicValue": "Rapid",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Height, Mature (feet)",
+          "PlantCharacteristicValue": "30.0",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Known Allelopath",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Leaf Retention",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Lifespan",
+          "PlantCharacteristicValue": "Long",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Low Growing Grass",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Nitrogen Fixation",
+          "PlantCharacteristicValue": "None",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Resprout Ability",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Shape and Orientation",
+          "PlantCharacteristicValue": "Climbing",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Toxicity",
+          "PlantCharacteristicValue": "None",
+          "PlantCharacteristicCategory": "Morphology/Physiology",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Bloom Period",
+          "PlantCharacteristicValue": "Late Spring",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Commercial Availability",
+          "PlantCharacteristicValue": "No Known Source",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fruit/Seed Abundance",
+          "PlantCharacteristicValue": "Medium",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fruit/Seed Period Begin",
+          "PlantCharacteristicValue": "Summer",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fruit/Seed Period End",
+          "PlantCharacteristicValue": "Fall",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fruit/Seed Persistence",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Propagated by Bare Root",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Propagated by Bulb",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Propagated by Container",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Propagated by Corm",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Propagated by Cuttings",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Propagated by Seed",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Propagated by Sod",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Propagated by Sprigs",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Propagated by Tubers",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Seed Spread Rate",
+          "PlantCharacteristicValue": "Slow",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Seed per Pound",
+          "PlantCharacteristicValue": "17000",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Seedling Vigor",
+          "PlantCharacteristicValue": "Low",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Small Grain",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Vegetative Spread Rate",
+          "PlantCharacteristicValue": "Moderate",
+          "PlantCharacteristicCategory": "Reproduction",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Berry/Nut/Seed Product",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Christmas Tree Product",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Fodder Product",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Lumber Product",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Naval Store Product",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Nursery Stock Product",
+          "PlantCharacteristicValue": "No",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Palatable Browse Animal",
+          "PlantCharacteristicValue": "High",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Palatable Graze Animal",
+          "PlantCharacteristicValue": "Low",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Palatable Human",
+          "PlantCharacteristicValue": "Yes",
+          "PlantCharacteristicCategory": "Suitability/Use",
+          "CultivarName": null
+        },
+        {
+          "PlantCharacteristicName": "Post Product",
+          "PlantCharacteristicValue": "No",
           "PlantCharacteristicCategory": "Suitability/Use",
           "CultivarName": null
         },
