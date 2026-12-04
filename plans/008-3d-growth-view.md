@@ -86,7 +86,7 @@ Run `npm run check` after each step.
    - The banner text is present.
 
 3. **Viewer code** (`src/adapters/view/viewer.js`). Plain browser JavaScript (decision 2), read from disk by `html.ts` and inlined. It stays small, about 250 lines, with no build step.
-   - **Ground:** a plane the size of the site with a 10 ft grid and an "N" marker on the north edge. Axes follow the repo: x = east, y = south, which is three.js +z, so north is −z.
+   - **Ground:** a plane the size of the site with a 10 ft grid (100 ft on sites over 200 ft across, added later) and an "N" marker on the north edge. Axes follow the repo: x = east, y = south, which is three.js +z, so north is −z.
    - **Shapes by layer**, scaled each year from height and spread:
      - canopy and sub-canopy: a trunk cylinder with a dome crown on the upper part
      - shrub: an ellipsoid from the ground up

@@ -45,11 +45,13 @@ container.appendChild(renderer.domElement);
 const world = new THREE.Scene();
 world.background = new THREE.Color(0xdfe9f0);
 
-const camera = new THREE.PerspectiveCamera(45, 1, 0.5, 2000);
 const span = Math.max(W, L);
 const maxHeight = Math.max(1, ...scene.frames.flatMap((f) => f.plants.map((p) => p.heightFt)));
 // Far enough back to fit the site and its tallest plant, from the south-east, looking north.
-const fit = Math.max(span, maxHeight * 1.6);
+// On a big site (a farm, not a yard) start a little closer: the whole field still fits.
+const fit = Math.max(span * 0.8, maxHeight * 1.6);
+// Draw distance scales with the site, so the far side of a big field isn't clipped.
+const camera = new THREE.PerspectiveCamera(45, 1, 0.5, fit * 8);
 camera.position.set(fit * 0.6, fit * 0.7, fit * 1.25);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.set(0, maxHeight * 0.3, 0);
@@ -74,15 +76,17 @@ sc.near = 1;
 sc.far = sunDist * 2.5;
 world.add(sun);
 
-// ── Ground: the site rectangle, a 10 ft grid, and a north marker ──────────
+// ── Ground: the site rectangle, a grid, and a north marker ────────────────
+// 10 ft squares on a yard-sized site; 100 ft on anything over 200 ft across.
+const GRID_FT = span > 200 ? 100 : 10;
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(W, L), new THREE.MeshLambertMaterial({ color: 0xb7c99a }));
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 world.add(ground);
 
 const gridPts = [];
-for (let x = 0; x <= W; x += 10) gridPts.push(x - W / 2, 0.02, -L / 2, x - W / 2, 0.02, L / 2);
-for (let z = 0; z <= L; z += 10) gridPts.push(-W / 2, 0.02, z - L / 2, W / 2, 0.02, z - L / 2);
+for (let x = 0; x <= W; x += GRID_FT) gridPts.push(x - W / 2, 0.02, -L / 2, x - W / 2, 0.02, L / 2);
+for (let z = 0; z <= L; z += GRID_FT) gridPts.push(-W / 2, 0.02, z - L / 2, W / 2, 0.02, z - L / 2);
 const gridGeo = new THREE.BufferGeometry();
 gridGeo.setAttribute("position", new THREE.Float32BufferAttribute(gridPts, 3));
 world.add(new THREE.LineSegments(gridGeo, new THREE.LineBasicMaterial({ color: 0x7f9466 })));
@@ -98,11 +102,12 @@ function textSprite(text) {
   g.textBaseline = "middle";
   g.fillText(text, 64, 70);
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c) }));
-  s.scale.set(5, 5, 1);
+  const size = Math.max(5, span / 40);
+  s.scale.set(size, size, 1);
   return s;
 }
 const north = textSprite("N");
-north.position.set(0, 3, -L / 2 - 4);
+north.position.set(0, Math.max(3, span / 80), -L / 2 - Math.max(4, span / 60));
 world.add(north);
 
 // ── Plants: meshes built once; each year only scale, color, visibility ────

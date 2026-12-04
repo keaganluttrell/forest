@@ -92,7 +92,7 @@ npm run view -- sites/my-yard/site.ts --years 40
 | Cylinder at the plant's height and spread (a low disc for groundcover, a column for a tall sunchoke) | Herbaceous, groundcover, and root crops |
 | Thin column | Vine |
 
-Each species has one color. A plant turns **grey** when it gets less light than its `minLight`, the same plants the summary counts as `shaded`. A **stump** marks a plant that died. The compass shows north. Shadows fall north from one sun at the site's `sunElevationDeg`.
+The ground grid is in 10 ft squares on a yard, or 100 ft squares on a site over 200 ft across. Each species has one color. A plant turns **grey** when it gets less light than its `minLight`, the same plants the summary counts as `shaded`. A **stump** marks a plant that died. The compass shows north. Shadows fall north from one sun at the site's `sunElevationDeg`.
 
 **Limits:**
 - The page adds no math. Every size, light value, and death comes from the sim above, so the view has every limit listed under "What it ignores".
