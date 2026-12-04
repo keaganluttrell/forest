@@ -70,6 +70,14 @@ test("catalog show cattle prints its toxic-to edges", () => {
   assert.ok(r.output.includes("toxic-to"), r.output);
 });
 
+test("catalog show shiitake prints its method, mushroom months, and white oak edge", () => {
+  const r = run("src/adapters/cli/catalog.ts", ["show", "shiitake"]);
+  assert.equal(r.status, 0, r.output);
+  assert.ok(r.output.includes("fungus, log, non-native"), r.output);
+  assert.ok(r.output.includes("produces: mushroom (Mar, Apr, May, Jun, Jul, Aug, Sep, Oct)"), r.output);
+  assert.ok(r.output.includes("Shiitake acquires-nutrients-from White oak"), r.output);
+});
+
 test("npm run view writes the page and says where", () => {
   const dir = mkdtempSync(join(tmpdir(), "forest-view-"));
   const out = join(dir, "page.html");

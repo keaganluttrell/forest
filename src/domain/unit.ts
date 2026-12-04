@@ -33,7 +33,7 @@ export const TRAITS = [
 ] as const;
 export type Trait = (typeof TRAITS)[number];
 
-export type ProductKind = "fruit" | "nut" | "berry" | "leaf" | "flower" | "tuber" | "spice" | "mulch";
+export type ProductKind = "fruit" | "nut" | "berry" | "leaf" | "flower" | "tuber" | "spice" | "mulch" | "mushroom";
 
 export interface Product {
   what: ProductKind;
@@ -111,8 +111,19 @@ export interface Animal extends UnitBase {
   livestock: boolean;
 }
 
+/**
+ * How a fungus is grown outdoors. Cornell Small Farms' "Preferred Methods"
+ * (bolts, stumps, beds) and NC State Extension's logs, totems, and beds.
+ * A bolt is a cut log.
+ */
+export const CULTIVATION_METHODS = ["log", "stump", "totem", "bed"] as const;
+export type CultivationMethod = (typeof CULTIVATION_METHODS)[number];
+
+/** A cultivated mushroom. Not a layer: fungi aren't placed or simulated (see learn/09). */
 export interface Fungus extends UnitBase {
   kind: "fungus";
+  methods: CultivationMethod[];
+  produces: Product[];
 }
 
 export type Unit = Plant | Animal | Fungus;

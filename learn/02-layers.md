@@ -35,6 +35,8 @@ A natural forest edge has plants at every height. A food forest uses each one. T
 **Vine.** Climbers use vertical space. Give them a trellis or a tree that can handle them. Never let a vigorous vine climb a young fruit tree.
 *Examples: maypop, muscadine, hardy kiwi, groundnut (a nitrogen-fixer with edible tubers; the catalog files it as a vine because it climbs).*
 
+**Fungi are not a layer here.** Some guides count mushrooms as an eighth, "fungal" layer. NCAT describes forest gardens with "up to eight vertical layers of plants and fungi", and Nashville's Grow Enrichment food forest lists wine cap as its "Fungal Layer" *(NCAT IP651)*. Dave Jacke's online synopsis of *Edible Forest Gardens* treats layers as vegetation and puts mushrooms under food webs, so the catalog keeps fungi as their own kind of unit, with how they're grown instead of a height ([09](09-catalog-model.md#1-unit-a-living-thing-with-properties)).
+
 ## The sun budget
 
 Every layer competes for the same sunlight. Two rules handle most of it:

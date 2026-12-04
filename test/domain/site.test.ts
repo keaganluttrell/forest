@@ -5,7 +5,7 @@ import type { Catalog } from "../../src/domain/catalog.ts";
 import { unitId } from "../../src/domain/ids.ts";
 import { checkSite, fmtZone } from "../../src/domain/site-checks.ts";
 import { hasPollinationPartner, placePlantings, type Planting, type Site } from "../../src/domain/site.ts";
-import { animal, plant } from "./fixtures.ts";
+import { animal, fungus, plant } from "./fixtures.ts";
 
 const walnut = plant("walnut", ["makes-juglone"], { commonName: "Black walnut", layer: "canopy", spreadFt: 50 });
 const apple = plant("apple", ["juglone-sensitive"], { commonName: "Apple" });
@@ -19,8 +19,9 @@ const elderberry = plant("elderberry", [], { commonName: "Elderberry", layer: "s
 const grape = plant("grape", [], { commonName: "Grape", layer: "vine", spreadFt: 20 });
 const muscadine = plant("muscadine", [], { commonName: "Muscadine", zones: { min: 7, max: 10 } });
 const deer = animal("deer", { group: "mammal" });
+const shiitake = fungus("shiitake");
 
-const catalog: Catalog = { units: [walnut, apple, pawpaw, spicebush, elderberry, grape, muscadine, deer], relationships: [], sources: [], patterns: [] };
+const catalog: Catalog = { units: [walnut, apple, pawpaw, spicebush, elderberry, grape, muscadine, deer, shiitake], relationships: [], sources: [], patterns: [] };
 
 type P = Omit<Planting, "plantId"> & { plantId: string };
 const site = (plantings: P[], extra: Partial<Site> = {}): Site => ({
@@ -47,15 +48,16 @@ test("placePlantings resolves each planting's plant, in order", () => {
   assert.deepEqual(placements.map((p) => [p.index, p.plant.id]), [[0, "pawpaw"], [1, "apple"]]);
 });
 
-test("placePlantings: an unknown id or a non-plant unit is a conflict", () => {
+test("placePlantings: an unknown id or a non-plant unit (animal or fungus) is a conflict", () => {
   const { placements, errors } = placePlantings(
-    site([{ plantId: "ghost", x: 0, y: 0 }, { plantId: "pawpaw", x: 0, y: 0 }, { plantId: "deer", x: 0, y: 0 }]),
+    site([{ plantId: "ghost", x: 0, y: 0 }, { plantId: "pawpaw", x: 0, y: 0 }, { plantId: "deer", x: 0, y: 0 }, { plantId: "shiitake", x: 0, y: 0 }]),
     catalog,
   );
   assert.deepEqual(placements.map((p) => p.index), [1]);
   assert.deepEqual(errors.map((e) => [e.severity, e.message]), [
     ["conflict", 'Planting #0: unknown plant id "ghost".'],
     ["conflict", 'Planting #2: "deer" is not a plant (kind: animal).'],
+    ["conflict", 'Planting #3: "shiitake" is not a plant (kind: fungus).'],
   ]);
 });
 

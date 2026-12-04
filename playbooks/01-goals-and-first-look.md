@@ -66,6 +66,8 @@ You have land (or a lease), and nothing is planted yet.
    - **Hickory**: *Prunus*, persimmon, pawpaw, berries, grape, fungi, forage, animals.
    - **Black walnut**: *Prunus*, berries, grapes, fungi, forage, livestock. Still run the sim's juglone check ([learn/08](../learn/08-modeling.md#design-checks)).
 
+   The catalog has shiitake (on oak logs), oyster, and wine cap (in wood chips): `npm run catalog -- show shiitake`.
+
 The catalog has white oak and shagbark hickory, and a guild for each (`npm run catalog -- check oak-guild`, `hickory-guild`). Middle TN stand-ins for Shepard's lists: black raspberry for raspberry, Missouri gooseberry for currant and gooseberry, summer grape or muscadine for grape, and American plum for stone fruit *(W895-B, W895-E, W895-F)*. Summer grape still needs disease management *(W895-E)*; muscadine is the lower-spray grape, but UT warns that winter cold can damage muscadines in the eastern, northern and higher parts of the state, and vines can be killed back below 10°F *(W895-E)*. UT rates black raspberry "Challenging to grow in many parts of TN" *(W895-B)*. Peaches and cherries are left out: UT says "Stone fruits are the most challenging fruit crops to grow in Tennessee", and they need a spray program *(W895-F)*. UT's stone fruits include plums, so watch the American plum too. Tallamy's "keystone plants" are a different idea: the native plants that host the most caterpillars. See [resources/fauna.md](../resources/fauna.md) for that related list.
 
 **Water and keyline (before the first planting)**

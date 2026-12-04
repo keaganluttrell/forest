@@ -1,6 +1,6 @@
 # Flora
 
-Plant databases and lists. Use these to check the plant catalog in [`src/adapters/ts-catalog/units.ts`](../src/adapters/ts-catalog/units.ts). Growth numbers are each plant's `growth` field in the same file.
+Plant and mushroom databases and lists. Use these to check the catalog in [`src/adapters/ts-catalog/units.ts`](../src/adapters/ts-catalog/units.ts). Growth numbers are each plant's `growth` field in the same file.
 
 ## Is it native here?
 
@@ -108,6 +108,73 @@ Native plant profiles with light, water, and soil needs, bloom times, and wildli
 **Use it for:** checking light and soil needs (`minLight`, notes) for native plants.
 
 [wildflower.org/plants](https://www.wildflower.org/plants/)
+
+## Mushrooms
+
+Sources for the cultivated fungi in the catalog: shiitake, oyster, and wine cap. All cover growing mushrooms, not foraging wild ones.
+
+### University of Kentucky Center for Crop Diversification: mushroom crop profiles
+**Type:** extension publications · **Fit:** high (Tennessee and Kentucky)
+
+*Growing and Marketing Mushrooms in Tennessee: Basic Considerations* (CCD-CPA-CP-5, 2022, with UT's Center for Profitable Agriculture) covers outdoor log production in Tennessee, good woods, contaminants, and the season: "In this region, mushrooms can be reliably produced outdoors from March through October." *Gourmet & Medicinal Mushrooms* (CCD-CP-79, 2021) covers wine cap beds and native range, and warns that reishi can kill hardwoods. No license is stated.
+
+**Use it for:** the harvest months of every fungus, oyster woods, and wine cap's bed, site, and harvest stage.
+
+[CP-5](https://ccd.uky.edu/sites/default/files/2024-12/ccd-cpa-cp-5_mushrooms.pdf) · [CP-79](https://ccd.uky.edu/sites/default/files/2024-11/ccd-cp-079_gourmet-and-medicinal-mushrooms.pdf)
+
+### USDA National Agroforestry Center: Farming Exotic Mushrooms in the Forest
+**Type:** government · **Fit:** medium (national)
+
+Agroforestry Note AN-13 (1999): log size, when to cut, inoculation, the laying yard's shade, and how long logs fruit. A US federal government work.
+
+**Use it for:** shiitake's log and shade numbers.
+
+[AN-13](https://www.fs.usda.gov/nac/assets/documents/agroforestrynotes/an13ff02.pdf)
+
+### Alabama Cooperative Extension: Shiitake Mushroom Gardening
+**Type:** extension publication · **Fit:** high (Alabama, a near neighbor)
+
+UNP-0027 (revised May 2026): which oaks to use and how long each takes to fruit, strains and their fruiting temperatures, and Trichoderma. © 2026 Alabama Cooperative Extension System, all rights reserved, so quote only.
+
+**Use it for:** why white oak, and strain choice.
+
+[UNP-0027](https://www.aces.edu/wp-content/uploads/2026/05/UNP-0027_ShiitakeMushroomGardening_051826_RL.pdf)
+
+### Cornell Small Farms: Outdoor Production
+**Type:** extension · **Fit:** medium (New York)
+
+A table of six outdoor mushrooms, their woods, and their preferred methods (bolts, stumps, beds), with notes on each. © 2026 Cornell Small Farms Program, all rights reserved, so quote only.
+
+**Use it for:** the catalog's `methods` values, oyster and wine cap fruiting, and which mushrooms are reliable outdoors.
+
+[smallfarms.cornell.edu/resources/outdoor-production](https://smallfarms.cornell.edu/resources/outdoor-production/)
+
+### N.C. Cooperative Extension: county mushroom articles
+**Type:** extension · **Fit:** medium (North Carolina)
+
+Richmond County's *Outdoor Mushroom Cultivation* (2025) covers logs, totems, and beds. Henderson County's *Forcing Shiitake Mushroom Logs to Fruit* (2020) covers forcing and harvest. No license is stated.
+
+**Use it for:** totems for oyster, wood chips for wine cap, and the shiitake → white oak link.
+
+[Richmond](https://richmond.ces.ncsu.edu/news/outdoor-mushroom-cultivation/) · [Henderson](https://henderson.ces.ncsu.edu/news/forcing-shiitake-mushroom-logs-to-fruit/)
+
+### Missouri Department of Conservation: Field Guide
+**Type:** field guide · **Fit:** medium (Missouri, a near neighbor)
+
+Wild mushroom profiles with habitat, range, and look-alikes. © 2026 Conservation Commission of Missouri, all rights reserved, so quote only.
+
+**Use it for:** oyster's native range and the "be absolutely sure of the ID" caution. Not for foraging advice: the catalog leaves wild mushrooms out ([learn/09](../learn/09-catalog-model.md#1-unit-a-living-thing-with-properties)).
+
+[Oyster mushroom](https://mdc.mo.gov/discover-nature/field-guide/oyster-mushroom)
+
+### NCAT ATTRA: Community Forest Gardens
+**Type:** nonprofit publication · **Fit:** medium (national, with a Nashville case study)
+
+*Community Forest Gardens: Case Studies Throughout the United States* (IP651, 2023). It describes forest gardens as having "up to eight vertical layers of plants and fungi", and three of its eight case studies list a "Fungal Layer". Grow Enrichment at Two Rivers Park, Nashville (zone 7a), lists wine cap.
+
+**Use it for:** a Middle TN example of a fungus in a food forest.
+
+[IP651](https://www.ncat.org/publication/community-forest-gardens-case-studies/)
 
 ## Soil
 

@@ -61,6 +61,7 @@ The **plant table** shows each plant's height, spread, and light in the last yea
 - Plants spreading (suckering pawpaws, running maypop)
 - Timing in the design checks. They use mature sizes and the full plan, not any given year, so a partner planted in year 25 satisfies the pollination check
 - Partners and light in first harvest. A plant with no partner, or in shade, still gets its first harvest on time
+- Fungi. Shiitake, oyster, and wine cap are in the catalog, but a site can't place them (a fungus id in a planting is a conflict), so the sim and the 3D view never see them. A later version could add a log yard and check its shade against the light model: shiitake logs want 75–80% shade (NAC AN-13)
 
 ## The golden snapshot
 

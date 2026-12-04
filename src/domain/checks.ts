@@ -89,7 +89,7 @@ export interface PatternReport {
   findings: Finding[];
   /** Relationships among members. */
   inside: Relationship[];
-  /** Wild animals and fungi outside the pattern linked to members by a helping edge (habitat, beneficials). Livestock isn't counted here. */
+  /** Wild animals outside the pattern linked to members by a helping edge (habitat, beneficials). Livestock and fungi aren't counted here. */
   supports: Unit[];
   /** Edges between a member and an outside livestock unit (forage, cleanup, toxicity), helping or harming. */
   livestock: Relationship[];
@@ -112,7 +112,7 @@ export function checkPattern(catalog: Catalog, pattern: Pattern, rules: readonly
 
   // Either direction: "pawpaw host-of swallowtail" and "wasps visit-flowers-of yarrow" both mean the member supports it.
   const supportIds = new Set(outside.filter((r) => r.effect === "helps").map((r) => (ids.has(r.from) ? r.to : r.from)));
-  const supports = catalog.units.filter((u) => supportIds.has(u.id) && !isPlant(u) && !isLivestock(u));
+  const supports = catalog.units.filter((u) => supportIds.has(u.id) && u.kind === "animal" && !isLivestock(u));
   const livestockIds = new Set(catalog.units.filter(isLivestock).map((u) => u.id));
   const livestock = outside.filter((r) => livestockIds.has(ids.has(r.from) ? r.to : r.from));
 

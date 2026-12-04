@@ -178,3 +178,28 @@ test("black locust feeds nitrogen to apple, and no nitrogen edge goes into groun
   assert.ok(derived.some((r) => r.from === "black-locust" && r.to === "apple" && r.kind === "nitrogen" && r.effect === "helps"));
   assert.ok(!derived.some((r) => r.to === "groundnut" && r.kind === "nitrogen"));
 });
+
+test("the fungi are shiitake, oyster, and wine cap, each with a method, a mushroom, and an identification caution", () => {
+  const fungi = catalog.units.filter((u) => u.kind === "fungus");
+  assert.deepEqual(fungi.map((u) => u.id), ["shiitake", "oyster-mushroom", "wine-cap"]);
+  for (const u of fungi) {
+    assert.ok(u.methods.length > 0, `${u.id}: methods`);
+    assert.ok(u.produces.some((p) => p.what === "mushroom"), `${u.id}: a mushroom product`);
+    assert.ok(u.cautions.some((c) => /sure/i.test(c)), `${u.id}: an identification caution`);
+  }
+});
+
+test("shiitake acquires nutrients from white oak, citing a recorded source", () => {
+  const edge = catalog.relationships.find((r) => r.from === "shiitake" && r.to === "white-oak");
+  assert.ok(edge);
+  assert.equal(edge.kind, "acquires-nutrients-from");
+  const evidence = edge.evidence;
+  assert.ok(evidence.level === "extension" && catalog.sources.some((s) => s.id === evidence.source), JSON.stringify(evidence));
+});
+
+test("oak-guild doesn't list shiitake as wildlife", () => {
+  const p = findPattern(catalog, patternId("oak-guild"));
+  assert.ok(p);
+  const report = checkPattern(catalog, p, defaultRules, defaultChecks);
+  assert.ok(!report.supports.some((u) => u.kind === "fungus"), report.supports.map((u) => u.id).join(", "));
+});

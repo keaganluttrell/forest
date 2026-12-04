@@ -43,11 +43,14 @@ function usdaLine(p: Plant): string | undefined {
 }
 
 function describe(u: Unit): string[] {
-  const detail = u.kind === "plant" ? `, ${u.layer}, ~${u.heightFt} ft, zones ${u.zones.min}–${u.zones.max}` : u.kind === "animal" ? `, ${u.group}${u.livestock ? ", livestock" : ""}` : "";
+  const detail =
+    u.kind === "plant" ? `, ${u.layer}, ~${u.heightFt} ft, zones ${u.zones.min}–${u.zones.max}` : u.kind === "animal" ? `, ${u.group}${u.livestock ? ", livestock" : ""}` : `, ${u.methods.join(", ")}`;
   const lines = [`${u.commonName} (${u.scientificName})`, `  ${u.kind}${detail}, ${u.native ? "native" : "non-native"}`];
   if (u.traits.length) lines.push(`  traits: ${u.traits.join(", ")}`);
-  if (isPlant(u)) {
+  if (u.kind !== "animal") {
     lines.push(u.produces.length ? `  produces: ${u.produces.map((p) => `${p.what} (${months(p.months)})`).join("; ")}` : "  produces: nothing to harvest");
+  }
+  if (isPlant(u)) {
     const usda = usdaLine(u);
     if (usda) lines.push(usda);
   }

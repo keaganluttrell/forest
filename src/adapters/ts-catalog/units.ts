@@ -1,5 +1,5 @@
 /**
- * The plant and animal catalog, entered by hand. Values are typical for
+ * The plant, animal, and fungus catalog, entered by hand. Values are typical for
  * Middle Tennessee: typical ranges collapsed to one value so the simulation
  * can use them. Real plants vary a lot with cultivar, soil, and care. Treat
  * them as starting points and correct them with your own observations.
@@ -16,6 +16,15 @@ import { unitId } from "../../domain/ids.ts";
 import type { Unit } from "../../domain/unit.ts";
 
 const TN_IPC = "Not on the Tennessee Invasive Plant Council list (natural areas list, checked 2026-12-02).";
+
+/** March–October for every fungus: CP-5's figure for mushrooms in general, not per species. */
+const MUSHROOM_MONTHS = [3, 4, 5, 6, 7, 8, 9, 10] as const;
+const MUSHROOM_MONTHS_NOTE =
+  "Harvest months are rough: UK CCD CP-5 says 'In this region, mushrooms can be reliably produced outdoors from March through October', for outdoor mushrooms in general, not this species.";
+const MUSHROOM_ID =
+  "Eat only a mushroom you're sure is the one you grew. Other fungi colonize logs and chips too, such as the green mold Trichoderma (UK CCD CP-5; ACES UNP-0027).";
+const MUSHROOM_FIRST_TIME =
+  "MDC: 'Always be cautious when eating edible mushrooms. Be absolutely sure of the ID, and only eat a small amount the first time you try it to avoid a reaction.'";
 
 export const units: Unit[] = [
   // ── Canopy ────────────────────────────────────────────────────────────────
@@ -1092,6 +1101,69 @@ export const units: Unit[] = [
       "UMCA AF1001: while trees are getting established, keep livestock off the site, or protect the young trees, for example with electric fence.",
       "For the signs that trees are ready for cattle, and when to move them, see playbook 04 ('Cattle': ready when, move when).",
       "No stocking rate: see learn/10, 'Why there are no stocking rates'.",
+    ],
+    externalIds: {},
+  },
+
+  // ── Fungi ─────────────────────────────────────────────────────────────────
+  // Cultivated only, no wild foraging (learn/09). Not placed or simulated.
+  {
+    kind: "fungus",
+    id: unitId("shiitake"),
+    commonName: "Shiitake",
+    scientificName: "Lentinula edodes",
+    native: false,
+    methods: ["log"],
+    produces: [{ what: "mushroom", months: [...MUSHROOM_MONTHS], note: "Pick when the gills show under the cap and the edge is still slightly curled (NC State, Henderson)" }],
+    traits: [],
+    cautions: [MUSHROOM_ID, MUSHROOM_FIRST_TIME, "Logs are heavy: 'a log four feet by eight inches can weigh up to 80 pounds!' (NAC AN-13)."],
+    notes: [
+      "Not native: 'a Japanese mushroom', grown on native hardwood logs (Tuskegee p. 92).",
+      "Wood: 'Oaks have proven to be some of the most productive species' (NAC AN-13). White oak group species are the most productive and the least bothered by weed fungi, but take up to 8–12 months to first fruit. Red oaks and sweetgum fruit in 6–8 months but need more care (ACES UNP-0027).",
+      "Logs 3–8 in. across and 2–4 ft long, cut from trees alive at cutting, roughly Thanksgiving to St. Patrick's Day. Inoculate within two weeks of felling (NAC AN-13).",
+      "Spawn run of 6–18 months in a laying yard with 75–80% shade, then fruiting one to several times a year for up to six years (NAC AN-13). Tuskegee says 80% or more shade, and 3–5 years of mushrooms depending on log diameter (p. 95).",
+      "Strains are cool-season, warm-season, or wide-range (NAC AN-13). ACES UNP-0027 gives their fruiting temperatures: cool 41–68°F, wide range 50–80°F, warm 50–86°F.",
+      "Cornell Small Farms: 'ONLY log shiitake can be reliably cultivated outdoors as a commercial crop.'",
+      MUSHROOM_MONTHS_NOTE,
+    ],
+    externalIds: {},
+  },
+  {
+    kind: "fungus",
+    id: unitId("oyster-mushroom"),
+    commonName: "Oyster mushroom",
+    scientificName: "Pleurotus ostreatus",
+    native: true,
+    methods: ["log", "stump", "totem"],
+    produces: [{ what: "mushroom", months: [...MUSHROOM_MONTHS] }],
+    traits: [],
+    cautions: [MUSHROOM_ID, MUSHROOM_FIRST_TIME],
+    notes: [
+      "Native status from a neighbor state: MDC lists it statewide in Missouri, growing on stumps, logs, and trunks of deciduous trees. No Tennessee source was read.",
+      "Wood: poplar, tulip poplar, willow, and box elder (Cornell Small Farms). UK CCD CP-5 and NC State (Richmond) name poplar, willow, and box elder. None of these trees are in the catalog, so there's no edge.",
+      "Grown on logs, on stumps, or on totems: larger logs that stand up on their end (Cornell Small Farms), freshly cut (NC State, Richmond). NC State (Richmond) totems: logs 8–12 in. across, cut into 1 ft sections and stacked up to three high, in shade.",
+      "Fruits one to three times over the growing season (Cornell Small Farms; NC State, Richmond).",
+      MUSHROOM_MONTHS_NOTE,
+    ],
+    externalIds: {},
+  },
+  {
+    kind: "fungus",
+    id: unitId("wine-cap"),
+    commonName: "Wine cap",
+    scientificName: "Stropharia rugosoannulata",
+    native: true,
+    methods: ["bed"],
+    produces: [{ what: "mushroom", months: [...MUSHROOM_MONTHS], note: "Pick while the cap is bell-shaped and the gills are still white (UK CCD CP-79)" }],
+    traits: [],
+    cautions: [MUSHROOM_ID, MUSHROOM_FIRST_TIME],
+    notes: [
+      "Native status from a neighbor state: 'its native range also includes Kentucky' (UK CCD CP-79). Tuskegee finds it on the forest floor and, in more open areas, even in grassy areas (p. 93). No Tennessee source was read.",
+      "Grown in a bed of hardwood chips or straw. Chips don't need to be fresh: 'Woodchips that are 6 months old are perfectly fine' (NC State, Richmond). A use for free arborist chips (playbook 01).",
+      "Site: a wooded site or mulch bed on a north- or east-facing slope, which stays cooler and moister. Clear about 4 by 8 ft. Add wood chips each year for three to four seasons of production (UK CCD CP-79).",
+      "Fruits 2–6 months after inoculation (Cornell Small Farms; NC State, Richmond). CP-79 calls fruiting 'highly variable, typically between two months and one year'.",
+      "Middle TN example: Grow Enrichment's food forest at Two Rivers Park, Nashville (zone 7a), lists wine cap as its 'Fungal Layer' (NCAT IP651).",
+      MUSHROOM_MONTHS_NOTE,
     ],
     externalIds: {},
   },

@@ -91,6 +91,51 @@ export const sources: Source[] = [
     url: "https://research.fs.usda.gov/feis/species-reviews/chafas",
     license: "US federal government work (USDA Forest Service). Quoted with citation.",
   },
+  // ── Fungi (resources/flora.md, "Mushrooms") ──
+  {
+    id: sourceId("ccd-cpa-cp5-mushrooms-tn"),
+    title: "Wolff, B. & M. Ernst (2022). Growing and Marketing Mushrooms in Tennessee: Basic Considerations. CCD-CPA-CP-5, Center for Crop Diversification, University of Kentucky, with UT Center for Profitable Agriculture",
+    url: "https://ccd.uky.edu/sites/default/files/2024-12/ccd-cpa-cp-5_mushrooms.pdf",
+  },
+  {
+    id: sourceId("ccd-cp79-gourmet-mushrooms"),
+    title: "Kaiser, C. & M. Ernst (2021). Gourmet & Medicinal Mushrooms. CCD-CP-79, Center for Crop Diversification, University of Kentucky",
+    url: "https://ccd.uky.edu/sites/default/files/2024-11/ccd-cp-079_gourmet-and-medicinal-mushrooms.pdf",
+  },
+  {
+    id: sourceId("nac-an13-exotic-mushrooms"),
+    title: "USDA National Agroforestry Center, Agroforestry Notes AN-13 (Forest Farming 2): Farming Exotic Mushrooms in the Forest (July 1999)",
+    url: "https://www.fs.usda.gov/nac/assets/documents/agroforestrynotes/an13ff02.pdf",
+    license: "US federal government work (USDA Forest Service and NRCS). Quoted with citation.",
+  },
+  {
+    id: sourceId("cornell-small-farms-outdoor-mushrooms"),
+    title: "Cornell Small Farms Program: Specialty Mushrooms, Outdoor Production",
+    url: "https://smallfarms.cornell.edu/resources/outdoor-production/",
+    license: "© 2026 Cornell Small Farms Program, All Rights Reserved. Quoted only.",
+  },
+  {
+    id: sourceId("ncsu-richmond-outdoor-mushrooms"),
+    title: "N.C. Cooperative Extension, Richmond County Center: Outdoor Mushroom Cultivation (Kinsey Watkins, 2025)",
+    url: "https://richmond.ces.ncsu.edu/news/outdoor-mushroom-cultivation/",
+  },
+  {
+    id: sourceId("ncsu-henderson-shiitake"),
+    title: "N.C. Cooperative Extension, Henderson County Center: Forcing Shiitake Mushroom Logs to Fruit (Karen Blaedow, 2020, updated 2023)",
+    url: "https://henderson.ces.ncsu.edu/news/forcing-shiitake-mushroom-logs-to-fruit/",
+  },
+  {
+    id: sourceId("aces-unp0027-shiitake"),
+    title: "Alabama Cooperative Extension System UNP-0027: Shiitake Mushroom Gardening (revised May 2026)",
+    url: "https://www.aces.edu/wp-content/uploads/2026/05/UNP-0027_ShiitakeMushroomGardening_051826_RL.pdf",
+    license: "© 2026 by the Alabama Cooperative Extension System. All rights reserved. Quoted only.",
+  },
+  {
+    id: sourceId("mdc-oyster-mushroom"),
+    title: "Missouri Department of Conservation Field Guide: Oyster Mushroom",
+    url: "https://mdc.mo.gov/discover-nature/field-guide/oyster-mushroom",
+    license: "Copyright ©2026 Conservation Commission of Missouri. All Rights Reserved. Quoted only.",
+  },
 ];
 
 export const relationships: Relationship[] = [
@@ -283,5 +328,15 @@ export const relationships: Relationship[] = [
     effect: "harms",
     why: "On an abandoned North Carolina orchard, cattle defoliated black locust shoots again and again; after 4 seasons, 75% of the locust was dead in the cattle-only pasture. Keep cattle off young locust.",
     evidence: { level: "research", source: sourceId("feis-robinia-pseudoacacia") },
+  },
+
+  // ── Fungi ──
+  {
+    from: unitId("shiitake"),
+    to: unitId("white-oak"),
+    kind: "acquires-nutrients-from",
+    effect: "helps",
+    why: "Shiitake is grown on freshly cut white oak logs; the first flush typically comes a year or two after inoculation.",
+    evidence: { level: "extension", source: sourceId("ncsu-henderson-shiitake") },
   },
 ];

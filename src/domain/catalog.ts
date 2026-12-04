@@ -68,6 +68,7 @@ export function validateCatalog(catalog: Catalog): string[] {
   const direction: Partial<Record<RelationshipKind, [Unit["kind"], Unit["kind"]]>> = {
     "toxic-to": ["plant", "animal"],
     "controls-pests-of": ["animal", "plant"],
+    "acquires-nutrients-from": ["fungus", "plant"],
   };
   const sourceIds = new Set<string>(catalog.sources.map((s) => s.id));
 

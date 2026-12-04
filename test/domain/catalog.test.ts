@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { allRelationships, validateCatalog, type Catalog } from "../../src/domain/catalog.ts";
 import { patternId, sourceId, unitId } from "../../src/domain/ids.ts";
 import { defaultRules } from "../../src/domain/rules.ts";
-import { animal, plant } from "./fixtures.ts";
+import { animal, fungus, plant } from "./fixtures.ts";
 
 const base = (): Catalog => ({
   units: [plant("walnut", ["makes-juglone"]), plant("apple", ["juglone-sensitive"]), animal("deer", { group: "mammal" })],
@@ -100,4 +100,15 @@ test("controls-pests-of must go from an animal to a plant", () => {
   const errors = validateCatalog(c);
   assert.equal(errors.length, 1, errors.join("\n"));
   assert.match(errors[0] ?? "", /apple controls-pests-of deer: controls-pests-of must go from a unit of kind animal to one of kind plant/);
+});
+
+test("acquires-nutrients-from must go from a fungus to a plant", () => {
+  const c = base();
+  c.units.push(fungus("shiitake"));
+  c.relationships.push({ from: unitId("shiitake"), to: unitId("walnut"), kind: "acquires-nutrients-from", effect: "helps", why: "", evidence: { level: "extension", source: sourceId("ext") } });
+  assert.deepEqual(validateCatalog(c), [], "fungus → plant is fine");
+  c.relationships.push({ from: unitId("walnut"), to: unitId("shiitake"), kind: "acquires-nutrients-from", effect: "helps", why: "", evidence: { level: "extension", source: sourceId("ext") } });
+  const errors = validateCatalog(c);
+  assert.equal(errors.length, 1, errors.join("\n"));
+  assert.match(errors[0] ?? "", /walnut acquires-nutrients-from shiitake: acquires-nutrients-from must go from a unit of kind fungus to one of kind plant/);
 });

@@ -12,7 +12,7 @@
  */
 import type { RelationshipKind } from "./relationship.ts";
 import type { PatternKind } from "./pattern.ts";
-import type { Animal, Layer, Plant, Trait } from "./unit.ts";
+import type { Animal, Fungus, Layer, Plant, Trait } from "./unit.ts";
 
 export type VocabularySource = "edible-forest-gardens" | "usda-plants" | "globi" | "usda-nac" | "local";
 
@@ -40,7 +40,12 @@ export const traitTerms: Record<Trait, Term> = {
   spreads: { meaning: "Spreads by roots, runners, or suckers beyond where planted.", source: "edible-forest-gardens", sourceTerm: "running / thicket-forming habit" },
 };
 
-/** Our layer names are shorter; EFG's are recorded here. */
+/**
+ * Our layer names are shorter; EFG's are recorded here.
+ * Fungi aren't a layer: Jacke's synopsis of Edible Forest Gardens treats layers
+ * as vegetation and puts mushrooms under food webs. NCAT IP651's "Fungal Layer"
+ * is a practitioner term. Fungi are a unit kind instead (see fungusFieldTerms).
+ */
 export const layerTerms: Record<Layer, Term> = {
   canopy: { meaning: "Tall trees, 30 ft and up.", source: "edible-forest-gardens", sourceTerm: "tall-tree layer (canopy)" },
   "sub-canopy": { meaning: "Small trees, 10–30 ft.", source: "edible-forest-gardens", sourceTerm: "low-tree layer" },
@@ -58,6 +63,13 @@ export const relationshipTerms: Record<RelationshipKind, Term> = {
   eats: { meaning: "From eats To (including deer browsing and livestock forage).", source: "globi", sourceTerm: "eats" },
   "parasite-of": { meaning: "From lives on or in To, at its expense.", source: "globi", sourceTerm: "parasiteOf" },
   "pathogen-of": { meaning: "From causes disease in To.", source: "globi", sourceTerm: "pathogenOf" },
+  // Not "eats" (RO_0002470 needs a mouth) or "host-of" (a living host): cut logs are dead wood.
+  // Checked 2026-12-03 against GloBI's interaction types and EBI OLS.
+  "acquires-nutrients-from": {
+    meaning: "From (a fungus) feeds on To's wood: cut logs, stumps, or chips of that tree.",
+    source: "globi",
+    sourceTerm: "acquiresNutrientsFrom (RO_0002457)",
+  },
   juglone: { meaning: "From's juglone reaches To.", source: "local", sourceTerm: "allelopathy (juglone)" },
   nitrogen: { meaning: "From supplies nitrogen to To through leaf and root turnover.", source: "local", sourceTerm: "nitrogen support" },
   mulches: { meaning: "From is cut as mulch for To.", source: "local", sourceTerm: "chop and drop" },
@@ -124,5 +136,13 @@ export const animalFieldTerms: Record<("group" | "livestock") & keyof Animal, Te
     meaning: "Raised on the farm, as opposed to wildlife. Chickens count, as NAC counts them.",
     source: "usda-nac",
     sourceTerm: "Potential livestock choices include: cattle, sheep, goats, horses, turkeys, chickens",
+  },
+};
+
+export const fungusFieldTerms: Record<"methods" & keyof Fungus, Term> = {
+  methods: {
+    meaning: "How it's grown outdoors: on cut logs, on stumps, on totems (log sections stacked on end), or in beds of wood chips or straw.",
+    source: "local",
+    sourceTerm: "Preferred Methods: Bolts, Stumps, Beds (Cornell Small Farms); logs, totems, and beds (NC State Extension)",
   },
 };

@@ -1,6 +1,6 @@
 /** Small hand-made units for domain tests, independent of the real catalog data. */
 import { unitId } from "../../src/domain/ids.ts";
-import { isFood, type Animal, type Plant, type Trait } from "../../src/domain/unit.ts";
+import { isFood, type Animal, type Fungus, type Plant, type Trait } from "../../src/domain/unit.ts";
 
 export function plant(id: string, traits: Trait[], extra: Partial<Plant> = {}): Plant {
   const produces = extra.produces ?? [{ what: "fruit", months: [8] }];
@@ -40,6 +40,23 @@ export function animal(id: string, extra: Partial<Animal> = {}): Animal {
     externalIds: {},
     group: "insect",
     livestock: false,
+    ...extra,
+  };
+}
+
+export function fungus(id: string, extra: Partial<Fungus> = {}): Fungus {
+  return {
+    kind: "fungus",
+    id: unitId(id),
+    commonName: id,
+    scientificName: id,
+    native: false,
+    traits: [],
+    cautions: [],
+    notes: [],
+    externalIds: {},
+    methods: ["log"],
+    produces: [{ what: "mushroom", months: [5] }],
     ...extra,
   };
 }
