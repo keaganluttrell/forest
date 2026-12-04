@@ -1,10 +1,11 @@
 # 10. Livestock
 
-Chickens, sheep, and hogs are in the catalog. They're **units** like the plants ([9](09-catalog-model.md)), marked `livestock: true` so they don't show up as wildlife. The links between them and the plants are recorded from sources, one citation per pair. Try:
+Chickens, sheep, hogs, and cattle are in the catalog. They're **units** like the plants ([9](09-catalog-model.md)), marked `livestock: true` so they don't show up as wildlife. The links between them and the plants are recorded from sources, one citation per pair. Try:
 
 ```bash
 npm run catalog -- show chicken
 npm run catalog -- show sheep
+npm run catalog -- show cattle
 npm run catalog -- check walnut-silvopasture
 ```
 
@@ -22,16 +23,18 @@ The simulation doesn't use them. A site can't place an animal, and there's no gr
 
 These are `toxic-to` edges, and each plant's cautions say the same thing:
 
-- **White clover → sheep**: bloat (Purdue).
-- **American plum → sheep**: the leaves hold cyanogenic glycosides. Wilted leaves are the most toxic: Cornell Weed ID names trees stressed by drought or frost.
-- **Elderberry → sheep**: all parts are poisonous, especially new growth and wilted plants (Cornell). The elderberry entry notes that it "loves the moist spots and creek edges common in Middle TN", so check paddock edges along creeks for it.
-- **White oak → sheep**: tannins in the acorns, buds, and young leaves. Cattle and sheep are hit hardest, goats and swine less, and it usually takes about half the diet as oak (Cornell Weed ID). Feed hay when forage is short, and rake up acorns in mast years. Cattle aren't in the catalog, so their risk is in the oak's cautions only.
+- **White clover → sheep and cattle**: bloat (Purdue).
+- **American plum → sheep and cattle**: the leaves hold cyanogenic glycosides. Wilted leaves are the most toxic: Cornell Weed ID names trees stressed by drought or frost.
+- **Elderberry → sheep and cattle**: all parts are poisonous, especially new growth and wilted plants (Cornell). The elderberry entry notes that it "loves the moist spots and creek edges common in Middle TN", so check paddock edges along creeks for it.
+- **White oak → sheep and cattle**: tannins in the acorns, buds, and young leaves. Cattle and sheep are hit hardest, goats and swine less, and it usually takes about half the diet as oak (Cornell Weed ID). Pregnant beef cows that eat oak can have deformed "acorn calves". Feed hay when forage is short, and rake up acorns in mast years.
 - **White oak → chickens**: Arkansas Extension FSA3104 lists chickens among animals oaks can intermittently poison. It gives no dose or detail, so this edge is thin.
+- **Black locust → cattle, chickens, and sheep**: the toxins are highest in the bark, seeds, and new growth. Cornell Weed ID names horses, cattle, and poultry, and says "it is best to avoid planting black locust as a shade tree in or around pastures". Cornell's livestock database adds sheep and goats. Contrast: the NRCS plant guide calls toxicity to cattle and sheep "unclear" and says most ruminants limit their intake. The harm runs both ways: cattle browsing a North Carolina pasture killed 75% of the young locust in 4 seasons (FEIS), so the catalog also records **cattle eats black locust** as a harm. **Our choice:** plant black locust outside paddocks, or fence it off while animals are in.
+- **Partridge pea → cattle**: the foliage "should be considered potentially dangerous to cattle", and livestock that eat large quantities may die (FEIS).
 
-Comfrey and daffodil are in the catalog too, but with no `toxic-to` edges, because no source checked names sheep, hogs, or chickens as poisoned by eating the plants. Their cautions say what is known for each animal:
+Comfrey and daffodil each have one `toxic-to` edge, to cattle. They have none to sheep, hogs, or chickens, because no source checked names those animals as poisoned by eating the plants. Their cautions say what is known for each animal:
 
-- **Daffodil**: all parts are poisonous, especially the bulbs. It "can cause poisoning in cattle" (Alberta Agriculture). Purdue says pets are primarily at risk from garden bulbs.
-- **Comfrey**: its alkaloids poison cattle and horses (Feedipedia). Feedipedia says fresh comfrey is palatable to sheep, pigs, and poultry, and pigs did fine on up to a fifth of their diet. Chicks dosed with an extract of a related comfrey showed signs of poisoning in a USDA lab study, but that's not the plant eaten.
+- **Daffodil → cattle**: all parts are poisonous, especially the bulbs. It "can cause poisoning in cattle" (Alberta Agriculture). Purdue says pets are primarily at risk from garden bulbs.
+- **Comfrey → cattle**: its alkaloids poison cattle and horses (Feedipedia). Feedipedia says fresh comfrey is palatable to sheep, pigs, and poultry, and pigs did fine on up to a fifth of their diet. Chicks dosed with an extract of a related comfrey showed signs of poisoning in a USDA lab study, but that's not the plant eaten.
 
 Fence both off while animals are in ([playbook 04](../playbooks/04-adding-livestock.md#plants-under-the-trees-toxicity)).
 
@@ -43,9 +46,9 @@ For the signs that each animal is ready, and how to protect the trees, see [play
 
 ## What's sourced, and what isn't
 
-Every link above cites a source that was checked when it was added: Purdue, Cornell, Arkansas Extension, Oregon State, Feedipedia, a summary of Buehrer & Grieshop, UMCA, and USDA NAC. None of them is from Tennessee. These were left out because no source could be found or loaded: black walnut and any livestock, chickens eating dropped fruit or clover, hogs and chestnuts or persimmons, livestock toxicity for apple, and mulberry as fodder. A feral-swine caution waits until TWRA's wild hog page can be checked.
+Every link above cites a source that was checked when it was added: Purdue, Cornell, Arkansas Extension, Alberta Agriculture, FEIS, Oregon State, Feedipedia, a summary of Buehrer & Grieshop, UMCA, and USDA NAC. None of them is from Tennessee. These were left out because no source could be found or loaded: black walnut and any livestock, chickens eating dropped fruit or clover, hogs and chestnuts or persimmons, livestock toxicity for apple, and mulberry as fodder. A feral-swine caution waits until TWRA's wild hog page can be checked.
 
-Comfrey's and daffodil's livestock cautions cite Feedipedia, Merck, Brown et al. 2016 (a USDA lab study in chicks), Alberta Agriculture, Purdue WS-9, the ASPCA, and NC State. None names sheep, hogs, or chickens as poisoned by eating the plants (Brown dosed chicks with an extract), so neither has an edge. Cattle aren't in the catalog, so their risk is in the cautions only.
+Comfrey's and daffodil's livestock cautions cite Feedipedia, Merck, Brown et al. 2016 (a USDA lab study in chicks), Alberta Agriculture, Purdue WS-9, the ASPCA, and NC State. Feedipedia names cattle for comfrey, and Alberta Agriculture names cattle for daffodil, so each has an edge to cattle. None names sheep, hogs, or chickens as poisoned by eating the plants (Brown dosed chicks with an extract), so neither has an edge to them.
 
 ## Why there are no stocking rates
 

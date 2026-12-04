@@ -75,14 +75,14 @@ Tennessee-specific guides to fruit pests (Japanese beetle, plum curculio, codlin
 
 ## Livestock
 
-Sources behind the chicken, sheep, and hog links in the catalog ([learn/10](../learn/10-livestock.md)). None is from Tennessee; no UT or TSU source was found for these links. UMCA and USDA NAC, cited in the animals' notes, are in [organizations.md](organizations.md). The UMCA guide cited is [AF1001, Agroforestry: An Integration of Land Use Practices](https://extension.missouri.edu/media/wysiwyg/Extensiondata/Pub/pdf/agguides/agroforestry/af1001.pdf) (p. 5, checked 2026-12-02).
+Sources behind the chicken, sheep, hog, and cattle links in the catalog ([learn/10](../learn/10-livestock.md)). None is from Tennessee; no UT or TSU source was found for these links. UMCA and USDA NAC, cited in the animals' notes, are in [organizations.md](organizations.md). The UMCA guide cited is [AF1001, Agroforestry: An Integration of Land Use Practices](https://extension.missouri.edu/media/wysiwyg/Extensiondata/Pub/pdf/agguides/agroforestry/af1001.pdf) (p. 5, checked 2026-12-02).
 
 ### Purdue SIPAC Toxic Plants
 **Type:** extension · **Fit:** medium (Indiana)
 
 Purdue's toxic plant exhibit: each plant's affected species, toxic parts, and when it's worst.
 
-**Use it for:** white clover bloat in sheep.
+**Use it for:** white clover bloat in sheep and cattle.
 
 [White clover](https://ag.purdue.edu/department/arge/PACs/sipac/toxic-plants/white-clover.html)
 
@@ -91,7 +91,7 @@ Purdue's toxic plant exhibit: each plant's affected species, toxic parts, and wh
 
 Pasture trees that poison livestock, with the species affected and the riskiest conditions.
 
-**Use it for:** plum (Prunus), elderberry, and oak (Quercus) toxicity to sheep.
+**Use it for:** plum (Prunus), elderberry, and oak (Quercus) toxicity to sheep and cattle, and black locust toxicity to cattle and chickens. It also says "it is best to avoid planting black locust as a shade tree in or around pastures".
 
 [Poisonous Trees of Pasture](https://blogs.cornell.edu/weedid/poisonoustreesofpasture)
 
@@ -103,6 +103,24 @@ Jeremy Powell, an Arkansas Extension veterinarian: signs, treatment, and prevent
 **Use it for:** oak toxicity to chickens.
 
 [FSA3104](https://www.uaex.uada.edu/publications/pdf/FSA-3104.pdf)
+
+### Cornell University Animal Science: Plants Poisonous to Livestock
+**Type:** extension database · **Fit:** medium (national)
+
+Each entry lists the species most often affected, the poisonous parts, and the poisons. "Poisonous" does not mean deadly: the dose decides, as the site says.
+
+**Use it for:** black locust toxicity to sheep (*Robinia pseudoacacia*: "horses, cattle, humans, poultry, sheep, goats"), and checking for plants it has no entry for, such as daffodil.
+
+[Plants Poisonous to Livestock](https://poisonousplants.ansci.cornell.edu/) · [Black locust](https://poisonousplants.ansci.cornell.edu/php/plants.php?action=indiv&byname=scientific&keynum=74)
+
+### USDA Forest Service: Fire Effects Information System (FEIS)
+**Type:** research reviews · **Fit:** medium (national, with Tennessee records)
+
+Literature reviews of each species, including its value to livestock and wildlife. Two are cited for livestock: Stone (2009) on black locust and Tesky (1992) on partridge pea.
+
+**Use it for:** cattle browsing black locust to death in a North Carolina pasture, and partridge pea being "potentially dangerous to cattle". See [flora.md](flora.md#usda-forest-service-fire-effects-information-system-feis) for its plant facts.
+
+[Black locust](https://research.fs.usda.gov/feis/species-reviews/robpse) · [Partridge pea](https://research.fs.usda.gov/feis/species-reviews/chafas)
 
 ### Cornell Small Farms: Pasture Bloat in Sheep
 **Type:** practitioner · **Fit:** medium (New York)
@@ -136,7 +154,7 @@ Miller, Witmer, and Brewer (2021): moveable chicken flocks in an apple orchard. 
 
 The animal feed resources database of INRAE, CIRAD, AFZ, and FAO. Reproduction is encouraged for non-commercial use, with attribution.
 
-**Use it for:** Jerusalem artichoke as pig feed, and comfrey's toxicity and palatability to livestock.
+**Use it for:** Jerusalem artichoke as pig feed, and comfrey's toxicity to cattle and palatability to livestock.
 
 [Jerusalem artichoke](https://www.feedipedia.org/node/544) · [Russian comfrey](https://www.feedipedia.org/node/92)
 

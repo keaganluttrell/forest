@@ -11,7 +11,7 @@ A learning path, in order. Each page is short. Read one, then go try something i
 7. [Design process](07-design-process.md): observe, map, simulate, plant, record
 8. [How the simulation works](08-modeling.md): the model and its limits
 9. [The catalog model](09-catalog-model.md): units, relationships, rules, and patterns
-10. [Livestock](10-livestock.md): chickens, sheep, and hogs, and the plants that feed or poison them
+10. [Livestock](10-livestock.md): chickens, sheep, hogs, and cattle, and the plants that feed or poison them
 
 Ready to act? The [playbooks](../playbooks/README.md) turn these pages into checklists, stage by stage.
 

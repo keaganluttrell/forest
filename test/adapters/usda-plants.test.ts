@@ -378,14 +378,14 @@ test("apple is matched through the misapplied name: symbol only, no USDA propert
 
 test("every plant but thornless blackberry has a USDA symbol", () => {
   const plants = real.units.filter(isPlant);
-  assert.equal(plants.length, 27);
+  assert.equal(plants.length, 33);
   const without = plants.filter((p) => p.externalIds.usdaSymbol === undefined).map((p) => p.id);
   assert.deepEqual(without, ["thornless-blackberry"]);
-  assert.equal(snap.plants.length, 26);
+  assert.equal(snap.plants.length, 32);
   assert.ok(!snap.plants.some((e) => e.unit === "thornless-blackberry"));
 });
 
-test("wild bergamot, comfrey, daffodil, American hazelnut, white oak, shagbark hickory, black raspberry, Missouri gooseberry, and summer grape match accepted names; elderberry matches through a synonym", () => {
+test("wild bergamot, comfrey, daffodil, American hazelnut, white oak, shagbark hickory, black raspberry, Missouri gooseberry, summer grape, and the six plan 014 fixers match accepted names; elderberry matches through a synonym", () => {
   const cases: [string, string, string][] = [
     ["wild-bergamot", "MOFI", "accepted"],
     ["comfrey", "SYUP", "accepted"],
@@ -397,6 +397,12 @@ test("wild bergamot, comfrey, daffodil, American hazelnut, white oak, shagbark h
     ["missouri-gooseberry", "RIMI", "accepted"],
     ["summer-grape", "VIAE", "accepted"],
     ["elderberry", "SANIC4", "synonym"],
+    ["black-locust", "ROPS", "accepted"],
+    ["new-jersey-tea", "CEAM", "accepted"],
+    ["hazel-alder", "ALSE2", "accepted"],
+    ["wild-indigo", "BAAU", "accepted"],
+    ["partridge-pea", "CHFA2", "accepted"],
+    ["groundnut", "APAM", "accepted"],
   ];
   for (const [id, symbol, status] of cases) {
     const p = realPlant(id);
@@ -407,8 +413,8 @@ test("wild bergamot, comfrey, daffodil, American hazelnut, white oak, shagbark h
   }
 });
 
-test("comfrey, daffodil, Missouri gooseberry, wild strawberry, and maypop are symbol-only: no USDA properties", () => {
-  for (const id of ["comfrey", "daffodil", "missouri-gooseberry", "wild-strawberry", "maypop"]) {
+test("comfrey, daffodil, Missouri gooseberry, wild strawberry, maypop, and wild indigo are symbol-only: no USDA properties", () => {
+  for (const id of ["comfrey", "daffodil", "missouri-gooseberry", "wild-strawberry", "maypop", "wild-indigo"]) {
     const p = realPlant(id);
     const e = snap.plants.find((x) => x.unit === id);
     assert.ok(e, id);
@@ -420,6 +426,18 @@ test("comfrey, daffodil, Missouri gooseberry, wild strawberry, and maypop are sy
   }
 });
 
+test("the plan 014 fixers carry USDA's nitrogen ratings and still pass validation", () => {
+  const expected: [string, string][] = [
+    ["black-locust", "medium"],
+    ["new-jersey-tea", "low"],
+    ["hazel-alder", "medium"],
+    ["groundnut", "medium"],
+    ["partridge-pea", "medium"],
+  ];
+  for (const [id, level] of expected) assert.equal(realPlant(id).nitrogenFixation, level, id);
+  assert.deepEqual(validateCatalog(real), []);
+});
+
 test("white clover fixes a high amount of nitrogen and still passes validation", () => {
   assert.equal(realPlant("white-clover").nitrogenFixation, "high");
   assert.deepEqual(validateCatalog(real), []);
@@ -427,6 +445,6 @@ test("white clover fixes a high amount of nitrogen and still passes validation",
 
 test("animals are not in USDA PLANTS and keep empty external ids", () => {
   const animals = real.units.filter((u) => u.kind === "animal");
-  assert.equal(animals.length, 6, "three wild, three livestock");
+  assert.equal(animals.length, 7, "three wild, four livestock");
   for (const a of animals) assert.deepEqual(a.externalIds, {}, a.id);
 });

@@ -60,9 +60,36 @@ Standard names, synonyms, native status by state, distribution maps, and Conserv
 
 Plant profiles with size, hardiness zones, light, bloom time, wildlife value, and poison severity and symptoms for people, pets, and horses.
 
-**Use it for:** height, spread, and zones in the catalog, such as white oak, shagbark hickory, and daffodil.
+**Use it for:** height, spread, and zones in the catalog, such as white oak, shagbark hickory, daffodil, and the nitrogen-fixers added in plan 014.
 
 [plants.ces.ncsu.edu](https://plants.ces.ncsu.edu/) · [Narcissus](https://plants.ces.ncsu.edu/plants/narcissus/) · [Narcissus pseudonarcissus](https://plants.ces.ncsu.edu/plants/narcissus-pseudonarcissus/)
+
+### USDA Forest Service: Fire Effects Information System (FEIS)
+**Type:** research reviews · **Fit:** medium (national, often with Tennessee records)
+
+Literature reviews of each species: native range, habitat, growth, nitrogen fixation, value to livestock and wildlife, and fire. Each review cites its studies.
+
+**Use it for:** checking whether a legume really fixes nitrogen (honeylocust and eastern redbud don't), native range, and livestock and deer use, as for black locust (Stone 2009), New Jersey tea (Coladonato 1993), and partridge pea (Tesky 1992).
+
+[FEIS](https://research.fs.usda.gov/feis) · [Black locust](https://research.fs.usda.gov/feis/species-reviews/robpse) · [New Jersey tea](https://research.fs.usda.gov/feis/species-reviews/ceaame) · [Partridge pea](https://research.fs.usda.gov/feis/species-reviews/chafas)
+
+### USDA Forest Service: Silvics of North America
+**Type:** reference · **Fit:** medium (national)
+
+The Forest Service's 1990 handbook of North American trees, one chapter per species: range, climate, soils, growth, shade tolerance, and seed crops.
+
+**Use it for:** tree heights, shade tolerance, and seed-bearing ages, as for white oak, shagbark hickory, and black locust ("a nitrogen fixer", "very intolerant of shade").
+
+[Black locust](https://research.fs.usda.gov/silvics/black-locust)
+
+### USDA NRCS plant guides and fact sheets
+**Type:** government · **Fit:** medium (national)
+
+Short guides on a species' uses, establishment, and problems, from the NRCS Plant Materials Program.
+
+**Use it for:** nitrogen fixation, site needs, and weediness, as for black locust (Belt 2025), hazel alder (smooth alder fact sheet), partridge pea (Houck & Row), and groundnut (Stevens).
+
+[Black locust](https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_rops.pdf) · [Hazel alder](https://plants.usda.gov/DocumentLibrary/factsheet/pdf/fs_alse2.pdf) · [Partridge pea](https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_chfa2.pdf) · [Groundnut](https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_apam.pdf)
 
 ### UT Extension: home fruit series
 **Type:** extension publications · **Fit:** high (Tennessee)

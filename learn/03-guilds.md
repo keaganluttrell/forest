@@ -6,7 +6,7 @@ A **guild** is a small group of plants placed together so each one does a job fo
 
 | Job | What it does | Examples here |
 |---|---|---|
-| **Nitrogen-fixer** | Hosts bacteria that pull nitrogen from the air. Releases it when roots die back or leaves drop. | False indigo, white clover |
+| **Nitrogen-fixer** | Hosts bacteria that pull nitrogen from the air. Releases it when roots die back or leaves drop. | Black locust (tree), false indigo, New Jersey tea, and hazel alder (shrubs), blue wild indigo and partridge pea (herbaceous), white clover (groundcover), groundnut (vine) |
 | **Dynamic accumulator / mulch maker** | Deep roots and lots of leaves you can chop and drop as mulch. (The "pulls up nutrients" claim is debated. The mulch benefit is real.) | Comfrey, yarrow |
 | **Insectary** | Flowers that feed pollinators *and* the predatory wasps and flies that eat pests. | Yarrow, wild bergamot, mountain mint |
 | **Pest confuser** | Strong scents that can mask target plants. | Bergamot, alliums |

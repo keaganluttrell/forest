@@ -5,7 +5,7 @@ import { tsCatalogSource } from "../../src/adapters/ts-catalog/index.ts";
 import { findPattern, validateCatalog } from "../../src/domain/catalog.ts";
 import { checkPattern, defaultChecks } from "../../src/domain/checks.ts";
 import { patternId } from "../../src/domain/ids.ts";
-import { defaultRules } from "../../src/domain/rules.ts";
+import { defaultRules, deriveRelationships } from "../../src/domain/rules.ts";
 import { isLivestock, isPlant } from "../../src/domain/unit.ts";
 
 const catalog = tsCatalogSource.load();
@@ -48,7 +48,7 @@ test("native-persimmon-guild has no conflicts and supports wildlife", () => {
   assert.ok(!report.findings.some((f) => f.severity === "conflict"));
   assert.ok(report.findings.some((f) => f.check === "has-nitrogen-fixer" && f.severity === "ok"));
   assert.deepEqual(report.supports.map((u) => u.id), ["parasitoid-wasps"], "no pawpaw, so no zebra swallowtail");
-  assert.deepEqual(report.livestock.map((r) => `${r.from} ${r.kind} ${r.to}`), ["elderberry toxic-to sheep"]);
+  assert.deepEqual(report.livestock.map((r) => `${r.from} ${r.kind} ${r.to}`), ["elderberry toxic-to sheep", "elderberry toxic-to cattle"]);
 });
 
 test("pawpaw-understory supports the zebra swallowtail and has no conflicts", () => {
@@ -126,8 +126,8 @@ test("plum, muscadine, and summer grape record their toxicity to pets", () => {
   assert.match(caution("summer-grape"), /kidney failure in dogs/);
 });
 
-test("chicken, sheep, and hog are livestock animals", () => {
-  assert.deepEqual(catalog.units.filter(isLivestock).map((u) => u.id), ["chicken", "sheep", "hog"]);
+test("chicken, sheep, hog, and cattle are livestock animals", () => {
+  assert.deepEqual(catalog.units.filter(isLivestock).map((u) => u.id), ["chicken", "sheep", "hog", "cattle"]);
   assert.deepEqual(catalog.units.filter((u) => u.kind === "animal" && !u.livestock).map((u) => u.id), ["zebra-swallowtail", "white-tailed-deer", "parasitoid-wasps"]);
 });
 
@@ -147,7 +147,7 @@ test("every livestock edge cites a recorded source", () => {
   const livestock = new Set<string>(catalog.units.filter(isLivestock).map((u) => u.id));
   const sources = new Set<string>(catalog.sources.map((s) => s.id));
   const edges = catalog.relationships.filter((r) => livestock.has(r.from) || livestock.has(r.to));
-  assert.equal(edges.length, 9);
+  assert.equal(edges.length, 20);
   for (const r of edges) {
     assert.notEqual(r.evidence.level, "rule");
     if (r.evidence.level !== "rule") assert.ok(sources.has(r.evidence.source), `${r.from} ${r.kind} ${r.to}`);
@@ -165,5 +165,16 @@ test("walnut-silvopasture flags clover bloat as its one conflict", () => {
     assert.ok(report.findings.some((f) => f.check === check && f.severity === "ok"), check);
   }
   const threats = report.findings.filter((f) => f.check === "outside-threats").map((f) => f.message.split(":")[0]);
-  assert.deepEqual(threats, ["American plum → Sheep (toxic-to)", "American elderberry → Sheep (toxic-to)", "White oak → Sheep (toxic-to)"]);
+  assert.deepEqual(threats, ["American plum → Sheep (toxic-to)", "American elderberry → Sheep (toxic-to)", "White oak → Sheep (toxic-to)", "Black locust → Sheep (toxic-to)"]);
+});
+
+test("the plants toxic to cattle are the ones the sources name", () => {
+  const toCattle = catalog.relationships.filter((r) => r.kind === "toxic-to" && r.to === "cattle").map((r) => r.from);
+  assert.deepEqual(toCattle.sort(), ["american-plum", "black-locust", "comfrey", "daffodil", "elderberry", "partridge-pea", "white-clover", "white-oak"]);
+});
+
+test("black locust feeds nitrogen to apple, and no nitrogen edge goes into groundnut", () => {
+  const derived = deriveRelationships(catalog.units, defaultRules);
+  assert.ok(derived.some((r) => r.from === "black-locust" && r.to === "apple" && r.kind === "nitrogen" && r.effect === "helps"));
+  assert.ok(!derived.some((r) => r.to === "groundnut" && r.kind === "nitrogen"));
 });

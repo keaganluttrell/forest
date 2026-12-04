@@ -62,6 +62,14 @@ test("catalog show chicken prints its controls-pests-of edge", () => {
   assert.ok(r.output.includes("Chicken controls-pests-of Apple"), r.output);
 });
 
+test("catalog show cattle prints its toxic-to edges", () => {
+  const r = run("src/adapters/cli/catalog.ts", ["show", "cattle"]);
+  assert.equal(r.status, 0, r.output);
+  assert.ok(r.output.includes("animal, mammal, livestock"), r.output);
+  assert.ok(r.output.includes("White oak toxic-to Cattle"), r.output);
+  assert.ok(r.output.includes("toxic-to"), r.output);
+});
+
 test("npm run view writes the page and says where", () => {
   const dir = mkdtempSync(join(tmpdir(), "forest-view-"));
   const out = join(dir, "page.html");

@@ -46,6 +46,7 @@ Middle TN woods and fencerows are often full of these. Clearing them is often th
 - **Chinese privet** (*Ligustrum sinense*).
 - **Callery / "Bradford" pear** (*Pyrus calleryana*).
 - **Autumn olive** (*Elaeagnus umbellata*). Often sold as a "permaculture nitrogen-fixer." Don't plant it here.
+- **Goumi** (*Elaeagnus multiflora*), its cousin, is on TN-IPC's potential-invasives list. Skip it too.
 - **Japanese honeysuckle**, **multiflora rose**, **kudzu**, **tree-of-heaven**, **Johnson grass**.
 - **White mulberry** (*Morus alba*), which hybridizes with native red mulberry.
 

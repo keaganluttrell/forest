@@ -84,7 +84,7 @@ Sources are in each section below.
 
 **Our choice:** fence off the comfrey and daffodil strips while any animals are in, chickens included. Poultry find fresh comfrey leaves palatable *(Feedipedia)*.
 
-The catalog records both, with no `toxic-to` edges, because no source names sheep, hogs, or chickens as poisoned by eating the plants (`npm run catalog -- show daffodil`, `npm run catalog -- show comfrey`).
+The catalog records both with one `toxic-to` edge each, to cattle. They have none to sheep, hogs, or chickens, because no source names those animals as poisoned by eating the plants (`npm run catalog -- show daffodil`, `npm run catalog -- show comfrey`, `npm run catalog -- show cattle`).
 
 - **Daffodil (*Narcissus*):**
   - "Can cause poisoning in cattle". All parts are poisonous, especially the bulbs *(Alberta Agriculture)*.
