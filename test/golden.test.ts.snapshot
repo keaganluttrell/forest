@@ -6,6 +6,9 @@ A 60×40 ft backyard converted from lawn. House to the south.
 Design checks (1 findings)
   [warning] Elderberry 'Adams' and Elderberry 'York' (both shrub) will overlap 33% at maturity. Consider more spacing, unless you mean to grow a thicket or plan to thin later.
 
+Livestock (rest = (paddocks − 1) × days per paddock; recovery periods typically run 2–5 weeks, Hamilton p. 43)
+  Chickens: years 1–20, paddocks NW → NE → SE → SW, 3 days each, 9 days rest
+
 Legend
   A  American persimmon (canopy)
   B  Pawpaw (sub-canopy)
@@ -135,6 +138,7 @@ Jerusalem artichoke (sunchoke)       8.0ft   2.0ft   100%  year 3
 Events
   year 1: First harvest from Wild bergamot.
   year 1: First harvest from Wild strawberry.
+  year 1: Chickens can reach Apple (disease-resistant, semi-dwarf) (2 plants, paddock SW): controls-pests-of, helps.
   year 2: First harvest from Elderberry 'Adams'.
   year 2: First harvest from Elderberry 'York'.
   year 2: First harvest from Blackberry 'Ouachita'.
@@ -1293,6 +1297,9 @@ A 60×40 ft backyard converted from lawn. House to the south.
 Design checks (1 findings)
   [warning] Elderberry 'Adams' and Elderberry 'York' (both shrub) will overlap 33% at maturity. Consider more spacing, unless you mean to grow a thicket or plan to thin later.
 
+Livestock (rest = (paddocks − 1) × days per paddock; recovery periods typically run 2–5 weeks, Hamilton p. 43)
+  Chickens: years 1–50, paddocks NW → NE → SE → SW, 3 days each, 9 days rest
+
 Legend
   A  American persimmon (canopy)
   B  Pawpaw (sub-canopy)
@@ -1498,6 +1505,7 @@ Jerusalem artichoke (sunchoke)       8.0ft   2.0ft   100%  year 3
 Events
   year 1: First harvest from Wild bergamot.
   year 1: First harvest from Wild strawberry.
+  year 1: Chickens can reach Apple (disease-resistant, semi-dwarf) (2 plants, paddock SW): controls-pests-of, helps.
   year 2: First harvest from Elderberry 'Adams'.
   year 2: First harvest from Elderberry 'York'.
   year 2: First harvest from Blackberry 'Ouachita'.

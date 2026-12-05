@@ -86,8 +86,9 @@ test("scene: the same input gives byte-identical JSON", () => {
   assert.equal(JSON.stringify(again), JSON.stringify(scene));
 });
 
-test("scene: the example site has no paddocks", () => {
-  assert.deepEqual(scene.paddocks, []);
+test("scene: paddocks are drawn but never lit when no herds are passed", () => {
+  assert.deepEqual(scene.paddocks.map((p) => p.label), ["NW", "NE", "SE", "SW"]);
+  assert.ok(scene.paddocks.every((p) => p.years.length === 0 && p.herds.length === 0));
 });
 
 test("scene: paddocks list the years a herd uses them, and which herds (plan 016)", () => {

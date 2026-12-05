@@ -35,7 +35,7 @@ test("npm run sim prints a Livestock section, and cattle reach black locust in y
 });
 
 test("npm run sim prints no Livestock section for a site without herds", () => {
-  const r = run("src/adapters/cli/sim.ts", ["--years", "3"]);
+  const r = run("src/adapters/cli/sim.ts", ["test/fixtures/plants-only.site.ts", "--years", "3"]);
   assert.equal(r.status, 0, r.output);
   assert.ok(!r.output.includes("Livestock"), r.output);
 });

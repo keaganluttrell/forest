@@ -117,6 +117,8 @@ Plan 005 regenerated it once, when the sim stopped printing yield. Before regene
 
 Plan 006 regenerated it once more, when maypop's `heightFt` went from 15 to 8 ft to match the regional range (UT Extension 6–8 ft). The shorter vines changed the maypops' and Apple 'Liberty's light, one row in each shade map, and the `shaded` count (+1 from year 7). No deaths or events changed.
 
+Adding chickens to the example site regenerated it a third time. The text runs gained a `Livestock` section and one event (chickens can reach the apples, `controls-pests-of`). Every plant's state was byte-identical: the state test calls `simulate` without herds, and exposure events don't change growth anyway. Only the text runs record the example's herd events.
+
 ## Seeing it in 3D
 
 `npm run view` writes the same run as one web page (`out/<site>-view.html`, not committed). Open it in a browser, then drag the year slider or press **Play** to watch the site grow. Drag to orbit, scroll to zoom, and click a plant to read its height, spread, light, and first harvest year that year. It needs internet, because it loads three.js from a CDN.

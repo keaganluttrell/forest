@@ -13,6 +13,10 @@ import type { SiteInput } from "../../src/adapters/sites/load-site.ts";
  *  - Nitrogen-fixers and mulch plants sit inside the young trees' future drip lines.
  *  - Sun-loving low plants fill the south side, nearest the house and easiest to tend.
  *
+ * Livestock: a small flock of chickens rotates through four 30×20 ft paddocks
+ * (the yard's quarters) from year 1. Chickens can come in at any stage
+ * (playbooks/04). The comfrey is fenced off, our choice for all animals.
+ *
  * Run it and look at the year-15 deaths. Can you rearrange it so the shrubs survive?
  */
 const site: SiteInput = {
@@ -26,6 +30,18 @@ const site: SiteInput = {
     "Pretend soil test: pH 6.8, silty clay loam over limestone, organic matter 2.5%.",
     "Drainage: water ponds briefly in the NE corner after heavy rain.",
     "Wild black walnut in the neighbor's yard, about 80 ft north. Beyond juglone range, but keep watching.",
+  ],
+  // Four quarters of the yard. x, y = north-west corner.
+  paddocks: [
+    { id: "nw", label: "NW", x: 0, y: 0, widthFt: 30, lengthFt: 20 },
+    { id: "ne", label: "NE", x: 30, y: 0, widthFt: 30, lengthFt: 20 },
+    { id: "se", label: "SE", x: 30, y: 20, widthFt: 30, lengthFt: 20 },
+    { id: "sw", label: "SW", x: 0, y: 20, widthFt: 30, lengthFt: 20 },
+  ],
+  herds: [
+    // Rest = the other 3 paddocks × 3 days = 9 days. That passes the 7-day
+    // minimum but sits at the short end of the typical 2–5 weeks (learn/08).
+    { animalId: "chicken", label: "Chickens", paddocks: ["nw", "ne", "se", "sw"], daysPerPaddock: 3, fromYear: 1 },
   ],
   plantings: [
     // Canopy, north side
@@ -49,8 +65,9 @@ const site: SiteInput = {
     { plantId: "thornless-blackberry", x: 4, y: 36, label: "Blackberry 'Ouachita'" },
 
     // Herbaceous and groundcover
-    { plantId: "comfrey", x: 11, y: 28 },
-    { plantId: "comfrey", x: 21, y: 30 },
+    // Comfrey is fenced off while the chickens are in (playbooks/04).
+    { plantId: "comfrey", x: 11, y: 28, fenced: true },
+    { plantId: "comfrey", x: 21, y: 30, fenced: true },
     { plantId: "wild-bergamot", x: 30, y: 34 },
     { plantId: "yarrow", x: 16, y: 36 },
     { plantId: "wild-strawberry", x: 40, y: 34 },
