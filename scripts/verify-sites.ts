@@ -8,8 +8,9 @@ import { join } from "node:path";
 import { loadSite } from "../src/adapters/sites/load-site.ts";
 import { tsCatalogSource } from "../src/adapters/ts-catalog/index.ts";
 import { usdaPlantsSource } from "../src/adapters/usda-plants/index.ts";
+import { checkLivestock } from "../src/domain/livestock-checks.ts";
 import { checkSite } from "../src/domain/site-checks.ts";
-import { placePlantings } from "../src/domain/site.ts";
+import { placeHerds, placePlantings } from "../src/domain/site.ts";
 import { simulate } from "../src/sim/simulate.ts";
 
 const YEARS = 30;
@@ -34,8 +35,10 @@ for (const folder of folders) {
   try {
     const site = await loadSite(file);
     const placed = placePlantings(site, catalog);
-    // Unknown plants stop here, as in `npm run sim`: the layout checks only run on a fully placed site.
-    const findings = placed.errors.length ? placed.errors : checkSite(site, placed.placements);
+    const placedHerds = placeHerds(site, catalog);
+    const placeErrors = [...placed.errors, ...placedHerds.errors];
+    // Unknown plants, animals, or paddocks stop here, as in `npm run sim`: the layout checks only run on a fully placed site.
+    const findings = placeErrors.length ? placeErrors : [...checkSite(site, placed.placements), ...checkLivestock(site, placedHerds.herds, YEARS)];
     const errors = findings.filter((f) => f.severity === "conflict");
     if (errors.length) {
       // Report every error. Skip the sim, which can't run with bad data.
@@ -43,7 +46,7 @@ for (const folder of folders) {
       for (const e of errors) console.log(`     ${e.message}`);
       continue;
     }
-    simulate(site, placed.placements, { years: YEARS });
+    simulate(site, placed.placements, { years: YEARS, herds: placedHerds.herds });
     console.log(`ok   ${folder}/site.ts (${site.plantings.length} plantings, ${YEARS} years)`);
   } catch (err) {
     fail(`FAIL ${folder}/site.ts: ${err instanceof Error ? err.message : String(err)}`);

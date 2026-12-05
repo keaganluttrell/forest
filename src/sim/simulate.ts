@@ -11,13 +11,16 @@
  *   4. Plants that stay deeply shaded for years die.
  *   5. First harvest: a living, non-male food plant is first harvested once its
  *      progress reaches yearsToFirstYield. This is timing only, not an amount.
+ *   6. Livestock exposure: the first year a herd can reach a plant species it
+ *      has a recorded edge with, an event says so. Events only: no browse,
+ *      deaths, or manure (plan 016).
  *
  * This model is for building intuition about spacing, light, and time. It is
  * not for predicting harvests. See learn/08-modeling.md.
  */
 import { coveredFraction, distance, type Circle } from "../domain/geometry.ts";
 import { nitrogenSupport } from "../domain/rules.ts";
-import type { Placement, Site } from "../domain/site.ts";
+import { herdIsIn, inPaddock, type HerdPlacement, type Placement, type Site } from "../domain/site.ts";
 
 /** Size of a freshly planted nursery plant, as a fraction of its mature size. */
 const START_FRACTION = 0.15;
@@ -62,6 +65,8 @@ export interface YearSnapshot {
 
 export interface SimulationOptions {
   years: number;
+  /** From placeHerds(site, catalog). Default: none. */
+  herds?: readonly HerdPlacement[];
 }
 
 export function sizeFraction(progress: number, yearsToMature: number): number {
@@ -121,6 +126,9 @@ export function simulate(site: Site, placements: readonly Placement[], options: 
   const sunElevation = site.sunElevationDeg ?? DEFAULT_SUN_ELEVATION_DEG;
   const states = placements.map(initialState);
   const snapshots: YearSnapshot[] = [];
+  const herds = options.herds ?? [];
+  /** "herd index|edge index" pairs already reported. */
+  const reached = new Set<string>();
 
   for (let year = 0; year <= options.years; year++) {
     const events: string[] = [];
@@ -191,6 +199,37 @@ export function simulate(site: Site, placements: readonly Placement[], options: 
       }
 
       s.progress += growth;
+    }
+
+    // 6. Livestock exposure. A planting is reachable when it's present, alive,
+    // not fenced, and its trunk is inside one of the herd's paddocks.
+    for (const { index: h, herd, animal, paddocks, edges } of herds) {
+      if (!herdIsIn(herd, year)) continue;
+      edges.forEach((edge, e) => {
+        const key = `${h}|${e}`;
+        if (reached.has(key)) return;
+        const plantId = edge.from === animal.id ? edge.to : edge.from;
+        let count = 0;
+        let name = "";
+        const used = new Set<number>();
+        states.forEach((s, k) => {
+          const { planting, plant } = placements[k]!;
+          if (plant.id !== plantId || !s.present || !s.alive || planting.fenced) return;
+          const inside = paddocks.flatMap((p, i) => (inPaddock(p, s.x, s.y) ? [i] : []));
+          if (!inside.length) return;
+          count++;
+          name = plant.commonName;
+          for (const i of inside) used.add(i);
+        });
+        if (!count) return;
+        reached.add(key);
+        const herdName = herd.label ?? animal.commonName;
+        const plants = `${count} plant${count === 1 ? "" : "s"}`;
+        // In rotation order.
+        const where = [...new Set(paddocks.filter((_, i) => used.has(i)).map((p) => p.label ?? p.id))];
+        const pads = `paddock${where.length === 1 ? "" : "s"} ${where.join(", ")}`;
+        events.push(`${herdName} can reach ${name} (${plants}, ${pads}): ${edge.kind}, ${edge.effect}.`);
+      });
     }
 
     snapshots.push({ year, plants: states.map((s) => ({ ...s })), events });

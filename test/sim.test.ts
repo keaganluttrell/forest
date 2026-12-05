@@ -5,10 +5,11 @@ import { tsCatalogSource } from "../src/adapters/ts-catalog/index.ts";
 import { circleOverlapArea, coveredFraction } from "../src/domain/geometry.ts";
 import type { Finding } from "../src/domain/pattern.ts";
 import { checkSite } from "../src/domain/site-checks.ts";
-import { hasPollinationPartner, placePlantings, type Placement, type Site } from "../src/domain/site.ts";
+import { hasPollinationPartner, placeHerds, placePlantings, type Placement, type Site } from "../src/domain/site.ts";
 import { renderSummary } from "../src/sim/render.ts";
 import { simulate, sizeFraction, type YearSnapshot } from "../src/sim/simulate.ts";
 import exampleInput from "../sites/example-backyard/site.ts";
+import livestockInput from "./fixtures/livestock.site.ts";
 
 const catalog = tsCatalogSource.load();
 
@@ -246,4 +247,80 @@ test("checks flag woody plants that will crowd at maturity", () => {
 test("checks flag plantings outside the site", () => {
   const findings = check(site([{ plantId: "elderberry", x: -1, y: 50 }]));
   assert.ok(findings.some((f) => f.severity === "conflict" && f.message.includes("outside the site")));
+});
+
+// ── Livestock exposure events (plan 016) ──
+
+const livestock = toSite(livestockInput);
+
+function runWithHerds(s: Site, years: number): YearSnapshot[] {
+  const { herds, errors } = placeHerds(s, catalog);
+  assert.deepEqual(errors, []);
+  return simulate(s, place(s), { years, herds });
+}
+
+/** Every "can reach" event as "year: text". */
+function reachEvents(snaps: YearSnapshot[]): string[] {
+  return snaps.flatMap((s) => s.events.filter((e) => e.includes(" can reach ")).map((e) => `${s.year}: ${e}`));
+}
+
+/** One paddock over the whole 100×100 test site, and one herd in it. */
+const onePaddock = (plantings: SiteInput["plantings"], herd: Partial<NonNullable<SiteInput["herds"]>[number]> = {}): Site =>
+  site(plantings, {
+    paddocks: [{ id: "p", x: 0, y: 0, widthFt: 100, lengthFt: 100 }, { id: "q", x: 0, y: 0, widthFt: 100, lengthFt: 100 }],
+    herds: [{ animalId: "cattle", label: "Cattle", paddocks: ["p", "q"], daysPerPaddock: 3, ...herd }],
+  });
+
+test("livestock fixture: each herd reaches its plants from its own fromYear, once per edge", () => {
+  assert.deepEqual(reachEvents(runWithHerds(livestock, 20)), [
+    "1: Chickens can reach Apple (disease-resistant, semi-dwarf) (2 plants, paddock B): controls-pests-of, helps.",
+    "1: Chickens can reach Black locust (2 plants, paddock A): toxic-to, harms.",
+    "4: Hogs can reach Apple (disease-resistant, semi-dwarf) (2 plants, paddock B): eats, helps.",
+    "6: Cattle can reach Comfrey 'Bocking 14' (1 plant, paddock C): toxic-to, harms.",
+    "6: Cattle can reach Black locust (2 plants, paddock A): toxic-to, harms.",
+    "6: Cattle can reach Black locust (2 plants, paddock A): eats, harms.",
+    "8: Cattle can reach American plum (1 plant, paddock D): toxic-to, harms.",
+  ]);
+});
+
+test("livestock fixture: fenced plantings and plantings outside every paddock are never reached", () => {
+  const events = reachEvents(runWithHerds(livestock, 20)).join("\n");
+  assert.ok(!events.includes("Daffodil"), "every daffodil is fenced");
+  assert.ok(events.includes("Comfrey 'Bocking 14' (1 plant,"), "two of the three comfreys are fenced");
+  assert.ok(!events.includes("White oak"), "the oak is outside every paddock");
+});
+
+test("livestock: no event before fromYear or after toYear", () => {
+  const before = reachEvents(runWithHerds(onePaddock([{ plantId: "black-locust", x: 50, y: 50 }], { fromYear: 6 }), 10));
+  assert.deepEqual(before.map((e) => e.split(":")[0]), ["6", "6"]);
+  const after = reachEvents(runWithHerds(onePaddock([{ plantId: "black-locust", x: 50, y: 50, plantedYear: 5 }], { toYear: 4 }), 10));
+  assert.deepEqual(after, []);
+});
+
+test("livestock: toYear is included: a planting first reachable in exactly toYear fires", () => {
+  const events = reachEvents(runWithHerds(onePaddock([{ plantId: "elderberry", x: 50, y: 50, plantedYear: 4 }], { toYear: 4 }), 10));
+  assert.deepEqual(events, ["4: Cattle can reach American elderberry (1 plant, paddocks p, q): toxic-to, harms."]);
+});
+
+test("livestock: a late planting fires in its plantedYear", () => {
+  const events = reachEvents(runWithHerds(onePaddock([{ plantId: "elderberry", x: 50, y: 50, plantedYear: 3 }]), 10));
+  assert.deepEqual(events, ["3: Cattle can reach American elderberry (1 plant, paddocks p, q): toxic-to, harms."]);
+});
+
+test("livestock: a dead planting is never reached", () => {
+  // An elderberry under a Chinese chestnut dies of deep shade in year 4.
+  const shaded = (fromYear: number): string[] =>
+    reachEvents(runWithHerds(onePaddock([{ plantId: "chinese-chestnut", x: 50, y: 50 }, { plantId: "elderberry", x: 50, y: 50 }], { fromYear }), 10));
+  assert.deepEqual(shaded(3), ["3: Cattle can reach American elderberry (1 plant, paddocks p, q): toxic-to, harms."]);
+  assert.deepEqual(shaded(4), []);
+});
+
+test("livestock: the same input gives the same events twice, and no herds gives no events", () => {
+  assert.deepEqual(runWithHerds(livestock, 20), runWithHerds(livestock, 20));
+  const plain = simulate(livestock, place(livestock), { years: 20 });
+  assert.deepEqual(reachEvents(plain), []);
+  assert.deepEqual(
+    plain.map((s) => s.plants),
+    runWithHerds(livestock, 20).map((s) => s.plants),
+  );
 });

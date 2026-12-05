@@ -120,6 +120,7 @@ export function renderViewHtml(scene: Scene): string {
     <ul id="events"></ul>
     <h2>Plants</h2>
     <ul id="legend"></ul>
+    <p class="key" id="paddock-key" hidden>Brown outlines are paddocks. A paddock is filled in the years a herd rotates through it; the events say which plants each herd can reach.</p>
     <p class="key">Grey = shaded (less light than it needs). Stump = died. Drag to orbit, scroll to zoom. The compass shows north. Shadows are a visual cue; the sim's light numbers don't come from them.</p>
   </aside>
 </main>

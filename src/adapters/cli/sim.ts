@@ -6,9 +6,10 @@
  *   npm run sim -- <site> --years 30 --map 5,10,20   # more years, maps at chosen years
  */
 import type { Finding, Severity } from "../../domain/pattern.ts";
+import { checkLivestock } from "../../domain/livestock-checks.ts";
 import { checkSite } from "../../domain/site-checks.ts";
-import { placePlantings } from "../../domain/site.ts";
-import { renderLegend, renderMap, renderPlantTable, renderSummary } from "../../sim/render.ts";
+import { placeHerds, placePlantings } from "../../domain/site.ts";
+import { renderLegend, renderLivestock, renderMap, renderPlantTable, renderSummary } from "../../sim/render.ts";
 import { simulate } from "../../sim/simulate.ts";
 import { loadSite } from "../sites/load-site.ts";
 import { tsCatalogSource } from "../ts-catalog/index.ts";
@@ -46,15 +47,21 @@ async function main(): Promise<void> {
 
   console.log(`\n${site.name}\n${site.description}\n`);
 
-  // Unknown plants stop the run, so the layout checks only run on a fully placed site.
-  const { placements, errors } = placePlantings(site, catalog);
-  const findings: Finding[] = errors.length ? errors : checkSite(site, placements);
+  // Unknown plants, animals, or paddocks stop the run, so the layout checks only run on a fully placed site.
+  const placed = placePlantings(site, catalog);
+  const { placements } = placed;
+  const { herds, errors: herdErrors } = placeHerds(site, catalog);
+  const errors = [...placed.errors, ...herdErrors];
+  const findings: Finding[] = errors.length ? errors : [...checkSite(site, placements), ...checkLivestock(site, herds, args.years)];
   console.log(`Design checks (${findings.length} findings)`);
   for (const f of findings) console.log(`  [${LABEL[f.severity]}] ${f.message}`);
   if (errors.length) process.exit(1);
   if (!findings.length) console.log("  none");
 
-  const snapshots = simulate(site, placements, { years: args.years });
+  // Only for sites with herds, so a site without them prints exactly what it did before.
+  if (herds.length) console.log("\n" + renderLivestock(herds, args.years));
+
+  const snapshots = simulate(site, placements, { years: args.years, herds });
 
   console.log("\nLegend\n" + renderLegend(placements));
   for (const y of args.mapYears) {

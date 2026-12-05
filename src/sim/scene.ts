@@ -6,7 +6,7 @@
  * The view adds no math. Every size, light value, and death here comes
  * straight from simulate().
  */
-import type { Placement, Site } from "../domain/site.ts";
+import { herdIsIn, type HerdPlacement, type Placement, type Site } from "../domain/site.ts";
 import type { Layer } from "../domain/unit.ts";
 import { DEFAULT_SUN_ELEVATION_DEG, type YearSnapshot } from "./simulate.ts";
 
@@ -49,12 +49,29 @@ export interface SceneFrame {
   events: string[];
 }
 
+/** A paddock, drawn as a flat outline (plan 016). */
+export interface ScenePaddock {
+  /** The paddock's label, or its id. */
+  label: string;
+  /** North-west corner, feet. */
+  x: number;
+  y: number;
+  widthFt: number;
+  lengthFt: number;
+  /** Frame years in which at least one herd rotates through it. */
+  years: number[];
+  /** Herds that use it, by label or common name. */
+  herds: string[];
+}
+
 export interface Scene {
   siteName: string;
   widthFt: number;
   lengthFt: number;
   sunElevationDeg: number;
   plants: ScenePlant[];
+  /** Empty when the site has none. */
+  paddocks: ScenePaddock[];
   frames: SceneFrame[];
 }
 
@@ -62,10 +79,10 @@ const ft = (x: number): number => Number(x.toFixed(1));
 const frac = (x: number): number => Number(x.toFixed(2));
 
 /**
- * `snapshots` come from simulate(site, placements, ...). Snapshot plant `k`
- * belongs to `placements[k]`.
+ * `snapshots` come from simulate(site, placements, { herds, ... }). Snapshot
+ * plant `k` belongs to `placements[k]`. `herds` come from placeHerds.
  */
-export function buildScene(site: Site, placements: readonly Placement[], snapshots: readonly YearSnapshot[]): Scene {
+export function buildScene(site: Site, placements: readonly Placement[], snapshots: readonly YearSnapshot[], herds: readonly HerdPlacement[] = []): Scene {
   const first = snapshots[0];
   const plants: ScenePlant[] = placements.map(({ index, planting, plant }, k) => ({
     index,
@@ -97,12 +114,26 @@ export function buildScene(site: Site, placements: readonly Placement[], snapsho
     events: [...snap.events],
   }));
 
+  const paddocks: ScenePaddock[] = (site.paddocks ?? []).map((p) => {
+    const users = herds.filter(({ herd }) => herd.paddocks.includes(p.id));
+    return {
+      label: p.label ?? p.id,
+      x: p.x,
+      y: p.y,
+      widthFt: p.widthFt,
+      lengthFt: p.lengthFt,
+      years: snapshots.map((snap) => snap.year).filter((year) => users.some(({ herd }) => herdIsIn(herd, year))),
+      herds: users.map(({ herd, animal }) => herd.label ?? animal.commonName),
+    };
+  });
+
   return {
     siteName: site.name,
     widthFt: site.widthFt,
     lengthFt: site.lengthFt,
     sunElevationDeg: site.sunElevationDeg ?? DEFAULT_SUN_ELEVATION_DEG,
     plants,
+    paddocks,
     frames,
   };
 }

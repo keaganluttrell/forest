@@ -28,9 +28,43 @@ light = Π over taller neighbors of (1 − growth.canopyDensity × fraction of m
 
 **Planting year.** A planting with `plantedYear` isn't there until that year. It then starts at nursery size, like every planting does in year 0.
 
+## Livestock
+
+A site can draw **paddocks** and bring in **herds** ([sites/README](../sites/README.md)). A paddock is "a fenced area used to confine livestock" *(Hamilton, USDA NAC, glossary p. 70)*, drawn as a rectangle. A herd is one kind of livestock (`chicken`, `hog`, `cattle`, or `sheep`), the paddocks it rotates through in order, how many days it spends in each (`daysPerPaddock`), and the years it's on the site (`fromYear` to `toYear`). A herd has no head count ([10](10-livestock.md#why-there-are-no-stocking-rates)).
+
+**Exposure events.** In each year a herd is on the site, a planting is *reachable* when it's planted, alive, not `fenced: true`, and its trunk point is inside one of the herd's paddocks. The catalog records edges between each animal and some plants: `toxic-to` (the plant poisons the animal), `eats`, and `controls-pests-of` ([10](10-livestock.md)). The first year a herd can reach a species it has an edge with, the sim adds one event per edge, for example:
+
+```
+year 4: Hogs can reach Apple (disease-resistant, semi-dwarf) (2 plants, paddock B): eats, helps.
+year 6: Cattle can reach Comfrey 'Bocking 14' (1 plant, paddock C): toxic-to, harms.
+year 6: Cattle can reach Black locust (2 plants, paddock A): toxic-to, harms.
+year 6: Cattle can reach Black locust (2 plants, paddock A): eats, harms.
+```
+
+That's all a herd does. It changes no plant's growth or survival, the same way first harvest is timing only.
+
+**Rest days.** `npm run sim` prints a `Livestock` section for a site with herds: each herd's years, paddocks, days per paddock, and rest days. Rest is `(paddocks − 1) × daysPerPaddock`, the arithmetic behind Tuskegee's examples: 4 paddocks give about 1 week of grazing and 3 weeks of rest, and 8 give about 4 days and 28 days *(Tuskegee p. 62–63)*. The section header repeats Hamilton's typical recovery period, 2 to 5 weeks *(Hamilton p. 43)*.
+
+**The two numbers.** The rotation checks below use only these, and the code cites them in [`livestock-checks.ts`](../src/domain/livestock-checks.ts):
+
+| Number | Meaning | Source |
+|---|---|---|
+| 7 days | The longest usual grazing period: "Grazing periods generally range from 1 day to 1 week." | Hamilton p. 42 |
+| 7 days | The shortest usual recovery period in Table 5.1 (bermudagrass, white clover, dallisgrass, annual ryegrass, small grains) | Tuskegee p. 62, from Ball et al. 2007 |
+
+**Limits:**
+- Events only. No browse or trampling damage, no deaths from browse or poison, no manure, no nitrogen from animals, no rooting, no compaction. Each would need a rate no source gives for this setting.
+- No head counts, animal units, forage supply, stocking rates, or carrying capacity ([10](10-livestock.md#why-there-are-no-stocking-rates)).
+- One rotation for the whole year. No seasons within a year (hogs only when fruit is down), and no per-animal grazing periods (cattle within 3 days, pigs 1 day or less, in [playbook 04](../playbooks/04-adding-livestock.md)).
+- Paddocks are rectangles on flat ground, and a planting is a point at its trunk. A crown that hangs over a fence doesn't count.
+- `fenced: true` keeps every herd away from that planting in every year.
+- Herds don't share or follow each other through a paddock (leader–follower).
+
+Sources: J. Hamilton (ed.), *Silvopasture: Establishment & management principles for pine forests in the Southeastern United States*, USDA National Agroforestry Center (2008), p. 42–43, 70. 1890 Agroforestry Consortium, *Sustainable Agroforestry Practices in the Southeastern United States* (Tuskegee, 2015), p. 62–63. Full links are in [playbook 04](../playbooks/04-adding-livestock.md#sources).
+
 ## What the output shows
 
-`npm run sim` prints the design checks, a legend, maps, a summary table, a plant table, and the events.
+`npm run sim` prints the design checks, a `Livestock` section (only for a site with herds), a legend, maps, a summary table, a plant table, and the events.
 
 The **summary** has one row per sampled year:
 
@@ -50,12 +84,20 @@ The **plant table** shows each plant's height, spread, and light in the last yea
 - **Out of bounds:** an error for a planting outside the site.
 - **Pollination:** a warning when a plant has no partner, judged on the full plan (every planting, whatever its `plantedYear`).
 - **Juglone:** an error for a juglone-sensitive plant within a juglone producer's mature spread. It uses the catalog's `juglone-harm` rule to decide who is harmed.
+- **Unknown animal or paddock:** an error for a herd whose id isn't in the catalog or isn't livestock, or whose paddock list is empty, names a paddock the site doesn't have, or names one paddock twice. `npm run sim` stops ([`site.ts`](../src/domain/site.ts), `placeHerds`).
+- **Paddock id and size:** an error for two paddocks with the same id, or a paddock whose width or length isn't above 0.
+- **Paddock out of bounds:** an error for a paddock that runs off the site.
+- **Herd days and years:** an error when `daysPerPaddock` isn't above 0, or `fromYear` is after `toYear`. A warning when `fromYear` is after the run's last year, so the herd never comes in.
+- **Continuous grazing:** a warning for a herd with one paddock. Continuous stocking is "not generally recommended for silvopasture systems" *(Hamilton p. 42)*.
+- **Grazing period:** a warning when `daysPerPaddock` is over 7 *(Hamilton p. 42)*.
+- **Recovery period:** a warning when rest is under 7 days, the shortest usual recovery in Tuskegee's Table 5.1 *(p. 62)*. It's skipped for a one-paddock herd, which the continuous-grazing warning covers.
 - **Crowding:** a warning when two woody plants on the same layer overlap more than 30% at maturity. Woody means canopy, sub-canopy, or shrub, the same definition the rules use. Vines are excluded: maypop dies back each winter, and two vines on one trellis are normal. Expect this warning when you plant tight on purpose to thin later ([playbook 02](../playbooks/02-first-planting.md)).
 
 ## What it ignores (on purpose, for now)
 
 - Soil, water, nutrients (except the nitrogen bonus), and root competition
 - Pests, disease, deer, weather, and late frosts
+- What livestock do to plants. Herds only produce exposure events (see [Livestock](#livestock))
 - Pruning, which in reality is how you *manage* the shade it predicts
 - Seasons and daily sun path. It uses one average sun elevation
 - Plants spreading (suckering pawpaws, running maypop)
@@ -93,7 +135,7 @@ npm run view -- sites/my-yard/site.ts --years 40
 | Cylinder at the plant's height and spread (a low disc for groundcover, a column for a tall sunchoke) | Herbaceous, groundcover, and root crops |
 | Thin column | Vine |
 
-The ground grid is in 10 ft squares on a yard, or 100 ft squares on a site over 200 ft across. Each species has one color. A plant turns **grey** when it gets less light than its `minLight`, the same plants the summary counts as `shaded`. A **stump** marks a plant that died. The compass shows north. Shadows fall north from one sun at the site's `sunElevationDeg`.
+The ground grid is in 10 ft squares on a yard, or 100 ft squares on a site over 200 ft across. **Paddocks** are brown outlines with their labels, filled in brown in the years a herd rotates through them. The year's exposure events show in the sidebar with the rest. Each species has one color. A plant turns **grey** when it gets less light than its `minLight`, the same plants the summary counts as `shaded`. A **stump** marks a plant that died. The compass shows north. Shadows fall north from one sun at the site's `sunElevationDeg`.
 
 **Limits:**
 - The page adds no math. Every size, light value, and death comes from the sim above, so the view has every limit listed under "What it ignores".

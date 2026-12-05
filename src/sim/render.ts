@@ -1,5 +1,5 @@
-/** Text output: a top-down ASCII map and a yearly summary table. */
-import type { Placement, Site } from "../domain/site.ts";
+/** Text output: a top-down ASCII map, a yearly summary table, and the herds. */
+import { restDays, type HerdPlacement, type Placement, type Site } from "../domain/site.ts";
 import type { Plant } from "../domain/unit.ts";
 import type { PlantState, YearSnapshot } from "./simulate.ts";
 
@@ -103,10 +103,29 @@ export function renderPlantTable(snapshot: YearSnapshot): string {
   return lines.join("\n");
 }
 
+function days(n: number): string {
+  return `${n} day${n === 1 ? "" : "s"}`;
+}
+
 function ft(n: number): string {
   return `${n.toFixed(1)}ft`.padStart(6);
 }
 
 function pctStr(x: number): string {
   return `${Math.round(x * 100)}%`;
+}
+
+/**
+ * One line per herd: its years, paddocks in rotation order, days per paddock,
+ * and the rest each paddock gets. `years` is the run's last year.
+ */
+export function renderLivestock(herds: readonly HerdPlacement[], years: number): string {
+  const lines = ["Livestock (rest = (paddocks − 1) × days per paddock; recovery periods typically run 2–5 weeks, Hamilton p. 43)"];
+  for (const { herd, animal, paddocks } of herds) {
+    const from = herd.fromYear ?? 0;
+    const to = herd.toYear ?? years;
+    const rotation = paddocks.map((p) => p.label ?? p.id).join(" → ");
+    lines.push(`  ${herd.label ?? animal.commonName}: years ${from}–${to}, paddocks ${rotation}, ${days(herd.daysPerPaddock)} each, ${days(restDays(herd))} rest`);
+  }
+  return lines.join("\n");
 }

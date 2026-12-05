@@ -110,6 +110,47 @@ const north = textSprite("N");
 north.position.set(0, Math.max(3, span / 80), -L / 2 - Math.max(4, span / 60));
 world.add(north);
 
+// ── Paddocks: flat outlines, filled in the years a herd uses them ─────────
+// The scene lists those years; the view only shows or hides the fill.
+const PADDOCK_COLOR = 0x8a5a2b;
+function labelSprite(text) {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 128;
+  const g = c.getContext("2d");
+  g.fillStyle = "#5a3a1b";
+  g.font = "bold 64px Georgia, serif";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText(text, 256, 64, 500);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c) }));
+  const size = Math.max(4, span / 25);
+  s.scale.set(size * 4, size, 1);
+  return s;
+}
+const paddockViews = scene.paddocks.map((pd) => {
+  const x0 = pd.x - W / 2;
+  const z0 = pd.y - L / 2;
+  const x1 = x0 + pd.widthFt;
+  const z1 = z0 + pd.lengthFt;
+  const pts = [x0, 0.05, z0, x1, 0.05, z0, x1, 0.05, z1, x0, 0.05, z1];
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+  world.add(new THREE.LineLoop(geo, new THREE.LineBasicMaterial({ color: PADDOCK_COLOR })));
+  const fill = new THREE.Mesh(
+    new THREE.PlaneGeometry(pd.widthFt, pd.lengthFt),
+    new THREE.MeshBasicMaterial({ color: PADDOCK_COLOR, transparent: true, opacity: 0.25, depthWrite: false }),
+  );
+  fill.rotation.x = -Math.PI / 2;
+  fill.position.set(x0 + pd.widthFt / 2, 0.03, z0 + pd.lengthFt / 2);
+  world.add(fill);
+  const label = labelSprite(pd.label);
+  label.position.set(x0 + pd.widthFt / 2, Math.max(2, span / 50), z0 + pd.lengthFt / 2);
+  world.add(label);
+  return { pd, fill };
+});
+if (scene.paddocks.length) document.getElementById("paddock-key").hidden = false;
+
 // ── Plants: meshes built once; each year only scale, color, visibility ────
 const unitSphere = new THREE.SphereGeometry(1, 24, 16);
 const unitCylinder = new THREE.CylinderGeometry(1, 1, 1, 20);
@@ -239,6 +280,7 @@ function setYear(y) {
       if (f.shaded) v.material.color.lerp(SHADED_GREY, 0.65);
     }
   }
+  for (const { pd, fill } of paddockViews) fill.visible = pd.years.includes(year);
   eventsList.replaceChildren();
   const events = frame.events.length ? frame.events : ["Nothing new this year."];
   for (const e of events) {

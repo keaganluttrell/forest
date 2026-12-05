@@ -1,10 +1,12 @@
-/** The domain site model: placing plantings and the placement-aware design checks (plan 004, B1). */
+/** The domain site model: placing plantings and herds, and the placement-aware design checks (plan 004, B1; plan 016). */
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Catalog } from "../../src/domain/catalog.ts";
-import { unitId } from "../../src/domain/ids.ts";
+import { sourceId, unitId } from "../../src/domain/ids.ts";
+import { checkLivestock } from "../../src/domain/livestock-checks.ts";
+import type { Finding } from "../../src/domain/pattern.ts";
 import { checkSite, fmtZone } from "../../src/domain/site-checks.ts";
-import { hasPollinationPartner, placePlantings, type Planting, type Site } from "../../src/domain/site.ts";
+import { hasPollinationPartner, placeHerds, placePlantings, restDays, type Herd, type Paddock, type Planting, type Site } from "../../src/domain/site.ts";
 import { animal, fungus, plant } from "./fixtures.ts";
 
 const walnut = plant("walnut", ["makes-juglone"], { commonName: "Black walnut", layer: "canopy", spreadFt: 50 });
@@ -133,4 +135,145 @@ test("findings come in today's order: per planting (zone, bounds, pollination), 
     f.map((x) => x.check),
     ["site-zone", "site-zone", "in-bounds", "site-pollination", "site-zone", "site-zone", "site-zone", "site-juglone", "site-crowding"],
   );
+});
+
+// ── Paddocks and herds (plan 016) ──
+
+const cattle = animal("cattle", { commonName: "Cattle", group: "mammal", livestock: true });
+const locust = plant("locust", [], { commonName: "Black locust" });
+const livestockCatalog: Catalog = {
+  units: [cattle, deer, locust, apple, shiitake],
+  relationships: [
+    { from: unitId("locust"), to: unitId("cattle"), kind: "toxic-to", effect: "harms", why: "", evidence: { level: "extension", source: sourceId("s") } },
+    { from: unitId("cattle"), to: unitId("locust"), kind: "eats", effect: "harms", why: "", evidence: { level: "research", source: sourceId("s") } },
+    { from: unitId("deer"), to: unitId("apple"), kind: "eats", effect: "harms", why: "", evidence: { level: "extension", source: sourceId("s") } },
+  ],
+  sources: [],
+  patterns: [],
+};
+const fourPaddocks: Paddock[] = ["a", "b", "c", "d"].map((id, i) => ({ id, x: i * 25, y: 0, widthFt: 25, lengthFt: 100 }));
+type H = Omit<Herd, "animalId"> & { animalId: string };
+const withHerds = (herds: H[], paddocks: Paddock[] = fourPaddocks): Site =>
+  site([], { paddocks, herds: herds.map((h) => ({ ...h, animalId: unitId(h.animalId) })) });
+
+function livestockFindings(s: Site, years = 20): Finding[] {
+  const { herds, errors } = placeHerds(s, livestockCatalog);
+  assert.deepEqual(errors, []);
+  return checkLivestock(s, herds, years);
+}
+
+test("restDays is (paddocks − 1) × daysPerPaddock (Tuskegee p. 62–63)", () => {
+  assert.equal(restDays({ animalId: unitId("cattle"), paddocks: ["a", "b", "c", "d"], daysPerPaddock: 7 }), 21);
+  assert.equal(restDays({ animalId: unitId("cattle"), paddocks: ["a", "b", "c", "d", "e", "f", "g", "h"], daysPerPaddock: 4 }), 28);
+  assert.equal(restDays({ animalId: unitId("cattle"), paddocks: ["a"], daysPerPaddock: 3 }), 0);
+});
+
+test("placeHerds resolves the animal, paddocks in rotation order, and only animal–plant edges", () => {
+  const { herds, errors } = placeHerds(withHerds([{ animalId: "cattle", paddocks: ["c", "a"], daysPerPaddock: 3 }]), livestockCatalog);
+  assert.deepEqual(errors, []);
+  assert.equal(herds.length, 1);
+  assert.equal(herds[0]?.animal.id, "cattle");
+  assert.deepEqual(herds[0]?.paddocks.map((p) => p.id), ["c", "a"]);
+  assert.deepEqual(herds[0]?.edges.map((e) => `${e.from} ${e.kind} ${e.to}`), ["locust toxic-to cattle", "cattle eats locust"]);
+});
+
+test("placeHerds: an unknown id, wildlife, or a non-animal is known-animal; a missing paddock is known-paddock", () => {
+  const { herds, errors } = placeHerds(
+    withHerds([
+      { animalId: "ghost", paddocks: ["a"], daysPerPaddock: 3 },
+      { animalId: "deer", paddocks: ["a"], daysPerPaddock: 3 },
+      { animalId: "apple", paddocks: ["a"], daysPerPaddock: 3 },
+      { animalId: "cattle", label: "Cattle", paddocks: ["a", "z"], daysPerPaddock: 3 },
+      { animalId: "cattle", paddocks: [], daysPerPaddock: 3 },
+      { animalId: "cattle", paddocks: ["a", "b"], daysPerPaddock: 3 },
+      { animalId: "cattle", paddocks: ["a", "b", "a", "a"], daysPerPaddock: 3 },
+    ]),
+    livestockCatalog,
+  );
+  assert.deepEqual(herds.map((h) => h.index), [5]);
+  assert.deepEqual(errors.map((e) => [e.check, e.severity, e.message]), [
+    ["known-animal", "conflict", 'Herd #0: unknown animal id "ghost".'],
+    ["known-animal", "conflict", 'Herd #1: "deer" is not livestock (kind: animal).'],
+    ["known-animal", "conflict", 'Herd #2: "apple" is not livestock (kind: plant).'],
+    ["known-paddock", "conflict", 'Herd #3 (Cattle): unknown paddock "z".'],
+    ["known-paddock", "conflict", "Herd #4 (Cattle) names no paddocks."],
+    ["known-paddock", "conflict", 'Herd #6 (Cattle) lists paddock "a" more than once. List each paddock once, in rotation order.'],
+  ]);
+});
+
+test("a site with no paddocks or herds places none and has no livestock findings", () => {
+  const s = site([{ plantId: "apple", x: 1, y: 1 }]);
+  assert.deepEqual(placeHerds(s, livestockCatalog), { herds: [], errors: [] });
+  assert.deepEqual(checkLivestock(s, [], 20), []);
+});
+
+test("a paddock off the site is an in-bounds conflict", () => {
+  const f = livestockFindings(withHerds([], [{ id: "a", label: "North", x: 80, y: 0, widthFt: 30, lengthFt: 50 }, { id: "b", x: 0, y: 0, widthFt: 100, lengthFt: 100 }]));
+  assert.deepEqual(f.map((x) => [x.check, x.severity, x.message]), [["in-bounds", "conflict", "Paddock North (80, 0, 30×50 ft) is outside the site."]]);
+});
+
+test("rotation checks: continuous grazing, a grazing period over 7 days, and rest under 7 days", () => {
+  const f = livestockFindings(
+    withHerds([
+      { animalId: "cattle", label: "One paddock", paddocks: ["a"], daysPerPaddock: 3 },
+      { animalId: "cattle", label: "Long stay", paddocks: ["a", "b", "c", "d"], daysPerPaddock: 8 },
+      { animalId: "cattle", label: "Short rest", paddocks: ["a", "b", "c"], daysPerPaddock: 3 },
+    ]),
+  );
+  assert.deepEqual(f.map((x) => [x.check, x.severity, x.message]), [
+    ["continuous-grazing", "warn", "One paddock: one paddock is continuous grazing. Rotate among two or more paddocks (Hamilton p. 42)."],
+    ["grazing-period", "warn", "Long stay: 8 days in each paddock. Grazing periods generally range from 1 day to 1 week (Hamilton p. 42)."],
+    ["recovery-period", "warn", "Short rest: 6 days of rest for each paddock. The shortest usual recovery period is 7 days (Tuskegee Table 5.1). Add paddocks to lengthen it."],
+  ]);
+});
+
+test("rotation checks: exactly 7 days grazing and 7 days rest pass, and so does a sound rotation", () => {
+  assert.deepEqual(
+    livestockFindings(
+      withHerds([
+        { animalId: "cattle", paddocks: ["a", "b"], daysPerPaddock: 7 },
+        { animalId: "cattle", paddocks: ["a", "b", "c", "d"], daysPerPaddock: 3 },
+      ]),
+    ),
+    [],
+  );
+});
+
+test("paddock checks: a repeated id and a zero or negative size are conflicts", () => {
+  const f = livestockFindings(
+    withHerds(
+      [],
+      [
+        { id: "a", x: 0, y: 0, widthFt: 10, lengthFt: 10 },
+        { id: "a", x: 10, y: 0, widthFt: 10, lengthFt: 10 },
+        { id: "b", label: "Flat", x: 20, y: 0, widthFt: 0, lengthFt: 10 },
+        { id: "c", x: 30, y: 0, widthFt: 10, lengthFt: -5 },
+      ],
+    ),
+  );
+  assert.deepEqual(f.map((x) => [x.check, x.severity, x.message]), [
+    ["paddock-id", "conflict", 'Paddock id "a" is used more than once.'],
+    ["paddock-size", "conflict", "Paddock Flat is 0×10 ft. Width and length must be above 0."],
+    ["paddock-size", "conflict", "Paddock c is 10×-5 ft. Width and length must be above 0."],
+  ]);
+});
+
+test("herd checks: days at or below 0 and fromYear after toYear are conflicts; a herd that never comes in is a warning", () => {
+  const f = livestockFindings(
+    withHerds([
+      { animalId: "cattle", label: "Zero days", paddocks: ["a", "b", "c", "d"], daysPerPaddock: 0 },
+      { animalId: "cattle", label: "Negative days", paddocks: ["a", "b", "c", "d"], daysPerPaddock: -3 },
+      { animalId: "cattle", label: "Backwards", paddocks: ["a", "b", "c", "d"], daysPerPaddock: 3, fromYear: 8, toYear: 5 },
+      { animalId: "cattle", label: "Too late", paddocks: ["a", "b", "c", "d"], daysPerPaddock: 3, fromYear: 21 },
+      { animalId: "cattle", label: "Last year", paddocks: ["a", "b", "c", "d"], daysPerPaddock: 3, fromYear: 20, toYear: 20 },
+      { animalId: "cattle", label: "Fractional days", paddocks: ["a", "b", "c", "d"], daysPerPaddock: 3.5 },
+    ]),
+    20,
+  );
+  assert.deepEqual(f.map((x) => [x.check, x.severity, x.message]), [
+    ["herd-days", "conflict", "Zero days: daysPerPaddock is 0. It must be above 0."],
+    ["herd-days", "conflict", "Negative days: daysPerPaddock is -3. It must be above 0."],
+    ["herd-years", "conflict", "Backwards: fromYear 8 is after toYear 5."],
+    ["herd-years", "warn", "Too late: fromYear 21 is after the run's last year (20), so they never come in."],
+  ]);
 });

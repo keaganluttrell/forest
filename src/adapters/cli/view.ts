@@ -10,8 +10,9 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import type { Finding, Severity } from "../../domain/pattern.ts";
+import { checkLivestock } from "../../domain/livestock-checks.ts";
 import { checkSite } from "../../domain/site-checks.ts";
-import { placePlantings } from "../../domain/site.ts";
+import { placeHerds, placePlantings } from "../../domain/site.ts";
 import { buildScene } from "../../sim/scene.ts";
 import { simulate } from "../../sim/simulate.ts";
 import { loadSite } from "../sites/load-site.ts";
@@ -48,14 +49,17 @@ async function main(): Promise<void> {
   const site = await loadSite(args.sitePath);
   const catalog = usdaPlantsSource(tsCatalogSource).load();
 
-  // Same gate as `npm run sim`: unknown plants stop the run before anything is written.
-  const { placements, errors } = placePlantings(site, catalog);
-  const findings: Finding[] = errors.length ? errors : checkSite(site, placements);
+  // Same gate as `npm run sim`: unknown plants, animals, or paddocks stop the run before anything is written.
+  const placed = placePlantings(site, catalog);
+  const { placements } = placed;
+  const { herds, errors: herdErrors } = placeHerds(site, catalog);
+  const errors = [...placed.errors, ...herdErrors];
+  const findings: Finding[] = errors.length ? errors : [...checkSite(site, placements), ...checkLivestock(site, herds, args.years)];
   for (const f of findings) console.log(`[${LABEL[f.severity]}] ${f.message}`);
   if (errors.length) process.exit(1);
 
-  const snapshots = simulate(site, placements, { years: args.years });
-  const html = renderViewHtml(buildScene(site, placements, snapshots));
+  const snapshots = simulate(site, placements, { years: args.years, herds });
+  const html = renderViewHtml(buildScene(site, placements, snapshots, herds));
 
   const out = resolve(args.out ?? join("out", `${basename(dirname(resolve(args.sitePath)))}-view.html`));
   mkdirSync(dirname(out), { recursive: true });

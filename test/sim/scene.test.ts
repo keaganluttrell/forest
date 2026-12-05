@@ -4,10 +4,11 @@ import { test } from "node:test";
 import { toSite } from "../../src/adapters/sites/load-site.ts";
 import { tsCatalogSource } from "../../src/adapters/ts-catalog/index.ts";
 import { usdaPlantsSource } from "../../src/adapters/usda-plants/index.ts";
-import { placePlantings } from "../../src/domain/site.ts";
+import { placeHerds, placePlantings } from "../../src/domain/site.ts";
 import { buildScene, type Scene, type SceneFrame, type SceneFramePlant } from "../../src/sim/scene.ts";
 import { simulate } from "../../src/sim/simulate.ts";
 import exampleInput from "../../sites/example-backyard/site.ts";
+import livestockInput from "../fixtures/livestock.site.ts";
 
 const site = toSite(exampleInput);
 const { placements } = placePlantings(site, usdaPlantsSource(tsCatalogSource).load());
@@ -83,4 +84,19 @@ test("scene: shaded plants exist in the example, and only present plants are sha
 test("scene: the same input gives byte-identical JSON", () => {
   const again = buildScene(site, placements, simulate(site, placements, { years: 30 }));
   assert.equal(JSON.stringify(again), JSON.stringify(scene));
+});
+
+test("scene: the example site has no paddocks", () => {
+  assert.deepEqual(scene.paddocks, []);
+});
+
+test("scene: paddocks list the years a herd uses them, and which herds (plan 016)", () => {
+  const ls = toSite(livestockInput);
+  const catalog = usdaPlantsSource(tsCatalogSource).load();
+  const placed = placePlantings(ls, catalog).placements;
+  const { herds } = placeHerds(ls, catalog);
+  const s = buildScene(ls, placed, simulate(ls, placed, { years: 8, herds }), herds);
+  assert.deepEqual(s.paddocks[0], { label: "A", x: 0, y: 0, widthFt: 40, lengthFt: 100, years: [1, 2, 3, 4, 5, 6, 7, 8], herds: ["Chickens", "Hogs", "Cattle"] });
+  assert.equal(s.paddocks.length, 4);
+  assert.ok(s.frames[6]?.events.includes("Cattle can reach Black locust (2 plants, paddock A): toxic-to, harms."));
 });

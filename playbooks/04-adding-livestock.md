@@ -101,7 +101,7 @@ The catalog records both with one `toxic-to` edge each, to cattle. They have non
 
 ## Watch for
 
-Write it in `journal/` or `sites/<name>/observations.md`.
+Write it in `journal/` or `sites/<name>/observations.md`. Record each herd and its paddocks in `sites/<name>/site.ts` too, then re-run `npm run sim` to see which plants each herd can reach ([learn/08](../learn/08-modeling.md#livestock)).
 
 - Each animal: the signs you saw, the date it came in, and the date it moved and why.
 - Bare soil, exposed roots, rubbed bark, broken leaders, and new trails.

@@ -9,7 +9,7 @@ npm run catalog -- show cattle
 npm run catalog -- check walnut-silvopasture
 ```
 
-The simulation doesn't use them. A site can't place an animal, and there's no grazing, manure, or rooting in the model.
+A site can draw paddocks and rotate herds through them, and `npm run sim` reports the first year each herd can reach a plant it has an edge with, such as cattle reaching black locust ([8](08-modeling.md#livestock)). Those are events only: there's no grazing, browse damage, manure, or rooting in the model.
 
 ## What each animal does here
 
@@ -53,3 +53,5 @@ Comfrey's and daffodil's livestock cautions cite Feedipedia, Merck, Brown et al.
 ## Why there are no stocking rates
 
 How many animals an acre can carry depends on the forage growing on that land, that season. It's the livestock version of a yield target, which this project doesn't set (see VISION.md). So the catalog gives **observe-and-move** guidance instead: watch the forage and the animals, and move them on.
+
+The same goes for the sim: a herd has no head count. Its only numbers are days per paddock and the rest that gives each paddock, checked against Hamilton's 1-week grazing period and Tuskegee's 7-day shortest recovery ([8](08-modeling.md#livestock)).

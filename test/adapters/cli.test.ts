@@ -22,6 +22,30 @@ test("npm run sim exits 1 on an unknown plant id", () => {
   assert.ok(r.output.includes('unknown plant id "not-a-plant"'), r.output);
 });
 
+test("npm run sim prints a Livestock section, and cattle reach black locust in year 6, not before (plan 016)", () => {
+  const r = run("src/adapters/cli/sim.ts", ["test/fixtures/livestock.site.ts"]);
+  assert.equal(r.status, 0, r.output);
+  assert.ok(r.output.includes("\nLivestock (rest = (paddocks − 1) × days per paddock;"), r.output);
+  assert.ok(r.output.includes("  Cattle: years 6–20, paddocks A → B → C → D, 3 days each, 9 days rest"), r.output);
+  assert.ok(r.output.includes("  Hogs: years 4–12, paddocks A → B → C → D, 1 day each, 3 days rest"), r.output);
+  assert.ok(r.output.includes("[warning] Hogs: 3 days of rest for each paddock."), r.output);
+  assert.ok(r.output.includes("  year 6: Cattle can reach Black locust (2 plants, paddock A): toxic-to, harms."), r.output);
+  const cattleYears = [...r.output.matchAll(/year (\d+): Cattle can reach/g)].map((m) => Number(m[1]));
+  assert.ok(cattleYears.length > 0 && cattleYears.every((y) => y >= 6), r.output);
+});
+
+test("npm run sim prints no Livestock section for a site without herds", () => {
+  const r = run("src/adapters/cli/sim.ts", ["--years", "3"]);
+  assert.equal(r.status, 0, r.output);
+  assert.ok(!r.output.includes("Livestock"), r.output);
+});
+
+test("npm run sim exits 1 on an unknown animal id", () => {
+  const r = run("src/adapters/cli/sim.ts", ["test/fixtures/bad-sites/sites/unknown-animal/site.ts"]);
+  assert.equal(r.status, 1, r.output);
+  assert.ok(r.output.includes('Herd #0: unknown animal id "unicorn".'), r.output);
+});
+
 test("verify-sites fails on a conflict, and reports only the id errors when a site has any", () => {
   const r = run(join(ROOT, "scripts/verify-sites.ts"), [], BAD_SITES);
   assert.equal(r.status, 1, r.output);
@@ -38,6 +62,10 @@ test("verify-sites fails on a conflict, and reports only the id errors when a si
 
   const outOfBounds = block("out-of-bounds/site.ts");
   assert.ok(outOfBounds.some((l) => l.includes("outside the site")), r.output);
+
+  const unknownAnimal = block("unknown-animal/site.ts");
+  assert.ok(unknownAnimal.some((l) => l.includes('unknown animal id "unicorn"')), r.output);
+  assert.ok(!unknownAnimal.some((l) => l.includes("outside the site")), r.output);
 
   const unknownId = block("unknown-id/site.ts");
   assert.ok(unknownId.some((l) => l.includes('unknown plant id "not-a-plant"')), r.output);
@@ -87,6 +115,17 @@ test("npm run view writes the page and says where", () => {
   const html = readFileSync(out, "utf8");
   assert.ok(html.startsWith("<!doctype html>"));
   assert.ok(html.includes("Example backyard"));
+  rmSync(dir, { recursive: true });
+});
+
+test("npm run view draws a site's paddocks (plan 016)", () => {
+  const dir = mkdtempSync(join(tmpdir(), "forest-view-"));
+  const out = join(dir, "page.html");
+  const r = run("src/adapters/cli/view.ts", ["test/fixtures/livestock.site.ts", "--years", "8", "--out", out]);
+  assert.equal(r.status, 0, r.output);
+  const html = readFileSync(out, "utf8");
+  assert.ok(html.includes('"paddocks":[{"label":"A","x":0,"y":0,"widthFt":40,"lengthFt":100,"years":[1,2,3,4,5,6,7,8],"herds":["Chickens","Hogs","Cattle"]}'), "scene lists paddock A");
+  assert.ok(html.includes('id="paddock-key"'));
   rmSync(dir, { recursive: true });
 });
 

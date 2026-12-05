@@ -146,3 +146,23 @@ export const fungusFieldTerms: Record<"methods" & keyof Fungus, Term> = {
     sourceTerm: "Preferred Methods: Bolts, Stumps, Beds (Cornell Small Farms); logs, totems, and beds (NC State Extension)",
   },
 };
+
+/**
+ * Grazing terms for paddocks and herds on a site (plan 016). Wording from
+ * USDA NAC: Hamilton (ed.), Silvopasture handbook (2008), p. 42–43 and the
+ * glossary (p. 70).
+ */
+export const grazingTerms: Record<"paddock" | "rotational-grazing" | "grazing-period" | "recovery-period", Term> = {
+  paddock: { meaning: "A fenced area used to confine livestock. On a site, a rectangle.", source: "usda-nac", sourceTerm: "paddock" },
+  "rotational-grazing": {
+    meaning: "Recurring periods of grazing and recovery, with animals rotated among paddocks. A herd with one paddock is continuous grazing instead.",
+    source: "usda-nac",
+    sourceTerm: "rotational grazing",
+  },
+  "grazing-period": { meaning: "Days a herd spends in one paddock before it moves on (a herd's daysPerPaddock).", source: "usda-nac", sourceTerm: "grazing period" },
+  "recovery-period": {
+    meaning: "Days a paddock rests while its forage regrows. On a site: (paddocks − 1) × daysPerPaddock.",
+    source: "usda-nac",
+    sourceTerm: "recovery period",
+  },
+};

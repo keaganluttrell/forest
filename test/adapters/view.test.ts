@@ -12,6 +12,7 @@ const scene: Scene = {
   plants: [
     { index: 0, plantId: "pawpaw", label: "Pawpaw </script><script>alert(1)</script>", commonName: "Pawpaw", layer: "sub-canopy", x: 5, y: 5, minLight: 0.3, isMale: false },
   ],
+  paddocks: [{ label: "Paddock <A>", x: 0, y: 0, widthFt: 10, lengthFt: 10, years: [0], herds: ["Cattle"] }],
   frames: [
     { year: 0, plants: [{ present: true, alive: true, heightFt: 3, spreadFt: 2.3, light: 1, shaded: false, firstHarvestYear: null }], events: ["Planted Pawpaw."] },
   ],
